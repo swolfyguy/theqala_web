@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Coupons — The Qala</title>
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Karla:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --ground:#FAF3EB; --panel:#FFFBF6; --panel-2:#F1E5D6;
+  --ink:#2A1A14; --ink-2:#7A6152; --line:#E7D6C2; --line-2:#CDB79B;
+  --accent:#7E1226; --gold:#9A7325; --gold-2:#CFA84F;
+  --shadow:rgba(74,42,14,.10); --wash-gold:rgba(207,168,79,.16);
+  --on-accent:#FFF6E9; --ok:#2F7A4F; --ok-wash:rgba(47,122,79,.12);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --ground:#131011; --panel:#1C1719; --panel-2:#272023;
+    --ink:#F3E8D8; --ink-2:#B29C8B; --line:#3A2E33; --line-2:#5A484F;
+    --accent:#E0BC72; --gold:#CFA84F; --gold-2:#E0BC72;
+    --shadow:rgba(0,0,0,.4); --wash-gold:rgba(207,168,79,.12);
+    --on-accent:#131011; --ok:#7BC79A; --ok-wash:rgba(123,199,154,.14);
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);
+  font-family:Karla,"Segoe UI",system-ui,sans-serif;font-size:15px;line-height:1.5;
+  -webkit-text-size-adjust:100%}
+h1,h2{font-family:Marcellus,Georgia,serif;font-weight:400;margin:0;line-height:1.15}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+
+header{background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.hrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 0}
+h1{font-size:1.35rem;margin-right:auto}
+.crossnav{display:flex;gap:4px;align-items:center;font-size:.82rem;flex-wrap:wrap}
+.crossnav a,.crossnav span{padding:5px 11px;border-radius:999px;text-decoration:none;
+  color:var(--ink-2);border:1px solid transparent}
+.crossnav a:hover{border-color:var(--line-2);color:var(--ink)}
+.crossnav span[aria-current]{background:var(--panel-2);color:var(--ink);font-weight:600}
+.out{background:none;border:1px solid var(--line-2);border-radius:999px;padding:5px 13px;
+  font-size:.82rem;cursor:pointer}
+
+main{padding:22px 0 70px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;
+  padding:20px;margin-bottom:20px;box-shadow:0 1px 2px var(--shadow)}
+.card h2{font-size:1.15rem;margin-bottom:5px}
+.card p.sub{color:var(--ink-2);font-size:.9rem;margin:0 0 16px;max-width:62ch}
+
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:14px 16px}
+.f{display:flex;flex-direction:column;gap:6px}
+.f.wide{grid-column:1/-1}
+.f label,.f .lab{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);font-weight:700}
+.f label em{font-style:normal;text-transform:none;letter-spacing:0;font-weight:400}
+.f input[type=text],.f input[type=number],.f input[type=date]{background:var(--ground);border:1px solid var(--line-2);
+  border-radius:10px;padding:10px 12px;width:100%}
+.f input:focus-visible,.seg input:focus-visible+span,button:focus-visible{outline:2px solid var(--gold-2);outline-offset:2px}
+#c-code{text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+.hint{font-size:.78rem;color:var(--ink-2)}
+.seg{display:flex;border:1px solid var(--line-2);border-radius:10px;overflow:hidden}
+.seg label{flex:1;cursor:pointer;margin:0}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg span{display:block;text-align:center;padding:10px 8px;font-size:.92rem;font-weight:600;color:var(--ink-2)}
+.seg input:checked+span{background:var(--accent);color:var(--on-accent)}
+.check{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:.92rem}
+.check input{margin-top:3px;width:17px;height:17px;accent-color:var(--accent)}
+.f label.check{font-size:.92rem;letter-spacing:0;text-transform:none;color:var(--ink);font-weight:600}
+.check small{display:block;color:var(--ink-2);font-size:.82rem;font-weight:400}
+.preview{grid-column:1/-1;background:var(--wash-gold);border:1px dashed var(--gold-2);border-radius:10px;
+  padding:11px 14px;font-size:.92rem}
+.preview b{letter-spacing:.06em}
+.row{grid-column:1/-1;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn{border:1px solid var(--accent);background:var(--accent);color:var(--on-accent);border-radius:999px;
+  padding:10px 22px;cursor:pointer;font-weight:600;letter-spacing:.04em}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line-2)}
+.say{font-size:.86rem;color:var(--ink-2)}
+.say.bad{color:var(--accent)}
+.say.good{color:var(--ok)}
+
+.list{display:flex;flex-direction:column;gap:10px}
+.cp{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.6fr) auto;gap:8px 18px;align-items:center;
+  border:1px solid var(--line);border-radius:12px;padding:13px 15px;background:var(--ground)}
+.cp.dim{opacity:.62}
+.cp .code{font-weight:700;letter-spacing:.08em;font-size:1.02rem}
+.cp .note{font-size:.82rem;color:var(--ink-2)}
+.cp .what{font-weight:600}
+.cp .rules{font-size:.84rem;color:var(--ink-2)}
+.cp .used{font-size:.84rem;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;
+  padding:2px 9px;border-radius:999px;margin-left:8px;vertical-align:2px}
+.pill.run{background:var(--ok-wash);color:var(--ok)}
+.pill.stop{background:var(--panel-2);color:var(--ink-2)}
+.acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.acts button{background:none;border:1px solid var(--line-2);border-radius:999px;padding:5px 12px;
+  font-size:.8rem;cursor:pointer}
+.acts button:hover{border-color:var(--gold-2)}
+.acts button.sure{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.empty{color:var(--ink-2);padding:22px 0;text-align:center}
+@media (max-width:720px){
+  .cp{grid-template-columns:1fr}
+  .acts{justify-content:flex-start}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap hrow">
+    <h1>Coupons</h1>
+    <div class="crossnav">
+      <a href="/office/">Orders</a>
+      <a href="/office/new/">New order</a>
+      <a href="/office/parcels/">Parcels</a>
+      <a href="/office/label/">Labels</a>
+      <a href="/office/visits/">Visits</a>
+      <span aria-current="page">Coupons</span>
+      <a href="/studio/">Studio</a>
+    </div>
+    <button class="out" id="out">Sign out</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="card">
+    <h2 id="formTitle">Make a coupon</h2>
+    <p class="sub">Customers type the code on the order page. It works straight away: no push needed.
+      You can also share a link like <b>theqalashree.com/?coupon=DIWALI10</b>, and the code is filled in for them.</p>
+    <form id="cf" novalidate>
+      <div class="f">
+        <label for="c-code">Code</label>
+        <input type="text" id="c-code" maxlength="20" autocomplete="off" spellcheck="false" placeholder="DIWALI10">
+        <span class="hint">Letters, numbers and dashes, 3 to 20 long.</span>
+      </div>
+      <div class="f">
+        <span class="lab">Discount</span>
+        <div class="seg" role="radiogroup" aria-label="Discount type">
+          <label><input type="radio" name="kind" value="pct" checked><span>% off</span></label>
+          <label><input type="radio" name="kind" value="rs"><span>₹ off</span></label>
+        </div>
+      </div>
+      <div class="f">
+        <label for="c-value" id="valLab">Percent off</label>
+        <input type="number" id="c-value" min="1" step="1" inputmode="numeric" placeholder="10">
+      </div>
+      <div class="f" id="capBox">
+        <label for="c-cap">Most it can take off <em>(₹, optional)</em></label>
+        <input type="number" id="c-cap" min="0" step="1" inputmode="numeric" placeholder="No cap">
+      </div>
+      <div class="f">
+        <label for="c-min">Smallest order <em>(₹, optional)</em></label>
+        <input type="number" id="c-min" min="0" step="1" inputmode="numeric" placeholder="Any order">
+      </div>
+      <div class="f">
+        <label for="c-uses">How many orders can use it <em>(optional)</em></label>
+        <input type="number" id="c-uses" min="0" step="1" inputmode="numeric" placeholder="No limit">
+      </div>
+      <div class="f">
+        <label for="c-until">Last day <em>(optional)</em></label>
+        <input type="date" id="c-until">
+      </div>
+      <div class="f">
+        <label for="c-note">Note for yourself <em>(optional)</em></label>
+        <input type="text" id="c-note" maxlength="140" placeholder="Swati's followers">
+      </div>
+      <div class="f wide">
+        <label class="check"><input type="checkbox" id="c-join" checked>
+          <span>Add on top of the Buy 2 / Buy 3 offer
+            <small>Unticked: the customer gets whichever saves more, the coupon or the multi-piece offer, not both.</small></span></label>
+      </div>
+      <div class="preview" id="preview" aria-live="polite"></div>
+      <div class="row">
+        <button class="btn" type="submit" id="save">Save coupon</button>
+        <button class="btn ghost" type="button" id="clear" hidden>Cancel edit</button>
+        <span class="say" id="say" role="status"></span>
+      </div>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2>Your coupons</h2>
+    <p class="sub">"Used" counts orders on the website with the code on them. Cancelled orders don't count.
+      Switching a code off or deleting it never changes orders already placed.</p>
+    <div class="list" id="list"><div class="empty">Opening…</div></div>
+  </div>
+</main>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? "" : s)
+  .replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const rupees = n => "₹" + Number(n || 0).toLocaleString("en-IN");
+const API = "/office/coupon-book";
+let LIST = [], TODAY = "", EDITING = "";
+
+const kindNow = () => (document.querySelector("input[name=kind]:checked") || {}).value || "pct";
+const num = id => { const n = Math.floor(Number($(id).value)); return Number.isFinite(n) && n > 0 ? n : 0; };
+const fmtDay = d => d ? new Date(d + "T00:00:00").toLocaleDateString("en-IN", {day: "numeric", month: "short", year: "numeric"}) : "";
+
+function describe(c){
+  const what = c.kind === "pct" ? `${c.value}% off` : `${rupees(c.value)} off`;
+  const rules = [];
+  if (c.kind === "pct" && c.max_off) rules.push(`up to ${rupees(c.max_off)}`);
+  if (c.min_order) rules.push(`orders of ${rupees(c.min_order)}+`);
+  if (c.max_uses) rules.push(`first ${c.max_uses} order${c.max_uses === 1 ? "" : "s"}`);
+  if (c.until) rules.push(`until ${fmtDay(c.until)}`);
+  rules.push(Number(c.with_offer) ? "adds to Buy 2 offer" : "instead of Buy 2 offer");
+  return {what, rules: rules.join(" · ")};
+}
+function state(c){
+  if (!Number(c.active)) return ["stop", "Off"];
+  if (c.until && TODAY && c.until < TODAY) return ["stop", "Ended"];
+  if (c.max_uses && c.used >= c.max_uses) return ["stop", "Used up"];
+  return ["run", "Running"];
+}
+
+function form(){
+  return {code: $("#c-code").value.trim().toUpperCase().replace(/\s+/g, ""), kind: kindNow(), value: num("#c-value"),
+    max_off: num("#c-cap"), min_order: num("#c-min"), max_uses: num("#c-uses"), until: $("#c-until").value,
+    note: $("#c-note").value.trim(), with_offer: $("#c-join").checked};
+}
+function preview(){
+  const pct = kindNow() === "pct";
+  $("#valLab").textContent = pct ? "Percent off" : "Rupees off";
+  $("#c-value").placeholder = pct ? "10" : "300";
+  $("#capBox").hidden = !pct;
+  const f = form();
+  if (!f.value) { $("#preview").textContent = "Fill in the code and how much it takes off."; return; }
+  const d = describe(Object.assign({}, f, {max_off: pct ? f.max_off : 0}));
+  /* A worked example on a ₹3,000 piece, so the number is easy to sanity-check. */
+  const base = 3000;
+  let off = pct ? Math.round(base * f.value / 100) : f.value;
+  if (pct && f.max_off) off = Math.min(off, f.max_off);
+  off = Math.min(off, base);
+  const ex = f.min_order && base < f.min_order ? "" : ` On a ${rupees(base)} piece: ${rupees(off)} off, she pays ${rupees(base - off)}.`;
+  $("#preview").innerHTML = `<b>${esc(f.code || "CODE")}</b>: ${esc(d.what)} · ${esc(d.rules)}.${esc(ex)}`;
+}
+
+function paint(){
+  const box = $("#list");
+  if (!LIST.length) { box.innerHTML = `<div class="empty">No coupons yet. Make the first one above.</div>`; return; }
+  box.innerHTML = LIST.map(c => {
+    const d = describe(c), [cls, word] = state(c);
+    return `<div class="cp${cls === "stop" ? " dim" : ""}" data-code="${esc(c.code)}">
+      <div><span class="code">${esc(c.code)}</span><span class="pill ${cls}">${esc(word)}</span>
+        ${c.note ? `<div class="note">${esc(c.note)}</div>` : ""}</div>
+      <div><div class="what">${esc(d.what)}</div><div class="rules">${esc(d.rules)}</div>
+        <div class="used">Used on ${c.used} order${c.used === 1 ? "" : "s"}${c.max_uses ? ` of ${c.max_uses}` : ""}</div></div>
+      <div class="acts">
+        <button type="button" data-do="${Number(c.active) ? "off" : "on"}">${Number(c.active) ? "Switch off" : "Switch on"}</button>
+        <button type="button" data-do="edit">Edit</button>
+        <button type="button" data-do="link">Copy link</button>
+        <button type="button" data-do="delete">Delete</button>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+async function load(){
+  try {
+    const r = await fetch(API, {headers: {accept: "application/json"}, cache: "no-store"});
+    if (r.status === 401) { location.href = "/office/?next=" + encodeURIComponent("/office/coupons/"); return; }
+    const d = await r.json();
+    if (!d.ok) { $("#list").innerHTML = `<div class="empty">${esc(d.why || "Could not open the coupons.")}</div>`; return; }
+    LIST = d.coupons || []; TODAY = d.today || ""; paint();
+  } catch (e) {
+    $("#list").innerHTML = `<div class="empty">Could not reach the shop. Check you are online.</div>`;
+  }
+}
+async function send(body){
+  const r = await fetch(API, {method: "POST", headers: {"content-type": "application/json"}, body: JSON.stringify(body)});
+  if (r.status === 401) { location.href = "/office/?next=" + encodeURIComponent("/office/coupons/"); return {ok: false}; }
+  return r.json().catch(() => ({ok: false, why: "The shop sent back something unexpected."}));
+}
+const tell = (t, k) => { const el = $("#say"); el.textContent = t || ""; el.className = "say" + (k ? " " + k : ""); };
+
+function fill(c){
+  EDITING = c ? c.code : "";
+  $("#c-code").value = c ? c.code : ""; $("#c-code").readOnly = !!c;
+  document.querySelector(`input[name=kind][value="${c ? c.kind : "pct"}"]`).checked = true;
+  $("#c-value").value = c ? c.value : ""; $("#c-cap").value = c && c.max_off ? c.max_off : "";
+  $("#c-min").value = c && c.min_order ? c.min_order : ""; $("#c-uses").value = c && c.max_uses ? c.max_uses : "";
+  $("#c-until").value = c ? c.until || "" : ""; $("#c-note").value = c ? c.note || "" : "";
+  $("#c-join").checked = c ? !!Number(c.with_offer) : true;
+  $("#formTitle").textContent = c ? `Edit ${c.code}` : "Make a coupon";
+  $("#save").textContent = c ? "Save changes" : "Save coupon";
+  $("#clear").hidden = !c;
+  preview();
+}
+
+$("#cf").addEventListener("input", preview);
+$("#cf").addEventListener("change", preview);
+$("#clear").onclick = () => { fill(null); tell(""); };
+$("#cf").onsubmit = async e => {
+  e.preventDefault();
+  const f = form();
+  if (!/^[A-Z0-9][A-Z0-9-]{2,19}$/.test(f.code)) { tell("A code is 3 to 20 letters, numbers or dashes, like DIWALI10.", "bad"); $("#c-code").focus(); return; }
+  if (!f.value) { tell("How much should it take off?", "bad"); $("#c-value").focus(); return; }
+  if (f.kind === "pct" && f.value > 90) { tell("A percent coupon can take off at most 90%.", "bad"); return; }
+  if (!EDITING && LIST.some(c => c.code === f.code)) { tell(`${f.code} already exists. Use Edit on it below.`, "bad"); return; }
+  const was = LIST.find(c => c.code === EDITING);
+  $("#save").disabled = true; tell("Saving…");
+  const d = await send(Object.assign({do: "save", active: was ? !!Number(was.active) : true}, f));
+  $("#save").disabled = false;
+  if (!d.ok) { tell(d.why || "That didn't save.", "bad"); return; }
+  tell(`${f.code} saved. Customers can use it now.`, "good");
+  fill(null); load();
+};
+
+$("#list").onclick = async e => {
+  const b = e.target.closest("button[data-do]"); if (!b) return;
+  const code = b.closest(".cp").dataset.code, c = LIST.find(x => x.code === code), act = b.dataset.do;
+  if (act === "edit") { fill(c); window.scrollTo({top: 0, behavior: "smooth"}); $("#c-value").focus(); return; }
+  if (act === "link") {
+    const link = `https://theqalashree.com/?coupon=${encodeURIComponent(code)}`;
+    try { await navigator.clipboard.writeText(link); b.textContent = "Copied"; }
+    catch (err) { b.textContent = link; }
+    setTimeout(() => { b.textContent = "Copy link"; }, 2200);
+    return;
+  }
+  if (act === "delete" && !b.classList.contains("sure")) {
+    b.classList.add("sure"); b.textContent = "Tap again to delete";
+    setTimeout(() => { b.classList.remove("sure"); b.textContent = "Delete"; }, 3500);
+    return;
+  }
+  b.disabled = true;
+  const d = await send({do: act, code});
+  if (!d.ok) { b.disabled = false; tell(d.why || "That didn't work.", "bad"); return; }
+  if (act === "delete" && EDITING === code) fill(null);
+  load();
+};
+
+$("#out").onclick = async () => {
+  try { await fetch("/office/logout", {method: "POST"}); } catch (e) {}
+  location.href = "/office/";
+};
+
+preview();
+load();
+</script>
+</body>
+</html>

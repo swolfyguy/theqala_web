@@ -453,6 +453,7 @@ body:has(#printbar:not([hidden])) .list{padding-bottom:130px}
         <a href="/office/parcels/">Parcels</a>
         <a href="/office/label/">Labels</a>
         <a href="/office/visits/">Visits</a>
+        <a href="/office/coupons/">Coupons</a>
         <a href="/studio/">Studio</a>
       </div>
       <span class="who" id="who"></span>
@@ -542,7 +543,12 @@ const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g,
 const rupees = n => "₹" + Number(n || 0).toLocaleString("en-IN");
 /* The website's buy-2 offer line — same code as OFFER.code in _worker.js. */
 const OFFER_CODE = "OFFER-BUY2";
-const realLines = o => (o.items || []).filter(l => l && l.code !== OFFER_CODE);
+/* A coupon line (29 Nov 2026) — code COUPON-<CODE>, negative price, put on
+   by the website. Same idea as the offer line. */
+const isCouponLine = l => !!l && String(l.code || "").startsWith("COUPON-");
+const realLines = o => (o.items || []).filter(l => l && l.code !== OFFER_CODE && !isCouponLine(l));
+const couponOffOf = o => (o.items || []).filter(isCouponLine)
+  .reduce((a, l) => a - (Number(l.price) || 0), 0);
 const offerOffOf = o => (o.items || []).filter(l => l && l.code === OFFER_CODE)
   .reduce((a, l) => a - (Number(l.price) || 0), 0);
 const pretty = p => p.slice(0,5) + " " + p.slice(5);
@@ -966,6 +972,12 @@ function detail(o){
     /* The buy-2 offer travels as one line with a negative price. It has no
        photograph and no length, but keeps an (empty, hidden) length box so
        the list of lengths sent back still has one entry per line. */
+    if (isCouponLine(l)) return `<li class="offerline">
+      <span class="thumb none"></span>
+      <span class="what">${esc(l.title || l.code)}
+        <select class="i-size" data-i="${i}" hidden aria-hidden="true"><option value="" selected></option></select>
+        <span class="code">coupon code she typed</span></span>
+      <span class="rup">\u2212${rupees(-l.price)}</span></li>`;
     if (l.code === OFFER_CODE) return `<li class="offerline">
       <span class="thumb none"></span>
       <span class="what">${esc(l.title || "Buy-2 offer")}
@@ -1112,8 +1124,9 @@ function detail(o){
           </div>
         </div>`}
         ${cameFrom(o) ? "" : `
-        <div class="money"><span>Pieces</span><span>${rupees(o.goods + offerOffOf(o))}</span></div>
+        <div class="money"><span>Pieces</span><span>${rupees(o.goods + offerOffOf(o) + couponOffOf(o))}</span></div>
         ${offerOffOf(o) ? `<div class="money"><span>Multi-piece offer</span><span>\u2212${rupees(offerOffOf(o))}</span></div>` : ""}
+        ${couponOffOf(o) ? `<div class="money"><span>Coupon ${esc(((o.items || []).find(isCouponLine) || {}).code.slice(7))}</span><span>\u2212${rupees(couponOffOf(o))}</span></div>` : ""}
         ${pickup ? "" : `<div class="money"><span>Shipping</span><span>${o.shipping ? rupees(o.shipping) : "Free"}</span></div>`}
         ${o.cod_fee ? `<div class="money"><span>Cash on delivery</span><span>${rupees(o.cod_fee)}</span></div>` : ""}`}
         <div class="money tot"><span>${cameFrom(o) ? "Agreed price" : "Total"}</span><span>${

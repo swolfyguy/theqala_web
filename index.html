@@ -416,6 +416,15 @@ h1,h2,h3{font-family:Marcellus,"Iowan Old Style",Georgia,serif;font-weight:400;t
   color:var(--on-accent);font-weight:700;font-size:.78rem;letter-spacing:.02em}
 a.offerchip:hover{border-color:var(--accent)}
 .srow.offerrow span{color:var(--accent);font-weight:600}
+.field.coupon label em{font-style:normal;text-transform:none;letter-spacing:0;font-weight:400;color:var(--ink-2);margin-left:4px}
+.cprow{display:flex;gap:10px}
+.cprow input{flex:1;min-width:0;text-transform:uppercase;letter-spacing:.08em}
+.cprow input:disabled{opacity:1;color:var(--accent);font-weight:700;border-style:dashed;border-color:var(--gold-2)}
+.cprow .btn{padding:0 20px;flex:none}
+.cpsay{font-size:.84rem;color:var(--ink-2);min-height:0}
+.cpsay:empty{display:none}
+.cpsay.bad{color:var(--accent)}
+.cpsay.good{color:var(--gold);font-weight:600}
 .offernudge{display:block;margin-top:14px;padding:12px 14px;border-radius:12px;
   background:var(--wash-gold);border:1px dashed var(--gold-2);color:var(--ink);
   font-size:.86rem;line-height:1.45;text-decoration:none}
@@ -1137,7 +1146,68 @@ footer a:hover{color:var(--accent)}
   *{animation-duration:.001ms !important;transition-duration:.001ms !important}
   .rise{opacity:1;transform:none}
 }
+
+/* ---------------------------------------------------------------
+   TRADITIONAL LOOK — preview (29 Nov 2026). Only when <html class="trad">,
+   switched on with ?look=trad (and off again with ?look=normal). Nothing
+   here changes the normal site.
+   --------------------------------------------------------------- */
+html.trad{--zari:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='20'%3E%3Crect width='36' height='20' fill='%235A0F1C'/%3E%3Crect width='36' height='2' fill='%23CFA84F'/%3E%3Crect y='18' width='36' height='2' fill='%23CFA84F'/%3E%3Crect y='3.5' width='36' height='.8' fill='%23CFA84F' opacity='.6'/%3E%3Crect y='15.7' width='36' height='.8' fill='%23CFA84F' opacity='.6'/%3E%3Cpath d='M18 14.5c-3.4-.8-4.6-3.9-3.6-7.2 1.1 1.8 2.3 2.8 3.6 2.8s2.5-1 3.6-2.8c1 3.3-.2 6.4-3.6 7.2z' fill='%23E0BC72'/%3E%3Cpath d='M18 12.6c-1-.9-1.4-2.7-.0-4.9 1.4 2.2 1 4-.0 4.9z' fill='%235A0F1C'/%3E%3Ccircle cx='4' cy='10' r='1.3' fill='%23E0BC72'/%3E%3Ccircle cx='32' cy='10' r='1.3' fill='%23E0BC72'/%3E%3Ccircle cx='9.5' cy='10' r='.7' fill='%23CFA84F'/%3E%3Ccircle cx='26.5' cy='10' r='.7' fill='%23CFA84F'/%3E%3C/svg%3E");--toran:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='66'%3E%3Cpath d='M0 7 Q50 21 100 7' fill='none' stroke='%238A6417' stroke-width='2'/%3E%3Cpath d='M50 14 C38 29 41 49 50 60 C59 49 62 29 50 14 Z' fill='%232F6B2A'/%3E%3Cpath d='M50 16 L50 57' stroke='%236FA544' stroke-width='1.2'/%3E%3Cpath d='M25 11 C19 20 21 33 25 39 C29 33 31 20 25 11 Z' fill='%233C7F32'/%3E%3Cpath d='M75 11 C69 20 71 33 75 39 C79 33 81 20 75 11 Z' fill='%233C7F32'/%3E%3Ccircle cx='0' cy='8' r='7.5' fill='%23F29A1F'/%3E%3Ccircle cx='0' cy='8' r='4' fill='%23E06A12'/%3E%3Ccircle cx='100' cy='8' r='7.5' fill='%23F29A1F'/%3E%3Ccircle cx='100' cy='8' r='4' fill='%23E06A12'/%3E%3Ccircle cx='0' cy='22' r='5' fill='%23F7C23A'/%3E%3Ccircle cx='100' cy='22' r='5' fill='%23F7C23A'/%3E%3Ccircle cx='0' cy='33' r='4' fill='%23F29A1F'/%3E%3Ccircle cx='100' cy='33' r='4' fill='%23F29A1F'/%3E%3C/svg%3E");--lotus:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%239A7325' stroke-width='1' opacity='0.08'%3E%3Cpath d='M32 2C44 14 44 24 32 32 20 24 20 14 32 2Z'/%3E%3Cpath d='M32 32C44 40 44 50 32 62 20 50 20 40 32 32Z'/%3E%3Cpath d='M2 32C14 20 24 20 32 32 24 44 14 44 2 32Z'/%3E%3Cpath d='M32 32C40 20 50 20 62 32 50 44 40 44 32 32Z'/%3E%3Ccircle cx='32' cy='32' r='3'/%3E%3C/g%3E%3C/svg%3E")}
+@media (prefers-color-scheme:light){
+  html.trad:not([data-theme="dark"]){
+    --ground:#F7EBD6;--panel:#FFF8EA;--panel-2:#F3E1C2;--line:#E6CFA8;--line-2:#CDAF7E;
+    --accent:#8E1730;--accent-2:#A8233F;--gold:#94691C;--gold-2:#C99A3A;
+    --wash-rose:rgba(142,23,48,.10);--wash-gold:rgba(201,154,58,.20)}
+}
+html.trad[data-theme="light"]{
+  --ground:#F7EBD6;--panel:#FFF8EA;--panel-2:#F3E1C2;--line:#E6CFA8;--line-2:#CDAF7E;
+  --accent:#8E1730;--accent-2:#A8233F;--gold:#94691C;--gold-2:#C99A3A;
+  --wash-rose:rgba(142,23,48,.10);--wash-gold:rgba(201,154,58,.20)}
+html.trad body{background-image:var(--lotus),linear-gradient(180deg,var(--wash-rose) 0,transparent 620px),linear-gradient(0deg,var(--wash-gold) 0,transparent 520px);
+  background-size:120px 120px,100% 620px,100% 520px}
+/* zari borders, like the edge of a Paithani */
+html.trad header.site{border-bottom:0}
+html.trad header.site::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:10px;background:var(--zari) repeat-x;background-size:auto 10px;pointer-events:none}
+html.trad footer.site{position:relative;border-top:0}
+html.trad footer.site::before{content:"";position:absolute;left:0;right:0;top:0;height:12px;background:var(--zari) repeat-x;background-size:auto 12px}
+html.trad .story{position:relative}
+html.trad .story::before,html.trad .story::after{content:"";position:absolute;left:0;right:0;height:12px;background:var(--zari) repeat-x;background-size:auto 12px}
+html.trad .story::before{top:0}html.trad .story::after{bottom:0}
+/* toran and the Marathi welcome */
+.trad-toran,.trad-welcome,.trad-orn,.trad-pill{display:none}
+html.trad .trad-toran{display:block;height:66px;background:var(--toran) repeat-x center top;background-size:100px 66px;margin-top:10px}
+html.trad .trad-welcome{display:block;text-align:center;font-size:clamp(1.35rem,3.6vw,2rem);color:var(--accent);margin:4px 16px 0;line-height:1.3}
+html.trad .trad-welcome small{display:block;font-family:Karla,sans-serif;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-top:6px}
+@media (max-width:640px){html.trad .trad-toran{height:46px;background-size:70px 46px}}
+/* ornament divider: gold line — diya — gold line */
+html.trad .trad-orn{display:flex;align-items:center;justify-content:center;gap:12px;margin:6px auto 18px;max-width:420px}
+html.trad .trad-orn i{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold-2),transparent)}
+html.trad .trad-orn svg{width:30px;height:30px;flex:none}
+/* Marathi first, English small */
+html.trad .sechead .mr{font-size:clamp(1.8rem,4.2vw,2.6rem);margin-bottom:0;line-height:1.25}
+html.trad .sechead h2{font-family:Karla,sans-serif;font-size:.78rem;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-2);font-weight:700}
+html.trad .catcard .mr{font-size:1.65rem}
+html.trad .card .mr{font-size:1.3rem}
+html.trad .pagehead .mr{font-size:clamp(1.8rem,4vw,2.5rem)!important;display:block}
+html.trad .pagehead h1{font-size:clamp(1.1rem,2.4vw,1.4rem);font-family:Karla,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-2)}
+html.trad .pdp .mr{font-size:1.5rem}
+/* photographs framed like a jewellery box: velvet inside, double gold edge */
+html.trad .card .arch,html.trad .pdp .gallery .arch,html.trad .heroshot{background:radial-gradient(circle at 50% 35%,#7A1426,#4A0B17 72%);border:0;
+  box-shadow:0 0 0 2px var(--gold-2),0 0 0 6px var(--panel),0 0 0 7px var(--gold-2),0 16px 32px -20px rgba(74,11,23,.65)}
+/* price on a gold tag */
+html.trad .card .price .now{background:linear-gradient(135deg,#F2DEA8,#C99A3A);color:#3A1A08;padding:3px 11px 3px 16px;border-radius:3px;
+  clip-path:polygon(9px 0,100% 0,100% 100%,9px 100%,0 50%);font-size:.95rem}
+html.trad .card.gone .price .now{background:var(--panel-2);color:var(--ink-2)}
+/* preview switch */
+html.trad .trad-pill{display:inline-flex;position:fixed;left:14px;bottom:14px;z-index:60;align-items:center;gap:8px;background:#5A0F1C;color:#F6E6C7;
+  border:1px solid #C99A3A;border-radius:999px;padding:7px 14px;font-size:.74rem;letter-spacing:.06em;box-shadow:0 10px 24px -12px rgba(0,0,0,.5)}
+html.trad .trad-pill a{color:#F2DEA8;text-decoration:underline}
+@media (max-width:900px){html.trad .trad-pill{bottom:150px}}
 </style>
+<script>
+/* Traditional look preview: ?look=trad turns it on (remembered), ?look=normal off. */
+(function(){var on=false;try{var q=new URLSearchParams(location.search).get('look');if(q==='trad')localStorage.setItem('qala.look','trad');if(q==='normal')localStorage.removeItem('qala.look');on=localStorage.getItem('qala.look')==='trad';}catch(e){on=/[?&]look=trad/.test(location.search);}if(on)document.documentElement.classList.add('trad');})();
+</script>
 
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M8CJ4W6Q"
@@ -1688,6 +1758,18 @@ const INSTA = [
    pieces say. */
 const COD_ON = true;
 const COD_EXTRA = 200;
+/* Delivery outside Maharashtra: ₹100 more (29 Nov 2026), on top of shipping and
+   even when shipping is free. The same rule is in _worker.js, which works the
+   total out again — a pincode outside Maharashtra counts as outside whatever
+   state is picked. */
+const OUT_STATE_FEE = 100;
+const HOME_STATE = "Maharashtra";
+const STATES = ["Maharashtra", "Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", "Chhattisgarh", "Goa",
+  "Gujarat", "Haryana", "Himachal Pradesh", "Jharkhand", "Karnataka", "Kerala", "Madhya Pradesh", "Manipur",
+  "Meghalaya", "Mizoram", "Nagaland", "Odisha", "Punjab", "Rajasthan", "Sikkim", "Tamil Nadu", "Telangana",
+  "Tripura", "Uttar Pradesh", "Uttarakhand", "West Bengal", "Andaman and Nicobar Islands", "Chandigarh",
+  "Dadra and Nagar Haveli and Daman and Diu", "Delhi", "Jammu and Kashmir", "Ladakh", "Lakshadweep", "Puducherry"];
+const mhPin = pin => /^4[0-4]\d{4}$/.test(String(pin || "")) && !/^403/.test(String(pin));
 /* Poth lengths the shop makes, in inches. Even sizes only. */
 const POTH = [18,20,22,24,26,28,30,32,34,36,38,40,42,44];
 const PAY = [
@@ -2201,7 +2283,7 @@ function syncCount(){
 }
 
 /* ============ the customer's details, remembered on their own device ============ */
-let BUYER = {name:"", phone:"", pin:"", addr:"", poth:"", pay:"online"};
+let BUYER = {name:"", phone:"", pin:"", addr:"", state:"", poth:"", pay:"online"};
 try { const raw = localStorage.getItem("qala.buyer"); if (raw) BUYER = Object.assign(BUYER, JSON.parse(raw) || {}); } catch (e) {}
 function saveBuyer(){ try { localStorage.setItem("qala.buyer", JSON.stringify(BUYER)); } catch (e) {} }
 
@@ -2380,12 +2462,18 @@ function orderRef(){
 }
 /* goods + shipping + COD handling, for whichever way they chose to pay,
    less whatever the buy-2 offer saves. Earning the offer makes shipping free. */
-function orderTotals(goods, pay, off){
+function orderTotals(goods, pay, off, away, cp){
   off = off || 0;
+  /* cp = {code, off, replaces} when a coupon is on. One that replaces the
+     offer takes the offer (and its free shipping) away. */
+  const cpOff = cp && cp.off ? cp.off : 0;
+  if (cpOff && cp.replaces) off = 0;
   const pickup = pay === "shop";
+  const awayFee = !pickup && away ? OUT_STATE_FEE : 0;
   const ship = pickup || off ? 0 : (goods >= SHIP_FREE_OVER ? 0 : SHIP_FLAT);
   const cod  = pay === "cod" ? COD_EXTRA : 0;
-  return {goods, off, ship, cod, pickup, total: goods - off + ship + cod};
+  return {goods, off, cpOff, cpCode: cpOff ? cp.code : "", cpSays: cpOff ? cp.says : "",
+          ship, awayFee, cod, pickup, total: goods - off - cpOff + ship + awayFee + cod};
 }
 
 /* What the multi-piece offer gives these lines ([{it, qty}]): every piece
@@ -2404,6 +2492,34 @@ function offerFor(lines){
   out.need = Math.max(0, OFFER.min - out.n);
   return out;
 }
+/* Coupon codes (29 Nov 2026). The shop makes them in the office; she types
+   one on the order page. The page asks /api/coupon for the code's rule, then
+   works out the rupees with exactly the sum couponFigure() does in _worker.js.
+   The book recomputes it anyway, so nothing here is trusted. A link with
+   ?coupon=CODE on it is remembered on this phone and filled in for her. */
+let COUPON = null;                          // the rule of the code she applied
+const couponCodeOf = v => String(v == null ? "" : v).trim().toUpperCase().replace(/\s+/g, "");
+try {
+  const q = couponCodeOf(new URLSearchParams(location.search).get("coupon"));
+  if (/^[A-Z0-9][A-Z0-9-]{2,19}$/.test(q)) localStorage.setItem("qala.coupon", q);
+} catch (e) {}
+const savedCoupon = () => { try { return localStorage.getItem("qala.coupon") || ""; } catch (e) { return ""; } };
+const keepCoupon = c => { try { c ? localStorage.setItem("qala.coupon", c) : localStorage.removeItem("qala.coupon"); } catch (e) {} };
+function couponFigure(c, goods, multi){
+  if (!c) return {off: 0, why: ""};
+  const min = Number(c.min_order) || 0;
+  if (min && goods < min) return {off: 0, why: `This code is for orders of ${rupees(min)} or more.`};
+  const join = !!Number(c.with_offer);
+  const base = join ? goods - multi : goods;
+  let off = c.kind === "pct" ? Math.round(base * Number(c.value) / 100) : Number(c.value);
+  if (c.kind === "pct" && Number(c.max_off)) off = Math.min(off, Number(c.max_off));
+  off = Math.max(0, Math.min(off, base));
+  if (!off) return {off: 0, why: "This code takes nothing off this order."};
+  if (!join && multi && off <= multi)
+    return {off: 0, why: "Your multi-piece offer already saves more — this code can't be added to it."};
+  return {off, replaces: !join && multi > 0};
+}
+const couponSays = c => c.kind === "pct" ? `${Number(c.value)}% off` : `${rupees(c.value)} off`;
 const bagLines = () => BAG.map(l => ({it: byCode(l.code), qty: l.qty})).filter(l => l.it);
 const minus = n => "\u2212" + rupees(n);
 /* Can this category ever earn it — two pieces still on offer, or one piece
@@ -2436,12 +2552,14 @@ function orderWaText(o){
   const t = o.totals;
   const money = [`Pieces: ${rupees(t.goods)}`,
                  t.off ? `Multi-piece offer: ${minus(t.off)}` : null,
+                 t.cpOff ? `Coupon ${t.cpCode} (${t.cpSays}): ${minus(t.cpOff)}` : null,
                  t.pickup ? `Collecting at the shop` : `Shipping: ${t.ship ? rupees(t.ship) : "Free"}`,
+                 t.awayFee ? `Outside Maharashtra delivery: ${rupees(t.awayFee)}` : null,
                  t.cod ? `Cash on delivery: ${rupees(t.cod)}` : null,
                  `Total: ${rupees(t.total)}`].filter(Boolean).join("\n");
   const where = t.pickup
     ? `Name: ${o.name}\nPhone: ${o.phone}\n(Collecting from the shop in Dighi)`
-    : `Name: ${o.name}\nPhone: ${o.phone}\nPincode: ${o.pin}\nAddress: ${o.addr}`;
+    : `Name: ${o.name}\nPhone: ${o.phone}\nPincode: ${o.pin}\nAddress: ${o.addr}${o.state ? `\nState: ${o.state}` : ""}`;
   /* Already written against each piece when the pieces carry their own. */
   const poth = (o.poth && !o.items.some(l => l.size)) ? `Poth length: ${o.poth} inches\n` : "";
   return `Namaskar The Qala 🙏\n\nNew order — ${o.ref}\n\n${lines}\n\n`
@@ -2553,6 +2671,19 @@ function offerCard(){
     </a>`;
 }
 
+/* Traditional look preview: the toran, the welcome line and the little diya
+   between sections are added after each page is drawn, only in that mode. */
+const TRAD_DIYA = `<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4c2.6 3.4 3 6.2.0 9.2-3-3-2.6-5.8 0-9.2z" fill="#F29A1F"/><path d="M16 7.6c1 1.5 1.1 2.7 0 4-1.1-1.3-1-2.5 0-4z" fill="#FCE38A"/><path d="M4 17h24c-1 5.6-5.8 9-12 9S5 22.6 4 17z" fill="#C99A3A"/><path d="M8 17c1.5 2.4 4.4 3.8 8 3.8s6.5-1.4 8-3.8" fill="none" stroke="#7A5310" stroke-width="1"/><rect x="11" y="26" width="10" height="2.4" rx="1.2" fill="#94691C"/></svg>`;
+function decorateTrad(r){
+  if (!document.documentElement.classList.contains("trad")) return;
+  if (r === "") view.insertAdjacentHTML("afterbegin",
+    `<div class="trad-toran" aria-hidden="true"></div>
+     <p class="trad-welcome mr">द कला श्री मध्ये आपलं स्वागत 🙏<small>Handmade Rajwadi jewellery · Dighi, Pune</small></p>`);
+  view.querySelectorAll(".sechead").forEach(h =>
+    h.insertAdjacentHTML("beforebegin", `<div class="trad-orn" aria-hidden="true"><i></i>${TRAD_DIYA}<i></i></div>`));
+  if (!document.querySelector(".trad-pill")) document.body.insertAdjacentHTML("beforeend",
+    `<span class="trad-pill">Traditional look (preview) · <a href="?look=normal#/">switch back</a></span>`);
+}
 function home(){
   const hero = (CATALOGUE.hero || {});
   const cats = catsInUse();
@@ -3011,8 +3142,9 @@ function saveOrder(o){
   let body;
   try {
     body = JSON.stringify({
-      ref: o.ref, name: o.name, phone: o.phone, pin: o.pin, addr: o.addr,
+      ref: o.ref, name: o.name, phone: o.phone, pin: o.pin, addr: o.addr, state: o.state || "",
       pay: o.pay, poth: o.poth, voice: (typeof VOICE === "string" ? VOICE : ""),
+      coupon: (o.totals && o.totals.cpCode) || "",
       items: o.items.map(l => ({code: l.code, title: l.title, qty: l.qty,
                                 price: l.price, size: l.size || "", color: l.color || ""}))
     });
@@ -3054,7 +3186,8 @@ function saveOrder(o){
     if (r.status === 409)
       return {saved: false, gone: (d.gone || []).map(g => g.title || g.code).filter(Boolean)};
     /* The code the book actually gave it comes back with the answer. */
-    return {saved: !!(d && d.stored), ref: (d && d.ref) || ""};
+    return {saved: !!(d && d.stored), ref: (d && d.ref) || "", coupon: (d && d.coupon) || null,
+            why: (d && !d.stored && d.why) || ""};
   }).catch(() => ({saved: false}));
 
   /* Nobody should stand there watching a spinner. If the network is having a
@@ -3150,6 +3283,12 @@ function orderView(params){
         <span class="err"></span>
         <span class="pinsay" id="f-pinsay"></span>
       </div>
+      <div class="field" style="max-width:320px">
+        <label for="f-state">State</label>
+        <select id="f-state" name="state">${STATES.map(st =>
+          `<option value="${esc(st)}" ${(BUYER.state || HOME_STATE) === st ? "selected" : ""}>${esc(st)}</option>`).join("")}</select>
+        <span class="hint" id="f-statesay">Outside Maharashtra: ${rupees(OUT_STATE_FEE)} extra for delivery.</span>
+      </div>
       <div class="field">
         <label for="f-addr">Full address</label>
         <textarea id="f-addr" name="addr" rows="4" autocomplete="street-address" placeholder="Flat and building, lane, landmark, city">${esc(BUYER.addr)}</textarea>
@@ -3191,6 +3330,16 @@ function orderView(params){
         <div><b>We confirm on WhatsApp</b> · usually within the hour</div>
       </div>
 
+      <div class="field coupon" id="cpBox">
+        <label for="f-coupon">Coupon code <em>optional</em></label>
+        <div class="cprow">
+          <input id="f-coupon" name="coupon" autocomplete="off" autocapitalize="characters" spellcheck="false"
+                 maxlength="20" placeholder="DIWALI10" value="${esc(savedCoupon())}">
+          <button type="button" class="btn ghost" id="cpApply">Apply</button>
+        </div>
+        <span class="cpsay" id="cpSay" role="status" aria-live="polite"></span>
+      </div>
+
       <button class="btn wide" type="submit" style="margin-top:4px">Place the order</button>
       <p class="hint" style="margin:0;text-align:center">Your order is written down with us, and WhatsApp opens with it already filled in. Tap send and it reaches us.</p>
       ${waOrderBox(lines, total - of.off)}
@@ -3199,8 +3348,10 @@ function orderView(params){
     <aside class="summary">
       <h3>${lines.reduce((a,l)=>a+l.qty,0)} piece${lines.reduce((a,l)=>a+l.qty,0)===1?"":"s"}</h3>
       ${lines.map(l => `<div class="srow"><span>${esc(titleOf(l.it))} <span class="muted">× ${l.qty}</span></span><span class="rupee">${rupees(l.it.price*l.qty)}</span></div>`).join("")}
-      ${of.off ? `<div class="srow offerrow"><span>Offer \u00b7 ${of.n} pieces</span><span class="rupee">${minus(of.off)}</span></div>` : ""}
+      ${of.off ? `<div class="srow offerrow" id="offerRow"><span>Offer \u00b7 ${of.n} pieces</span><span class="rupee">${minus(of.off)}</span></div>` : ""}
+      <div class="srow offerrow" id="cpRow" hidden><span id="cpLbl">Coupon</span><span class="rupee" id="cpVal"></span></div>
       <div class="srow" id="shipRow"><span id="shipLbl">Shipping</span><span id="shipVal">${ship ? rupees(ship) : "Free"}</span></div>
+      <div class="srow" id="awayRow" hidden><span>Outside Maharashtra</span><span class="rupee">+${rupees(OUT_STATE_FEE)}</span></div>
       <div class="srow" id="codRow" hidden><span>Cash on delivery</span><span class="rupee">${rupees(COD_EXTRA)}</span></div>
       <div class="srow total"><span>Total</span><span class="rupee" id="grandTotal">${rupees(total - of.off + ship)}</span></div>
       ${offerNudge(of)}
@@ -3230,6 +3381,23 @@ function placedView(){
          find you something close.</p>
     </div>` : ""}
 
+    ${o.movedFrom ? `<div class="gonebox" style="text-align:left;margin:18px auto 0;max-width:520px">
+      <b>Your order number is ${esc(o.ref)}</b>
+      <p>Another order took ${esc(o.movedFrom)} a moment before yours. If you have already sent the
+         WhatsApp message, please send the one below as well, so we match it to the right order.</p>
+    </div>` : ""}
+
+    ${o.failed ? `<div class="gonebox" style="text-align:left;margin:18px auto 0;max-width:520px">
+      <b>We couldn't save this order on our side</b>
+      <p>Please make sure the WhatsApp message reaches us. It has your whole order, and we will take it
+         from there. If it didn't send, use the button below.</p>
+    </div>` : ""}
+
+    ${o.couponDropped ? `<div class="gonebox" style="text-align:left;margin:18px auto 0;max-width:520px">
+      <b>Your coupon didn't go through</b>
+      <p>${esc(o.couponDropped)} Your order is in without it — we'll confirm the final amount on WhatsApp.</p>
+    </div>` : ""}
+
     ${o.payFailed ? `<div class="gonebox" style="text-align:left;margin:18px auto 0;max-width:520px">
       <b>The payment page would not open</b>
       <p>Nothing has been charged. Your order is written down under that code —
@@ -3248,6 +3416,7 @@ function placedView(){
         l.color ? ` <span class="muted">· ${esc(l.color)}</span>` : ""}${
         l.size ? ` <span class="muted">${esc(l.size)}″</span>` : ""} <span class="muted">× ${l.qty}</span></span><span class="rupee">${rupees(l.price * l.qty)}</span></div>`).join("")}
       ${o.totals && o.totals.off ? `<div class="srow offerrow"><span>Multi-piece offer</span><span class="rupee">${minus(o.totals.off)}</span></div>` : ""}
+      ${o.totals && o.totals.cpOff ? `<div class="srow offerrow"><span>Coupon ${esc(o.totals.cpCode)}</span><span class="rupee">${minus(o.totals.cpOff)}</span></div>` : ""}
       <div class="srow total"><span>Total</span><span class="rupee">${rupees(o.total)}</span></div>
       ${(o.poth && !o.items.some(l => l.size)) ? `<div class="srow"><span>Poth length</span><span>${esc(o.poth)} inches</span></div>` : ""}
       <div class="srow"><span>Paying by</span><span>${esc(payName(o.pay))}${o.totals && o.totals.cod ? ` · +${rupees(o.totals.cod)}` : ""}</span></div>
@@ -3556,7 +3725,7 @@ const PAGES = {
     </ul>
     <p style="margin-top:20px">We re-polish any piece bought from us once, free, in the first year. Post it to us or drop it at the Dighi address.</p>`),
   shipping: () => page("पाठवणी","Shipping & COD",`
-    <p><b>Free insured shipping</b> on every order over ${rupees(SHIP_FREE_OVER)}. Below that it is a flat ₹79.</p>
+    <p><b>Free insured shipping</b> on every order over ${rupees(SHIP_FREE_OVER)}. Below that it is a flat ₹79. Delivery outside Maharashtra costs ${rupees(OUT_STATE_FEE)} more.</p>
     ${OFFER.on ? `<p><b>Buy more, save more.</b> Any 2 pieces in one order: ${rupees(OFFER.per)} off. 3 pieces:
        ${rupees(2 * OFFER.per)} off — and ${rupees(OFFER.per)} more for every piece after that, from any collection.
        Shipping on that order is free. It is worked out for you on the order page — there is no code to
@@ -3602,7 +3771,7 @@ const PAGES = {
 
     ${H}Prices</h3>
     <p>Prices are in Indian rupees and include GST${LEGAL.gst ? ` (GSTIN ${LEGAL.gst})` : ""}.
-       Shipping is free over ${rupees(SHIP_FREE_OVER)} and ${rupees(SHIP_FLAT)} below that.
+       Shipping is free over ${rupees(SHIP_FREE_OVER)} and ${rupees(SHIP_FLAT)} below that; outside Maharashtra add ${rupees(OUT_STATE_FEE)}.
        Cash on delivery, where it is offered on a piece, costs ${rupees(COD_EXTRA)} extra,
        which is what the courier charges us for carrying cash.</p>
     <p>We may change a price at any time, but never on an order already placed. If a piece
@@ -3850,8 +4019,8 @@ function punePage(){
   const anyCod = COD_ON && ITEMS.some(codOk);
   const hello = waLink("Namaskar The Qala \u{1F64F} I saw your page and would like to see your jewellery.");
   const ship = OFFER.on
-    ? `Free insured shipping on ${OFFER.min} or more pieces, or over ${rupees(SHIP_FREE_OVER)}; ${rupees(SHIP_FLAT)} otherwise.`
-    : `Free insured shipping over ${rupees(SHIP_FREE_OVER)}; ${rupees(SHIP_FLAT)} below that.`;
+    ? `Free insured shipping on ${OFFER.min} or more pieces, or over ${rupees(SHIP_FREE_OVER)}; ${rupees(SHIP_FLAT)} otherwise. Outside Maharashtra: ${rupees(OUT_STATE_FEE)} extra.`
+    : `Free insured shipping over ${rupees(SHIP_FREE_OVER)}; ${rupees(SHIP_FLAT)} below that. Outside Maharashtra: ${rupees(OUT_STATE_FEE)} extra.`;
   return `
   <div class="wrap pune">
     <div class="pune-top">
@@ -4051,6 +4220,7 @@ function render(){
   else html = notFound();
 
   view.innerHTML = html;
+  decorateTrad(r);
   nameThePage(r, parts, params);
   /* The corner WhatsApp button asks about whatever is on screen. */
   {
@@ -4328,6 +4498,25 @@ function wire(route){
     const form = $("#orderForm");
     if (!form) return;
     loadRef();                 /* so the code is in hand by the time she taps */
+    /* ...and kept fresh (29 Nov 2026). The number goes into the WhatsApp
+       message the moment she taps, before the book has answered. Asked only
+       once, it went stale while she typed: anybody else's order in those
+       minutes — including one added in the office — took that number, her
+       message carried theirs, and hers was written under the next one. So it
+       is asked again as she types, every 20 seconds, when she comes back to
+       the tab, and as her finger lands on the button. */
+    {
+      let typed = 0;
+      const fresh = () => { if ($("#orderForm") && !document.hidden) loadRef(); };
+      form.addEventListener("input", () => { clearTimeout(typed); typed = setTimeout(fresh, 1500); });
+      const tick = setInterval(() => { if (!$("#orderForm")) clearInterval(tick); else fresh(); }, 20000);
+      const btn = form.querySelector("button[type=submit]");
+      if (btn) { btn.addEventListener("pointerdown", fresh); btn.addEventListener("touchstart", fresh, {passive: true}); }
+      if (!window.__qalaRefVis) {
+        window.__qalaRefVis = true;
+        document.addEventListener("visibilitychange", () => { if (!document.hidden && $("#orderForm")) loadRef(); });
+      }
+    }
     voiceWire();
     const lines = orderLines(parseHash().params);
 
@@ -4339,26 +4528,88 @@ function wire(route){
     ];
     const payNow = () => (form.querySelector("input[name=pay]:checked") || {}).value || "online";
     const needsAddress = () => payNow() !== "shop";
+    /* Outside Maharashtra: the state she picked, or a pincode that is not a
+       Maharashtra one (the server charges on either). */
+    const stateNow = () => (form.state ? form.state.value : HOME_STATE);
+    const pinNow = () => (form.pin ? form.pin.value.replace(/\D/g, "") : "");
+    const awayNow = () => stateNow() !== HOME_STATE || (pinNow().length === 6 && !mhPin(pinNow()));
     const goods = lines.reduce((a, l) => a + l.it.price * l.qty, 0);
     const offOff = offerFor(lines).off;
 
+    /* The coupon: asked about once, then worked out on every refresh. */
+    COUPON = null;
+    const cpNow = () => {
+      if (!COUPON) return null;
+      const f = couponFigure(COUPON, goods, offOff);
+      return f.off ? {code: COUPON.code, off: f.off, replaces: !!f.replaces, says: couponSays(COUPON)} : null;
+    };
+    const cpTell = (text, kind) => {
+      const el = $("#cpSay"); if (!el) return;
+      el.textContent = text || ""; el.className = "cpsay" + (kind ? " " + kind : "");
+    };
+    const applyCoupon = async quiet => {
+      const input = form.coupon, btn = $("#cpApply");
+      if (!input) return;
+      if (COUPON) { COUPON = null; keepCoupon(""); input.value = ""; input.disabled = false;
+                    btn.textContent = "Apply"; cpTell(""); refresh(); input.focus(); return; }
+      const code = couponCodeOf(input.value);
+      if (!code) { if (!quiet) cpTell("Type the code first.", "bad"); return; }
+      btn.disabled = true; cpTell("Checking…");
+      let d = {};
+      try { d = await (await fetch("/api/coupon?code=" + encodeURIComponent(code), {cache: "no-store"})).json(); }
+      catch (e) { d = {ok: false, why: "Couldn't reach us to check it. Try again?"}; }
+      btn.disabled = false;
+      if (!d.ok) { cpTell(d.why || "That code didn't work.", "bad"); if (quiet) keepCoupon(""); return; }
+      const f = couponFigure(d.coupon, goods, offOff);
+      if (!f.off) { cpTell(f.why, "bad"); return; }
+      COUPON = d.coupon; keepCoupon(COUPON.code);
+      input.value = COUPON.code; input.disabled = true; btn.textContent = "Remove";
+      track("coupon_applied", {coupon: COUPON.code});
+      refresh();
+    };
+
     /* collecting at the shop needs no address, and the total moves with the choice */
     const refresh = () => {
-      const t = orderTotals(goods, payNow(), offOff);
-      const shipRow = $("#shipRow"), codRow = $("#codRow");
+      const cp = cpNow();
+      const t = orderTotals(goods, payNow(), offOff, awayNow(), cp);
+      const cpRow = $("#cpRow"), offerRow = $("#offerRow");
+      if (cpRow) {
+        cpRow.hidden = !t.cpOff;
+        if (t.cpOff) { $("#cpLbl").textContent = `Coupon ${t.cpCode}`; $("#cpVal").textContent = minus(t.cpOff); }
+      }
+      if (offerRow) offerRow.hidden = !t.off;
+      if (COUPON && cp) cpTell(`${cp.says} applied — you save ${rupees(t.cpOff)}${cp.replaces ? " (instead of the multi-piece offer)" : ""}. New total ${rupees(t.total)}.`, "good");
+      const shipRow = $("#shipRow"), codRow = $("#codRow"), awayRow = $("#awayRow");
+      if (awayRow) awayRow.hidden = !t.awayFee;
+      const say = $("#f-statesay");
+      if (say) {
+        const pinAway = pinNow().length === 6 && !mhPin(pinNow());
+        say.textContent = pinAway && stateNow() === HOME_STATE
+          ? `This pincode is outside Maharashtra — please choose your state. ${rupees(OUT_STATE_FEE)} extra for delivery.`
+          : t.awayFee ? `Delivery outside Maharashtra: ${rupees(OUT_STATE_FEE)} extra, added to your total.`
+          : `Outside Maharashtra: ${rupees(OUT_STATE_FEE)} extra for delivery.`;
+      }
       if (shipRow) {
         $("#shipLbl").textContent = t.pickup ? "Collecting at" : "Shipping";
         $("#shipVal").textContent = t.pickup ? "The shop, Dighi" : (t.ship ? rupees(t.ship) : "Free");
       }
       if (codRow) codRow.hidden = !t.cod;
       $("#grandTotal").textContent = rupees(t.total);
-      document.querySelectorAll("#f-pin, #f-addr").forEach(el => {
+      document.querySelectorAll("#f-pin, #f-addr, #f-state").forEach(el => {
         const field = el.closest(".field");
         field.hidden = !needsAddress();
-        if (!needsAddress()) { field.classList.remove("bad"); field.querySelector(".err").textContent = ""; }
+        const er = field.querySelector(".err");
+        if (!needsAddress()) { field.classList.remove("bad"); if (er) er.textContent = ""; }
       });
     };
     form.querySelectorAll("input[name=pay]").forEach(r => r.onchange = refresh);
+    if ($("#cpApply")) {
+      $("#cpApply").onclick = () => applyCoupon(false);
+      form.coupon.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); applyCoupon(false); } });
+      if (form.coupon.value) applyCoupon(true);
+    }
+    if (form.state) form.state.onchange = refresh;
+    if (form.pin) form.pin.addEventListener("input", refresh);
     refresh();
 
     /* One length per sized piece, in the order the dropdowns were drawn.
@@ -4396,6 +4647,7 @@ function wire(route){
         phone: form.phone.value.replace(/\D/g, "").slice(-10),
         pin: form.pin.value.trim(),
         addr: form.addr.value.trim(),
+        state: stateNow(),
         poth: form.poth ? form.poth.value : (picked[0] ? picked[0].size : ""),
 
         pay: payNow()
@@ -4411,7 +4663,7 @@ function wire(route){
                   url: pieceUrl(l.it.code), size: chose ? chose.size : "", color: l.color || ""};
         }),
         pay: payNow(),
-        totals: orderTotals(goods, payNow(), offOff)
+        totals: orderTotals(goods, payNow(), offOff, awayNow(), cpNow())
       });
       o.total = o.totals.total;
       o.text = orderWaText(o);
@@ -4451,12 +4703,19 @@ function wire(route){
         o.saved = !!res.saved;
         o.slow  = !!res.slow;
         o.gone  = res.gone || [];
+        /* The book has the last word on a coupon too: ended or used up in the
+           minute since she applied it. The order went in without it. */
+        if (res.coupon && res.coupon.ok === false && o.totals.cpOff) o.couponDropped = res.coupon.why || "";
+        if (res.coupon && res.coupon.ok) keepCoupon("");
 
         /* The book has the last word on the number. If it differs from the one
            the page had — two orders in the same moment — the thank-you page
            shows the real one, and the WhatsApp message on it is rewritten so
            that sending it again sends the right code. */
-        if (res.ref && res.ref !== o.ref) { o.ref = res.ref; o.text = orderWaText(o); }
+        if (res.ref && res.ref !== o.ref) { o.movedFrom = o.ref; o.ref = res.ref; o.text = orderWaText(o); }
+        /* Refused outright (not sold out, not just slow): say so, so she
+           knows the message she sent is what we have to go on. */
+        o.failed = !res.saved && !res.slow && !(res.gone || []).length ? (res.why || "unknown") : "";
         /* That code has been used. A second order from the same open page has
            to ask for a fresh one, or it would fall back to a guess. */
         NEXT_REF = ""; loadRef();
@@ -4466,7 +4725,7 @@ function wire(route){
            twice and every figure can be traced back to a row. */
         if (o.saved && !o.gone.length){
           track("purchase", {transaction_id: o.ref, currency: "INR",
-            value: o.totals.total, shipping: o.totals.ship,
+            value: o.totals.total, shipping: o.totals.ship + (o.totals.awayFee || 0),
             items: o.items.map(l => ({item_id: l.code, item_name: l.title,
                                       price: l.price, quantity: l.qty}))});
           if (ADS_ID && ADS_ORDER)

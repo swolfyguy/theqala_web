@@ -232,3 +232,30 @@ CREATE TABLE IF NOT EXISTS tally (
 --   ALTER TABLE parcels ADD COLUMN phone TEXT DEFAULT '';
 CREATE INDEX IF NOT EXISTS parcels_ref   ON parcels (ref);
 CREATE INDEX IF NOT EXISTS parcels_phone ON parcels (phone);
+
+-- ---------------------------------------------------------------------------
+-- Coupon codes the shop hands out (29 Nov 2026). Made, switched on and off,
+-- and deleted in the office at /office/coupons/. The website also makes this
+-- table by itself the first time it is needed, so pasting this is optional.
+--   kind       pct (percent off) or rs (rupees off)
+--   value      the percent, or the rupees
+--   min_order  smallest order it works on, in rupees, 0 for any
+--   max_off    for a percent: the most it can take off, 0 for no cap
+--   max_uses   how many orders can use it, 0 for no limit. Counted from the
+--              orders themselves, leaving out cancelled ones
+--   until      last day it works (YYYY-MM-DD, India time), empty for no end
+--   with_offer 1 when it adds on top of the buy-2 offer, 0 when it replaces it
+CREATE TABLE IF NOT EXISTS coupons (
+  code       TEXT PRIMARY KEY,
+  kind       TEXT NOT NULL,
+  value      INTEGER NOT NULL,
+  min_order  INTEGER NOT NULL DEFAULT 0,
+  max_off    INTEGER NOT NULL DEFAULT 0,
+  max_uses   INTEGER NOT NULL DEFAULT 0,
+  until      TEXT NOT NULL DEFAULT '',
+  with_offer INTEGER NOT NULL DEFAULT 1,
+  active     INTEGER NOT NULL DEFAULT 1,
+  note       TEXT NOT NULL DEFAULT '',
+  made_at    TEXT NOT NULL,
+  made_by    TEXT NOT NULL DEFAULT ''
+);

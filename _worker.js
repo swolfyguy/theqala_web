@@ -27,6 +27,30 @@ const SHIP_FREE_OVER = 1499;
 const SHIP_FLAT      = 79;
 const COD_EXTRA      = 200;
 
+/* Delivery outside Maharashtra costs ₹100 more (29 Nov 2026), on top of the
+   usual shipping and even when shipping is free. Same list and rule as
+   index.html. A pincode outside Maharashtra counts as outside whatever state
+   was picked, so choosing "Maharashtra" by mistake does not skip it. The state
+   she picks is kept at the end of the address (", Karnataka"), so the order
+   book can work the charge out again when an order is edited. */
+const OUT_STATE_FEE = 100;
+const HOME_STATE    = "Maharashtra";
+const STATES = ["Maharashtra", "Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", "Chhattisgarh", "Goa",
+  "Gujarat", "Haryana", "Himachal Pradesh", "Jharkhand", "Karnataka", "Kerala", "Madhya Pradesh", "Manipur",
+  "Meghalaya", "Mizoram", "Nagaland", "Odisha", "Punjab", "Rajasthan", "Sikkim", "Tamil Nadu", "Telangana",
+  "Tripura", "Uttar Pradesh", "Uttarakhand", "West Bengal", "Andaman and Nicobar Islands", "Chandigarh",
+  "Dadra and Nagar Haveli and Daman and Diu", "Delhi", "Jammu and Kashmir", "Ladakh", "Lakshadweep", "Puducherry"];
+/* Maharashtra pincodes start 40–44, except 403 (Goa). */
+const mhPin = pin => /^4[0-4]\d{4}$/.test(String(pin || "")) && !/^403/.test(String(pin));
+const stateInAddress = addr => {
+  const m = String(addr || "").match(/,\s*([A-Za-z ]+)$/);
+  return m && STATES.includes(m[1].trim()) ? m[1].trim() : "";
+};
+/* Is this order going outside Maharashtra? Collecting at the shop never is. */
+const isAway = (pay, pincode, address) => pay !== "shop" && (
+  !mhPin(pincode) || (stateInAddress(address) && stateInAddress(address) !== HOME_STATE));
+const awayFee = o => isAway(o.pay, o.pincode, o.address) ? OUT_STATE_FEE : 0;
+
 /* The multi-piece offer (since 25 Oct 2026; before that it was 10% off two
    from the same collection). Any pieces, any collection, in one order:
    2 pieces ₹100 off, 3 pieces ₹200 off, and ₹100 more for every piece after
@@ -223,6 +247,10 @@ export default {
       if (path === "/api/ev"        && request.method === "POST") return metaEvent(request, env);
       if (path === "/api/me" || path.startsWith("/api/me/"))      return meApi(request, env, path);
       if (path === "/api/track"     && request.method === "POST") return trackApi(request, env);
+      if (path === "/api/coupon"    && request.method === "GET")  return couponCheck(request, env, url);
+      /* The coupon book's API. Not /office/coupons: trailing slashes are
+         stripped above, so that would be the page of that name. */
+      if (path === "/office/coupon-book")                         return couponBook(request, env);
       if (path === "/office/tally"  && request.method === "GET")  return tallyOut(request, env);
       if (path === "/office/login"  && request.method === "POST") return login(request, env);
       if (path === "/office/logout" && request.method === "POST") return logout();
@@ -251,7 +279,8 @@ export default {
          below — this only saves showing a page to somebody who cannot use it. */
       if (path === "/studio" || path.startsWith("/studio/")
           || path === "/office/new" || path === "/office/parcels"
-          || path === "/office/visits" || path === "/office/label") {
+          || path === "/office/visits" || path === "/office/label"
+          || path === "/office/coupons") {
         const who = await whoGoes(request, env);
         if (!who.ok) return Response.redirect(
           url.origin + "/office/?next=" + encodeURIComponent(url.pathname + url.search), 302);
@@ -325,7 +354,55 @@ async function putOrder(env, ref, o, items) {
 const rowFor = (env, ref) =>
   env.DB.prepare("SELECT ref, phone, items FROM orders WHERE ref = ?").bind(ref).first();
 
+/* Every order that did NOT go into the book is written down too (29 Nov 2026).
+   The page opens WhatsApp in the same tap, before the book has answered, so a
+   customer whose order was refused still sends the shop an order number — one
+   that then belongs to nobody, or soon to somebody else. Keeping the refusals
+   means the office can see who tried, with what, and why it failed. */
 async function takeOrder(request, env) {
+  const raw = await request.text();
+  const res = await takeOrderNow(new Request(request.url, {method: "POST", body: raw, headers: request.headers}), env);
+  try {
+    const d = await res.clone().json();
+    if (!d.stored && env.DB) await noteMiss(env, raw, MISS_SAYS[d.why] || d.why || ("HTTP " + res.status));
+  } catch (e) { /* never let the note get in the way of the answer */ }
+  return res;
+}
+
+const MISS_SAYS = {
+  "bad body": "The page sent something unreadable",
+  name: "Name missing or too short", phone: "Phone number not valid", pay: "No way of paying chosen",
+  poth: "Poth length not one we make", pincode: "Pincode not 6 digits", address: "Address too short",
+  items: "No pieces in the order", "item qty": "A quantity was wrong", "item price": "A price was wrong",
+  "item size": "A length was wrong", "too many today": "More than 8 orders from this number today",
+  busy: "Too many orders in the same minute", "sold out": "A piece had just sold out",
+  "write failed": "The order book could not write it (database trouble)", "no database": "No database attached"
+};
+async function noteMiss(env, raw, why) {
+  let b = {};
+  try { b = JSON.parse(raw); } catch (e) {}
+  const s = (v, n) => String(v == null ? "" : v).replace(/\s+/g, " ").trim().slice(0, n);
+  const phone = String(b.phone || "").replace(/\D/g, "").slice(-10);
+  const ref = s(b.ref, 20);
+  const items = Array.isArray(b.items)
+    ? JSON.stringify(b.items.slice(0, 12).map(l => ({code: s(l && l.code, 64), qty: Number(l && l.qty) || 1, price: Number(l && l.price) || 0})))
+    : "[]";
+  await env.DB.prepare(`CREATE TABLE IF NOT EXISTS order_misses (
+    at TEXT NOT NULL, ref TEXT NOT NULL DEFAULT '', name TEXT NOT NULL DEFAULT '', phone TEXT NOT NULL DEFAULT '',
+    why TEXT NOT NULL DEFAULT '', items TEXT NOT NULL DEFAULT '[]', pay TEXT NOT NULL DEFAULT '')`).run();
+  /* The page sends each order twice on purpose (see saveOrder in index.html),
+     so the same refusal arrives twice. One line is enough. */
+  const since = new Date(Date.now() - 10 * 60e3).toISOString();
+  const twin = await env.DB.prepare(
+    "SELECT 1 FROM order_misses WHERE ref = ? AND phone = ? AND why = ? AND at > ? LIMIT 1").bind(ref, phone, String(why), since).first();
+  if (twin) return;
+  await env.DB.prepare("INSERT INTO order_misses (at, ref, name, phone, why, items, pay) VALUES (?,?,?,?,?,?,?)")
+    .bind(new Date().toISOString(), ref, s(b.name, 80), phone, s(why, 200), items, s(b.pay, 10)).run();
+  /* Kept for three months, then swept. */
+  await env.DB.prepare("DELETE FROM order_misses WHERE at < ?").bind(new Date(Date.now() - 90 * 864e5).toISOString()).run();
+}
+
+async function takeOrderNow(request, env) {
   if (!env.DB) return json({ok: false, stored: false, why: "no database"}, 200);
 
   let body;
@@ -363,7 +440,15 @@ async function takeOrder(request, env) {
     await howManyMade(env);
     repriceItems(o);
     applyOffer(o);
-    const items = JSON.stringify(o.offerLine ? [...o.items, o.offerLine] : o.items);
+    /* Her coupon, after the multi-piece offer. A code that is no good (ended,
+       used up, switched off since she applied it) never stops the order —
+       the order goes in without it and the page is told why. */
+    let coupon = null;
+    if (o.coupon) {
+      try { coupon = await applyCoupon(env, o, o.coupon, o.wanted); }
+      catch (e) { coupon = {ok: false, code: o.coupon, why: "Coupons could not be checked just now."}; }
+    }
+    const items = JSON.stringify([...o.items, o.offerLine, o.couponLine].filter(Boolean));
     if (o.wanted && sameOrder(await rowFor(env, o.wanted), o, items))
       return json({ok: true, stored: true, ref: o.wanted});
 
@@ -419,7 +504,9 @@ async function takeOrder(request, env) {
 
     const heard = await keepVoice(env, ref, o.voice);
 
-    return json({ok: true, stored: true, ref, voice: heard});
+    /* asked = the number her page put in the WhatsApp message. When somebody
+       else's order took it a moment earlier, hers is in the book as `ref`. */
+    return json({ok: true, stored: true, ref, voice: heard, coupon, asked: o.wanted || ""});
   } catch (err) {
     /* Database trouble is our problem, not the customer's. */
     return json({ok: false, stored: false, why: "write failed"}, 200);
@@ -453,7 +540,9 @@ function clean(b) {
 
   const pickup  = pay === "shop";
   const pincode = pickup ? "" : String(b.pin || "").replace(/\D/g, "").slice(0, 6);
-  const address = pickup ? "" : s(b.addr, 400);
+  const state   = STATES.includes(s(b.state, 60)) ? s(b.state, 60) : "";
+  let address   = pickup ? "" : s(b.addr, 400);
+  if (address && state && stateInAddress(address) !== state) address = (address + ", " + state).slice(0, 460);
   if (!pickup && !/^\d{6}$/.test(pincode)) return {error: "pincode"};
   if (!pickup && address.length < 12)      return {error: "address"};
 
@@ -486,7 +575,7 @@ function clean(b) {
 
   /* Totals are recomputed here. Whatever the browser said is ignored. */
   const goods    = items.reduce((a, l) => a + l.price * l.qty, 0);
-  const shipping = pickup ? 0 : (goods >= SHIP_FREE_OVER ? 0 : SHIP_FLAT);
+  const shipping = pickup ? 0 : (goods >= SHIP_FREE_OVER ? 0 : SHIP_FLAT) + (isAway(pay, pincode, address) ? OUT_STATE_FEE : 0);
   const cod_fee  = pay === "cod" ? COD_EXTRA : 0;
 
   /* The code the page was given while she filled the form. It is not trusted
@@ -494,8 +583,12 @@ function clean(b) {
      a repeated send harmless, so it is carried through. */
   const wanted = REF_NEW.test(String(b.ref || "")) ? String(b.ref) : "";
 
+  /* A coupon code she typed, if any. Only its shape is checked here — whether
+     it is real and what it is worth is applyCoupon()'s business. */
+  const coupon = couponCode(b.coupon);
+
   return {
-    wanted, voice,
+    wanted, voice, coupon,
     placed_at: new Date().toISOString(), name, phone, pincode, address,
     pay, poth, items, goods, shipping, cod_fee, total: goods + shipping + cod_fee
   };
@@ -646,7 +739,7 @@ function repriceItems(o) {
     else { delete l.was; delete l.off; }
   }
   o.goods    = o.items.reduce((a, l) => a + l.price * l.qty, 0);
-  o.shipping = o.pay === "shop" ? 0 : (o.goods >= SHIP_FREE_OVER ? 0 : SHIP_FLAT);
+  o.shipping = o.pay === "shop" ? 0 : (o.goods >= SHIP_FREE_OVER ? 0 : SHIP_FLAT) + awayFee(o);
   o.total    = o.goods + o.shipping + o.cod_fee;
   return o;
 }
@@ -678,9 +771,213 @@ function applyOffer(o) {
   o.offerLine = {code: OFFER.code, title: `Buy ${n}, \u20b9${off} off + free shipping`,
                  qty: 1, price: -off};
   o.goods    = o.goods - off;
-  o.shipping = 0;
+  o.shipping = awayFee(o);          // shipping is free with the offer; outside Maharashtra still adds ₹100
   o.total    = o.goods + o.shipping + o.cod_fee;
   return o;
+}
+
+/* ===========================================================================
+   Coupon codes (29 Nov 2026)
+   ===========================================================================
+   The shop makes codes in the office (/office/coupons/): a percent off or
+   rupees off, with an optional smallest order, a cap on a percent, a limit on
+   how many orders can use it, and a last day. She types one on the order page.
+
+   Like the buy-2 offer, a coupon travels as one extra line on the order with a
+   negative price — code COUPON-<CODE> — so the lines still add up to `goods`
+   and the order book's shape did not change. The line also carries the rule it
+   was worked out by, so an order changed later keeps what she was promised.
+
+   How many times a code has been used is counted from the orders themselves
+   (cancelled and binned ones don't count) — there is no second tally to drift.
+
+   couponFigure() is the same sum as in index.html, so the total she sees is
+   the total in the book.
+
+   The table makes itself the first time it is needed — nothing to paste into
+   the D1 console. It is in schema.sql too. */
+const COUPON_PREFIX = "COUPON-";
+const isCouponLine = l => !!l && String(l.code || "").startsWith(COUPON_PREFIX);
+/* Letters, digits and dashes, 3 to 20 long, kept in capitals. */
+const couponCode = v => {
+  const c = String(v == null ? "" : v).trim().toUpperCase().replace(/\s+/g, "");
+  return /^[A-Z0-9][A-Z0-9-]{2,19}$/.test(c) ? c : "";
+};
+
+let COUPONS_READY = false;
+async function couponTable(env) {
+  if (COUPONS_READY) return;
+  await env.DB.prepare(`CREATE TABLE IF NOT EXISTS coupons (
+    code       TEXT PRIMARY KEY,
+    kind       TEXT NOT NULL,
+    value      INTEGER NOT NULL,
+    min_order  INTEGER NOT NULL DEFAULT 0,
+    max_off    INTEGER NOT NULL DEFAULT 0,
+    max_uses   INTEGER NOT NULL DEFAULT 0,
+    until      TEXT NOT NULL DEFAULT '',
+    with_offer INTEGER NOT NULL DEFAULT 1,
+    active     INTEGER NOT NULL DEFAULT 1,
+    note       TEXT NOT NULL DEFAULT '',
+    made_at    TEXT NOT NULL,
+    made_by    TEXT NOT NULL DEFAULT ''
+  )`).run();
+  COUPONS_READY = true;
+}
+
+/* How many orders have used a code. `but` leaves one order out: the same
+   order sent twice must not find its own first copy and call the code used up. */
+async function couponUses(env, code, but = "") {
+  const r = await env.DB.prepare(
+    `SELECT COUNT(*) AS n FROM orders WHERE items LIKE ? AND ref != ?
+       AND status NOT IN ('cancelled', 'deleted')`
+  ).bind(`%"code":"${COUPON_PREFIX}${code}"%`, but).first();
+  return r ? Number(r.n) || 0 : 0;
+}
+
+async function findCoupon(env, code, but = "") {
+  code = couponCode(code);
+  if (!code || !env.DB) return null;
+  await couponTable(env);
+  const c = await env.DB.prepare("SELECT * FROM coupons WHERE code = ?").bind(code).first();
+  if (!c) return null;
+  c.used = await couponUses(env, code, but);
+  return c;
+}
+
+/* Can this coupon be used today at all — before looking at what is in the bag. */
+function couponOpen(c) {
+  if (!c) return "That code isn't one of ours. Check the spelling?";
+  if (!Number(c.active)) return "That code isn't running right now.";
+  if (c.until && c.until < todayIST()) return "That code has ended.";
+  if (Number(c.max_uses) && Number(c.used) >= Number(c.max_uses)) return "That code has been used up.";
+  return "";
+}
+
+/* What it takes off. goods = the pieces at today's prices, before the
+   multi-piece offer; multi = what that offer already takes off.
+   A coupon that works with the offer comes off what is left after it. One that
+   doesn't replaces the offer when it saves more (and then shipping goes back to
+   the normal rule); when the offer saves more, the offer stays. */
+function couponFigure(c, goods, multi) {
+  const shut = couponOpen(c);
+  if (shut) return {off: 0, why: shut};
+  const min = Number(c.min_order) || 0;
+  if (min && goods < min) return {off: 0, why: `That code is for orders of ${inr(min)} or more.`};
+  const join = !!Number(c.with_offer);
+  const base = join ? goods - multi : goods;
+  let off = c.kind === "pct" ? Math.round(base * Number(c.value) / 100) : Number(c.value);
+  if (c.kind === "pct" && Number(c.max_off)) off = Math.min(off, Number(c.max_off));
+  off = Math.max(0, Math.min(off, base));
+  if (!off) return {off: 0, why: "That code takes nothing off this order."};
+  if (!join && multi && off <= multi)
+    return {off: 0, why: "Your multi-piece offer already saves more — this code can't be added to it."};
+  return {off, replaces: !join && multi > 0};
+}
+const couponSays = c => c.kind === "pct" ? `${Number(c.value)}% off` : `${inr(c.value)} off`;
+
+/* Put a coupon on a cleaned order, after applyOffer(). */
+async function applyCoupon(env, o, raw, but = "") {
+  const code = couponCode(raw);
+  if (!code) return {ok: false, code: String(raw || ""), why: "That isn't a coupon code."};
+  const c = await findCoupon(env, code, but);
+  const goods = o.items.reduce((a, l) => a + l.price * l.qty, 0);
+  const multi = o.offerLine ? -o.offerLine.price : 0;
+  const f = couponFigure(c, goods, multi);
+  if (!f.off) return {ok: false, code, why: f.why};
+  putCoupon(o, code, c, f, goods, multi);
+  return {ok: true, code, off: f.off, replaced: !!f.replaces};
+}
+function putCoupon(o, code, c, f, goods, multi) {
+  if (f.replaces) {
+    o.offerLine = null;
+    o.goods += multi;
+    o.shipping = o.pay === "shop" ? 0 : (goods >= SHIP_FREE_OVER ? 0 : SHIP_FLAT) + awayFee(o);
+  }
+  o.couponLine = {code: COUPON_PREFIX + code, title: `Coupon ${code} · ${couponSays(c)}`, qty: 1, price: -f.off,
+    rule: {kind: c.kind, value: Number(c.value), min_order: Number(c.min_order) || 0,
+           max_off: Number(c.max_off) || 0, with_offer: Number(c.with_offer) ? 1 : 0}};
+  o.goods -= f.off;
+  o.total = o.goods + o.shipping + o.cod_fee;
+}
+/* The office changed the pieces: the same coupon again, by its own rule. */
+function reapplyCoupon(o, line) {
+  const code = String(line.code).slice(COUPON_PREFIX.length);
+  const r = line.rule || {kind: "rs", value: -Number(line.price) || 0, with_offer: 1};
+  const c = Object.assign({active: 1, until: "", max_uses: 0, used: 0}, r);
+  const goods = o.items.reduce((a, l) => a + l.price * l.qty, 0);
+  const multi = o.offerLine ? -o.offerLine.price : 0;
+  const f = couponFigure(c, goods, multi);
+  if (f.off) putCoupon(o, code, c, f, goods, multi);
+}
+
+/* GET /api/coupon?code=DIWALI10 — the order page asks before she places it.
+   Gives back the rule; the page works out the rupees with the same sum. */
+async function couponCheck(request, env, url) {
+  const code = couponCode(url.searchParams.get("code"));
+  if (!code) return json({ok: false, why: "Coupon codes are letters and numbers, like DIWALI10."});
+  try {
+    const c = await findCoupon(env, code);
+    const shut = couponOpen(c);
+    if (shut) return json({ok: false, code, why: shut});
+    return json({ok: true, coupon: {code: c.code, kind: c.kind, value: Number(c.value),
+      min_order: Number(c.min_order) || 0, max_off: Number(c.max_off) || 0,
+      with_offer: Number(c.with_offer) ? 1 : 0, until: c.until || "",
+      active: 1, max_uses: 0, used: 0}});
+  } catch (e) {
+    return json({ok: false, code, why: "Coupons could not be checked just now. Try again in a minute."});
+  }
+}
+
+/* The office's coupon book: GET lists every code with how often it has been
+   used; POST {do: "save" | "on" | "off" | "delete", ...} changes one. */
+async function couponBook(request, env) {
+  const who = await whoGoes(request, env);
+  if (!who.ok) return json({ok: false, login: true, why: who.why}, 401);
+  if (!env.DB)  return json({ok: false, why: "The DB binding is not attached to this project yet."}, 503);
+  await couponTable(env);
+
+  if (request.method === "GET") {
+    const {results} = await env.DB.prepare("SELECT * FROM coupons ORDER BY made_at DESC").all();
+    const list = results || [];
+    for (const c of list) c.used = await couponUses(env, c.code);
+    return json({ok: true, coupons: list, today: todayIST()});
+  }
+  if (request.method !== "POST") return json({ok: false, why: "method"}, 405);
+
+  let b;
+  try { b = await request.json(); } catch { return json({ok: false, why: "bad body"}, 400); }
+  const code = couponCode(b.code);
+  if (!code) return json({ok: false, why: "A code is 3 to 20 letters, numbers or dashes — like DIWALI10."}, 400);
+
+  if (b.do === "delete") {
+    await env.DB.prepare("DELETE FROM coupons WHERE code = ?").bind(code).run();
+    return json({ok: true});
+  }
+  if (b.do === "on" || b.do === "off") {
+    await env.DB.prepare("UPDATE coupons SET active = ? WHERE code = ?").bind(b.do === "on" ? 1 : 0, code).run();
+    return json({ok: true});
+  }
+  if (b.do !== "save") return json({ok: false, why: "Nothing to do."}, 400);
+
+  const kind = b.kind === "pct" ? "pct" : b.kind === "rs" ? "rs" : "";
+  if (!kind) return json({ok: false, why: "Choose percent off or rupees off."}, 400);
+  const whole = v => { const n = Math.floor(Number(v)); return Number.isFinite(n) && n > 0 ? n : 0; };
+  const value = whole(b.value);
+  if (!value) return json({ok: false, why: "How much should it take off?"}, 400);
+  if (kind === "pct" && value > 90) return json({ok: false, why: "A percent coupon can take off at most 90%."}, 400);
+  if (kind === "rs" && value > 100000) return json({ok: false, why: "That is more than any order."}, 400);
+  const until = /^\d{4}-\d{2}-\d{2}$/.test(String(b.until || "")) ? String(b.until) : "";
+  const note = String(b.note || "").replace(/\s+/g, " ").trim().slice(0, 140);
+  await env.DB.prepare(
+    `INSERT INTO coupons (code, kind, value, min_order, max_off, max_uses, until, with_offer, active, note, made_at, made_by)
+     VALUES (?,?,?,?,?,?,?,?,?,?,?,?)
+     ON CONFLICT(code) DO UPDATE SET kind = excluded.kind, value = excluded.value,
+       min_order = excluded.min_order, max_off = excluded.max_off, max_uses = excluded.max_uses,
+       until = excluded.until, with_offer = excluded.with_offer, active = excluded.active, note = excluded.note`
+  ).bind(code, kind, value, whole(b.min_order), kind === "pct" ? whole(b.max_off) : 0, whole(b.max_uses),
+         until, b.with_offer === false || b.with_offer === 0 ? 0 : 1, b.active === false || b.active === 0 ? 0 : 1,
+         note, new Date().toISOString(), String(who.who || "")).run();
+  return json({ok: true, code});
 }
 
 /* What the next order code will most likely be. The checkout page asks for
@@ -822,7 +1119,9 @@ const TALLIES = ["howto_shown", "howto_open", "howto_half", "howto_finished",
                   "visit", "order_page", "browsed", "order_left", "shop_open",
                   "wa_tap", "wa_piece", "wa_order"];
 
-const dayStamp = (d = new Date()) => d.toISOString().slice(0, 10);
+/* The day in India, not in UTC (29 Nov 2026) — so a visit at 1 a.m. counts
+   on the same day the order book shows. Days before this were UTC days. */
+const dayStamp = (d = new Date()) => new Date(d.getTime() + 5.5 * 3600e3).toISOString().slice(0, 10);
 
 /* ===========================================================================
    Meta Conversions API (4 Nov 2026)
@@ -941,12 +1240,25 @@ async function tallyOut(request, env) {
 
   let orders = [];
   try {
+    /* Split by where the order came from (29 Nov 2026): "site" is the
+       website's own order form, anything else was added by hand in the office
+       (whatsapp, instagram, phone, shop). Binned orders are left out. */
     const res = await env.DB.prepare(
-      "SELECT substr(placed_at, 1, 10) AS day, COUNT(*) AS n FROM orders GROUP BY day").all();
+      `SELECT substr(datetime(placed_at, '+330 minutes'), 1, 10) AS day, COALESCE(NULLIF(source, ''), 'site') AS src,
+              COUNT(*) AS n
+         FROM orders WHERE status != 'deleted' GROUP BY day, src`).all();
     orders = (res && res.results) || [];
   } catch (err) { /* no orders table: shouldn't happen, but the tallies alone still work */ }
 
-  return json({ok: true, rows, orders}, 200, {"cache-control": "no-store"});
+  /* Orders that were tried on the website but refused — see noteMiss(). */
+  let misses = [];
+  try {
+    const res = await env.DB.prepare(
+      "SELECT at, ref, name, phone, why, items, pay FROM order_misses ORDER BY at DESC LIMIT 60").all();
+    misses = (res && res.results) || [];
+  } catch (err) { /* nothing refused yet, so no table yet */ }
+
+  return json({ok: true, rows, orders, misses}, 200, {"cache-control": "no-store"});
 }
 
 /* ---------------------------------------------------------------------------
@@ -2535,7 +2847,8 @@ async function updateOrder(request, env, who = "") {
       return json({ok: false, why: "That is more pieces than one order can hold."}, 400);
 
     await howManyMade(env);
-    const old = safeItems(was.items).filter(l => l && l.code !== OFFER.code);
+    const oldCoupon = safeItems(was.items).find(isCouponLine);
+    const old = safeItems(was.items).filter(l => l && l.code !== OFFER.code && !isCouponLine(l));
     const oldQty = {};
     for (const l of old) oldQty[l.code] = (oldQty[l.code] || 0) + (Number(l.qty) || 1);
 
@@ -2581,14 +2894,19 @@ async function updateOrder(request, env, who = "") {
     }
 
     const site = (was.source || "site") === "site";
-    const o = {items: lines, pay: was.pay, cod_fee: 0};
+    const o = {items: lines, pay: was.pay, cod_fee: 0, pincode: was.pincode, address: was.address};
     o.goods = lines.reduce((a, l) => a + l.price * l.qty, 0);
     if (site) {
-      o.shipping = was.pay === "shop" ? 0 : (o.goods >= SHIP_FREE_OVER ? 0 : SHIP_FLAT);
+      o.shipping = was.pay === "shop" ? 0 : (o.goods >= SHIP_FREE_OVER ? 0 : SHIP_FLAT) + awayFee(o);
       o.cod_fee  = was.pay === "cod" ? COD_EXTRA : 0;
       o.total    = o.goods + o.shipping + o.cod_fee;
       applyOffer(o);
+      /* The coupon she used is kept, worked out again on the new pieces by
+         the rule written on its own line — whatever the coupon book says
+         today, she was promised what it said then. */
+      if (oldCoupon) reapplyCoupon(o, oldCoupon);
       if (o.offerLine) o.items.push(o.offerLine);
+      if (o.couponLine) o.items.push(o.couponLine);
     } else {
       o.shipping = Number(was.shipping) || 0;
       o.cod_fee  = Number(was.cod_fee) || 0;
@@ -2625,7 +2943,11 @@ async function updateOrder(request, env, who = "") {
     const goods    = Number(was.goods) || 0;
     /* An order that earned the buy-2 offer keeps its free shipping. */
     const offered  = safeItems(was.items).some(l => l && l.code === OFFER.code);
-    const shipping = newPay === "shop" || offered ? 0 : (goods >= SHIP_FREE_OVER ? 0 : SHIP_FLAT);
+    /* Free shipping is judged on the pieces before a coupon, as at checkout. */
+    const beforeCoupon = goods + safeItems(was.items).filter(isCouponLine)
+      .reduce((a, l) => a - (Number(l.price) || 0), 0);
+    const shipping = newPay === "shop" ? 0
+      : (offered ? 0 : (beforeCoupon >= SHIP_FREE_OVER ? 0 : SHIP_FLAT)) + (isAway(newPay, was.pincode, was.address) ? OUT_STATE_FEE : 0);
     const cod_fee  = newPay === "cod" ? COD_EXTRA : 0;
     sets.push("shipping = ?", "cod_fee = ?", "total = ?");
     bind.push(shipping, cod_fee, goods + shipping + cod_fee);

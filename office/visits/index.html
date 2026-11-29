@@ -56,6 +56,9 @@ main{padding:22px 0 70px}
 .stat .n{font-family:Marcellus,Georgia,serif;font-size:1.9rem;font-variant-numeric:tabular-nums;
   line-height:1.1}
 .stat .w{font-size:.76rem;letter-spacing:.05em;color:var(--ink-2);margin-top:3px}
+.stat .split{display:flex;gap:10px;flex-wrap:wrap;font-size:.78rem;color:var(--ink-2);margin-top:6px;
+  padding-top:6px;border-top:1px solid var(--line)}
+.stat .split b{color:var(--ink);font-variant-numeric:tabular-nums}
 
 table{width:100%;border-collapse:collapse;font-size:.92rem}
 th{text-align:left;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;
@@ -85,6 +88,7 @@ td.day{color:var(--ink-2)}
       <a href="/office/parcels/">Parcels</a>
       <a href="/office/label/">Labels</a>
       <span aria-current="page">Visits</span>
+      <a href="/office/coupons/">Coupons</a>
       <a href="/studio/">Studio</a>
     </div>
     <button class="out" id="out">Sign out</button>
@@ -101,6 +105,24 @@ td.day{color:var(--ink-2)}
     <p class="say" id="bounceLine"></p>
     <p class="say" id="categoryLine"></p>
     <p class="say" id="exploredLine"></p>
+  </div>
+
+  <div class="card" id="ordCard" hidden>
+    <h2>Orders — from the website, and added by hand</h2>
+    <p class="sub">"Website" is an order placed on the shop's own order form. "Added by hand" is one
+      you entered in the office from WhatsApp, Instagram, a phone call or the shop. Binned orders are
+      left out, cancelled ones are kept. "Converted" is website orders out of that day's visits.</p>
+    <div id="ordStats" class="stats"></div>
+    <div id="ordList" style="margin-top:16px;overflow-x:auto"></div>
+  </div>
+
+  <div class="card" id="missCard" hidden>
+    <h2>Tried to order, but it didn't save</h2>
+    <p class="sub">The order page opens WhatsApp the moment she taps, before our order book has answered.
+      So if the order was refused, she still sends you an order number that isn't in the book (or that a later
+      order then gets). These are those refusals, newest first, with the reason. Search her phone number in the
+      order book to see if she ordered again.</p>
+    <div id="missList" style="overflow-x:auto"></div>
   </div>
 
   <div class="card">
@@ -149,9 +171,11 @@ const esc = s => String(s == null ? "" : s)
   .replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
 
 const DAY = {weekday:"short", day:"numeric", month:"short"};
+/* Days are India days, like the order book (29 Nov 2026). */
+const istDay = (ms = Date.now()) => new Date(ms + 5.5 * 3600e3).toISOString().slice(0, 10);
 function dayLabel(key){
-  const today = new Date().toISOString().slice(0, 10);
-  const y = new Date(Date.now() - 864e5).toISOString().slice(0, 10);
+  const today = istDay();
+  const y = istDay(Date.now() - 864e5);
   if (key === today) return "Today";
   if (key === y) return "Yesterday";
   const [Y, M, D] = key.split("-").map(Number);
@@ -171,7 +195,23 @@ function byDay(list){
 }
 const sumSince = (map, from) => [...map.entries()]
   .filter(([d]) => d >= from).reduce((a, [, v]) => a + v, 0);
-const sinceDay = daysBack => new Date(Date.now() - daysBack * 864e5).toISOString().slice(0, 10);
+const sinceDay = daysBack => istDay(Date.now() - daysBack * 864e5);
+
+/* Orders by where they came from. The worker sends {day, src, n}; an older
+   worker sent only {day, n}, which is all counted as the website. */
+const HAND = ["whatsapp", "instagram", "phone", "shop"];
+const HAND_NAME = {whatsapp: "WhatsApp", instagram: "Instagram", phone: "Phone", shop: "Shop"};
+function splitOrders(list){
+  const site = new Map(), hand = new Map(), by = {};
+  HAND.forEach(k => by[k] = new Map());
+  for (const r of list || []) {
+    const src = r.src || "site";
+    const m = src === "site" ? site : hand;
+    m.set(r.day, (m.get(r.day) || 0) + r.n);
+    if (src !== "site") { const k = by[src] || (by[src] = new Map()); k.set(r.day, (k.get(r.day) || 0) + r.n); }
+  }
+  return {site, hand, by};
+}
 
 function paint(rows, orderRows){
   const box = $("#list"), stats = $("#stats");
@@ -190,7 +230,10 @@ function paint(rows, orderRows){
     }
     else if (r.what in howto) howto[r.what] += r.n;
   }
-  const placed = byDay(orderRows);
+  /* The funnel below is about the website, so it counts website orders only. */
+  const ords = splitOrders(orderRows);
+  const placed = ords.site;
+  paintOrders(ords, visits);
 
   const days = [...visits.entries()].sort((a, b) => b[0] < a[0] ? -1 : 1);
 
@@ -199,8 +242,8 @@ function paint(rows, orderRows){
       just started. Come back after the shop has had a visitor or two.</div>`;
     box.innerHTML = `<div class="empty">No visits recorded yet.</div>`;
   } else {
-    const today = new Date().toISOString().slice(0, 10);
-    const yest  = new Date(Date.now() - 864e5).toISOString().slice(0, 10);
+    const today = istDay();
+    const yest  = istDay(Date.now() - 864e5);
     const tiles = [
       ["Today", visits.get(today) || 0],
       ["Yesterday", visits.get(yest) || 0],
@@ -317,6 +360,43 @@ function paint(rows, orderRows){
   }
 }
 
+function paintMisses(list){
+  if (!list || !list.length) return;
+  $("#missCard").hidden = false;
+  const when = t => new Date(t).toLocaleString("en-IN", {day: "numeric", month: "short", hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata"});
+  const pieces = j => { try { return JSON.parse(j).map(l => l.code + (l.qty > 1 ? " × " + l.qty : "")).join(", "); } catch (e) { return ""; } };
+  const tel = p => p ? p.slice(0, 5) + " " + p.slice(5) : "—";
+  $("#missList").innerHTML = `<table>
+    <thead><tr><th>When</th><th>Number she was shown</th><th>Customer</th><th>Pieces</th><th>Why it didn't save</th></tr></thead>
+    <tbody>${list.map(m => `<tr><td class="day">${esc(when(m.at))}</td><td>${esc(m.ref || "—")}</td>
+      <td>${esc(m.name || "—")}<br><span class="say">${esc(tel(m.phone))}</span></td>
+      <td class="say">${esc(pieces(m.items))}</td><td>${esc(m.why)}</td></tr>`).join("")}</tbody></table>`;
+}
+
+function paintOrders(o, visits){
+  const days = [...new Set([...o.site.keys(), ...o.hand.keys()])].sort().reverse();
+  if (!days.length) return;
+  $("#ordCard").hidden = false;
+  const today = istDay();
+  const spans = [["Today", today], ["Last 7 days", sinceDay(6)], ["Last 30 days", sinceDay(29)], ["All time", "0000-00-00"]];
+  $("#ordStats").innerHTML = spans.map(([w, from]) => {
+    const s = sumSince(o.site, from), h = sumSince(o.hand, from);
+    return `<div class="stat"><div class="n">${s + h}</div><div class="w">${esc(w)}</div>
+      <div class="split"><span><b>${s}</b> website</span><span><b>${h}</b> by hand</span></div></div>`;
+  }).join("");
+  const used = HAND.filter(k => o.by[k] && o.by[k].size);
+  $("#ordList").innerHTML = `<table>
+    <thead><tr><th>Day</th><th class="r">Visits</th><th class="r">Website</th><th class="r">Converted</th>
+      <th class="r">By hand</th>${used.map(k => `<th class="r">${esc(HAND_NAME[k])}</th>`).join("")}<th class="r">All orders</th></tr></thead>
+    <tbody>${days.map(d => {
+      const s = o.site.get(d) || 0, h = o.hand.get(d) || 0, v = visits.get(d) || 0;
+      return `<tr><td class="day">${esc(dayLabel(d))}</td><td class="r">${v || "—"}</td>
+        <td class="r"><b>${s}</b></td><td class="r">${v ? (s / v * 100).toFixed(1) + "%" : "—"}</td>
+        <td class="r">${h}</td>${used.map(k => `<td class="r">${o.by[k].get(d) || 0}</td>`).join("")}
+        <td class="r">${s + h}</td></tr>`;
+    }).join("")}</tbody></table>`;
+}
+
 async function load(){
   try {
     const r = await fetch("/office/tally", {headers: {accept: "application/json"}});
@@ -324,6 +404,7 @@ async function load(){
     const d = await r.json();
     if (!d.ok) { $("#list").innerHTML = `<div class="note say bad">Could not open this.</div>`; return; }
     paint(d.rows || [], d.orders || []);
+    paintMisses(d.misses || []);
   } catch (e) {
     $("#list").innerHTML = `<div class="empty">Could not reach the order book. Check you are online.</div>`;
   }
