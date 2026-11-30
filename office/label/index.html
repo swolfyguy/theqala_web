@@ -165,6 +165,16 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--gold-2);outline-
 .lb-stamp.paid{color:#8b1a1a}
 .lb-care{display:flex;justify-content:space-between;gap:4mm;align-items:baseline;font-size:8.4pt;color:#5d4a46;padding-bottom:2.2mm}
 .lb-care .mr{font-family:"Tiro Devanagari Marathi",serif;font-size:10pt;color:#8b1a1a}
+/* Reseller parcel (30 Nov 2026): no logo, no maroon-and-gold, the reseller as
+   the sender. Same as in office/index.html. */
+.lb-card.plain{border:.5mm solid #1d1414;border-radius:1.5mm}
+.lb-card.plain .lb-border{display:none}
+.lb-card.plain .lb-inner{padding-top:5mm}
+.lb-card.plain .lb-k,.lb-card.plain .lb-t,.lb-card.plain .lb-care .mr,.lb-card.plain .lb-stamp.paid{color:#1d1414}
+.lb-card.plain .lb-stamp{border-color:#1d1414}
+.lb-card.plain .lb-stamp.cod{background:#1d1414}
+.lb-card.plain .lb-from{border-left:0;padding-left:0}
+.restag{font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:#6B6460;color:#fff;border-radius:999px;padding:1px 7px;margin-left:6px}
 </style>
 </head>
 <body>
@@ -208,6 +218,16 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--gold-2);outline-
             <textarea id="addr" maxlength="400"></textarea></label>
           <label class="f"><span>Pincode</span><input id="pin" inputmode="numeric" maxlength="7"></label>
           <label class="f"><span>Mobile</span><input id="phone" inputmode="tel" maxlength="16"></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Reseller parcel <em style="font-weight:400;text-transform:none;letter-spacing:0">— optional</em></legend>
+        <p class="hint">For a reseller's customer: fill in the reseller's name and the label prints plain —
+          no Qala logo, and the reseller as the sender. Leave it empty for a Qala parcel.</p>
+        <div class="grid">
+          <label class="f"><span>Reseller's name</span><input id="reseller" maxlength="60"></label>
+          <label class="f"><span>Reseller's phone <em>— optional</em></span><input id="rphone" inputmode="tel" maxlength="16"></label>
         </div>
       </fieldset>
 
@@ -324,13 +344,20 @@ function labelHtml(L){
         Number(L.amt) ? "Collect " + rupees(L.amt) : "Collect ₹ ________"}</span></div>`
     : `<div class="lb-stamp paid"><span class="a">PREPAID</span><span class="b">Do not collect cash</span></div>`;
   const len = addr.length;
-  return `<section class="lb-half"><div class="lb-card">
-    <div class="lb-border"></div>
-    <div class="lb-inner">
-      <div class="lb-head">
+  /* A reseller's parcel goes out as theirs: no logo, no shop address. */
+  const plain = !!String(L.reseller || "").trim();
+  const rph = onlyDigits(L.rphone).slice(-10);
+  const head = plain
+    ? `<div class="lb-head"><div class="lb-from"><span class="lb-k">From · प्रेषक</span><b>${esc(L.reseller)}</b>${
+        rph.length === 10 ? "<br>" + pretty(rph) : ""}</div></div>`
+    : `<div class="lb-head">
         <img src="/photos/logo.jpg" alt="The Qala">
         <div class="lb-from"><span class="lb-k">From · प्रेषक</span>${SHOP_FROM}</div>
-      </div>
+      </div>`;
+  return `<section class="lb-half"><div class="lb-card${plain ? " plain" : ""}">
+    <div class="lb-border"></div>
+    <div class="lb-inner">
+      ${head}
       <div class="lb-to">
         <div class="lb-k">Deliver to<span>प्रति</span></div>
         <div class="lb-name${deva(L.name) ? " mr" : ""}">${esc(L.name || "")}</div>
@@ -361,7 +388,7 @@ function labelHtml(L){
 }
 
 /* ---------- form ---------- */
-const F = ["name", "addr", "pin", "phone", "amt", "courier", "pieces", "ref"];
+const F = ["name", "addr", "pin", "phone", "amt", "courier", "pieces", "ref", "reseller", "rphone"];
 function readForm(){
   const L = {pay: document.querySelector('input[name="pay"]:checked').value};
   F.forEach(k => L[k] = $("#" + k).value.trim());
@@ -397,7 +424,7 @@ try { QUEUE = JSON.parse(localStorage.getItem("qala.labels") || "[]"); if (!Arra
 function keep(){ try { localStorage.setItem("qala.labels", JSON.stringify(QUEUE)); } catch (e) {} }
 function paintQueue(){
   $("#q").innerHTML = QUEUE.map((L, i) => `<li>
-    <div class="t"><b>${esc(L.name)}</b><span>${esc(L.addr)} · ${esc(L.pin)}</span></div>
+    <div class="t"><b>${esc(L.name)}${L.reseller ? `<span class="restag">Reseller · ${esc(L.reseller)}</span>` : ""}</b><span>${esc(L.addr)} · ${esc(L.pin)}</span></div>
     <span class="pay ${L.pay === "cod" ? "cod" : ""}">${L.pay === "cod" ? "COD " + rupees(L.amt) : "Prepaid"}</span>
     <button type="button" data-drop="${i}" aria-label="Remove ${esc(L.name)}">Remove</button></li>`).join("");
   /* What is typed in the form and not yet added counts too — Print takes it

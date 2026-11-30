@@ -259,3 +259,12 @@ CREATE TABLE IF NOT EXISTS coupons (
   made_at    TEXT NOT NULL,
   made_by    TEXT NOT NULL DEFAULT ''
 );
+
+-- ---------------------------------------------------------------------------
+-- Reseller orders (30 Nov 2026). Two columns on orders, added by the website
+-- itself the first time they are needed, so nothing has to be run by hand.
+-- On a database made before then they can also be added like this
+--     ALTER TABLE orders ADD COLUMN reseller TEXT DEFAULT ''
+--     ALTER TABLE orders ADD COLUMN reseller_phone TEXT DEFAULT ''
+--   reseller        the reseller's name, empty for the shop's own customers
+--   reseller_phone  their number, printed as the sender on the parcel label

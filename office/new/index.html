@@ -105,6 +105,10 @@ input[type=file]{position:absolute;width:1px;height:1px;opacity:0;pointer-events
 .total b{font-family:Marcellus,Georgia,serif;font-weight:400;font-size:1.4rem}
 
 .go{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.resck{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:.9rem;color:var(--ink-2)}
+.resck input{margin-top:3px;width:18px;height:18px;accent-color:#6B6460;flex:none}
+.resck b{color:var(--ink)}
+form.isres fieldset:has(#i-isres){background:repeating-linear-gradient(135deg,rgba(107,100,96,.16) 0 10px,rgba(107,100,96,.05) 10px 20px),var(--panel);border-color:#9A928C}
 button.big{background:var(--accent);border:1px solid var(--accent);color:var(--on-accent);
   padding:14px 30px;border-radius:12px;font:inherit;font-weight:600;font-size:1rem;cursor:pointer}
 button.big:disabled{opacity:.55;cursor:default}
@@ -194,6 +198,20 @@ button.big:disabled{opacity:.55;cursor:default}
       <input type="radio" name="source" id="s-shop" value="shop">
       <label for="s-shop">At the shop</label>
     </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>For a reseller?</legend>
+    <label class="resck"><input type="checkbox" id="i-isres">
+      <span><b>This is a reseller's order</b> — the name and address below are their customer's.
+        The parcel label prints plain: no Qala logo, and the reseller as the sender.</span></label>
+    <div class="grid" id="resfields" hidden style="margin-top:12px">
+      <label class="f"><span>Reseller's name</span>
+        <input type="text" id="i-res" list="reslist" maxlength="60" placeholder=" " autocomplete="off"></label>
+      <label class="f"><span>Reseller's phone <em>printed as the sender, optional</em></span>
+        <input type="tel" id="i-resph" inputmode="numeric" maxlength="14" placeholder=" "></label>
+    </div>
+    <datalist id="reslist"></datalist>
   </fieldset>
 
   <fieldset>
@@ -429,8 +447,12 @@ $("#f").addEventListener("submit", async e => {
     code:   $("#i-code").value,
     price:  $("#i-price").value,
     note:   $("#i-note").value,
-    photos: SHOTS
+    photos: SHOTS,
+    reseller: $("#i-isres").checked ? $("#i-res").value : "",
+    reseller_phone: $("#i-isres").checked ? $("#i-resph").value : ""
   };
+  if ($("#i-isres").checked && String(body.reseller).trim().length < 2)
+    return stop("Write the reseller's name, or untick the reseller box.", "#i-res");
 
   /* Said here as well as on the server, so a mistake is caught before a
      photograph is carried all the way up a shop's mobile connection. */
@@ -463,6 +485,23 @@ $("#f").addEventListener("submit", async e => {
     go.disabled = false; go.textContent = "Put it in the book";
   }
 });
+
+/* Reseller box (30 Nov 2026): the names used before, with their last number. */
+let RES = [];
+$("#i-isres").addEventListener("change", e => {
+  $("#resfields").hidden = !e.target.checked;
+  document.querySelector("form").classList.toggle("isres", e.target.checked);
+  if (e.target.checked) $("#i-res").focus();
+});
+$("#i-res").addEventListener("change", () => {
+  const k = RES.find(x => x.name.toLowerCase() === $("#i-res").value.trim().toLowerCase());
+  if (k && !$("#i-resph").value.trim()) $("#i-resph").value = k.phone || "";
+});
+fetch("/office/api?resellers=1", {credentials: "same-origin", cache: "no-store"})
+  .then(r => r.ok ? r.json() : null)
+  .then(d => { RES = (d && d.resellers) || [];
+    $("#reslist").innerHTML = RES.map(x => `<option value="${esc(x.name)}"></option>`).join(""); })
+  .catch(() => {});
 
 function done(d){
   document.querySelector("form").remove();

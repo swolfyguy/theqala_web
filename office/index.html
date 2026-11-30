@@ -77,6 +77,17 @@ input[type=search]{flex:1 1 200px;min-width:0;padding:9px 12px;border:1px solid 
   text-transform:uppercase;color:var(--gold);vertical-align:1px;white-space:nowrap}
 .tag.whatsapp{color:var(--sent);border-color:var(--sent)}
 .tag.instagram{color:var(--accent);border-color:var(--accent)}
+/* A reseller's order: greyed, with a flag, so nobody packs it as the shop's own. */
+.tag.reseller{color:#fff;background:#6B6460;border-color:#6B6460}
+/* The reseller's name, under the order code, where there is room for it. */
+.order.reseller .ref::after{content:attr(data-res);display:block;font-family:Karla,system-ui,sans-serif;font-size:.68rem;
+  letter-spacing:.06em;text-transform:uppercase;color:#6B6460;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.order.reseller{background:repeating-linear-gradient(135deg,rgba(107,100,96,.16) 0 10px,rgba(107,100,96,.05) 10px 20px),var(--panel);border-color:#9A928C}
+.order.reseller .ref{color:var(--ink-2)}
+.resbox{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.resbox input{padding:7px 10px;border:1px solid var(--line-2);border-radius:9px;background:var(--panel);
+  color:inherit;font:inherit;font-size:.88rem;min-width:0;flex:1 1 9rem}
+.resbox input:focus{outline:none;border-color:var(--gold-2);box-shadow:0 0 0 3px var(--wash-gold)}
 
 .note{margin:18px 0;padding:14px 16px;border:1px solid var(--line);border-left:3px solid var(--gold);
   border-radius:10px;background:var(--panel);font-size:.9rem}
@@ -439,6 +450,15 @@ body:has(#printbar:not([hidden])) .list{padding-bottom:130px}
 .lb-stamp.paid{color:#8b1a1a}
 .lb-care{display:flex;justify-content:space-between;gap:4mm;align-items:baseline;font-size:8.4pt;color:#5d4a46;padding-bottom:2.2mm}
 .lb-care .mr{font-family:"Tiro Devanagari Marathi",serif;font-size:10pt;color:#8b1a1a}
+/* Reseller parcel (30 Nov 2026): no logo, no maroon-and-gold, the reseller as
+   the sender. Everything that was maroon prints black. */
+.lb-card.plain{border:.5mm solid #1d1414;border-radius:1.5mm}
+.lb-card.plain .lb-border{display:none}
+.lb-card.plain .lb-inner{padding-top:5mm}
+.lb-card.plain .lb-k,.lb-card.plain .lb-t,.lb-card.plain .lb-care .mr,.lb-card.plain .lb-stamp.paid{color:#1d1414}
+.lb-card.plain .lb-stamp{border-color:#1d1414}
+.lb-card.plain .lb-stamp.cod{background:#1d1414}
+.lb-card.plain .lb-from{border-left:0;padding-left:0}
 </style>
 </head>
 <body>
@@ -493,6 +513,7 @@ body:has(#printbar:not([hidden])) .list{padding-bottom:130px}
   <span class="hint" id="pb-hint"></span>
 </div>
 <div id="labels"></div>
+<datalist id="reslist"></datalist>
 <div id="snack"></div>
 
 <script>
@@ -745,6 +766,7 @@ async function signOut(){
 /* ---------- the book ---------- */
 
 async function load(){
+  loadResellers();
   const q = $("#q") ? $("#q").value.trim() : "";
   const picked = RANGE === "picked" && (FROM || TO);
   const url = "/office/api?status=" + encodeURIComponent(VIEW)
@@ -934,11 +956,11 @@ function paintList(){
 function row(o){
   const open = OPEN.has(o.ref);
   return `<article class="order st-${esc(o.status)} ${open ? "open" : ""}${SEL.has(o.ref) ? " ticked" : ""}${
-    o.status === "deleted" ? " binned" : ""}" data-ref="${esc(o.ref)}">
+    o.status === "deleted" ? " binned" : ""}${o.reseller ? " reseller" : ""}" data-ref="${esc(o.ref)}">
     <div class="rowline">${pickBox(o)}<button class="row" type="button" aria-expanded="${open}">
       <span class="dotst st ${esc(o.status)}" title="${esc(o.status)}"></span>
-      <span class="ref">${esc(o.ref)}</span>
-      <span class="who">${cameFrom(o) ? `<b class="tag ${esc(o.source)}">${esc(cameFrom(o))}</b> ` : ""
+      <span class="ref"${o.reseller ? ` data-res="\u2691 ${esc(o.reseller)}"` : ""}>${esc(o.ref)}</span>
+      <span class="who"${o.reseller ? ` title="Reseller order for ${esc(o.reseller)} — plain label, no Qala logo"` : ""}>${cameFrom(o) ? `<b class="tag ${esc(o.source)}">${esc(cameFrom(o))}</b> ` : ""
         }${esc(o.name)} <span style="opacity:.6">· ${esc(o.phone)}</span></span>
       <span class="meta" title="${esc(fullWhen(o.placed_at))}">${esc(ago(o.placed_at))}${
         o.memo ? `<span class="pen" title="${esc(o.memo)}">\u270e</span>` : ""}</span>
@@ -1083,6 +1105,19 @@ function detail(o){
                src="/office/note/${encodeURIComponent(o.ref)}"></audio>` : ""}
         ${o.note ? `<h3>To remember</h3>
         <div class="who-lines">${esc(o.note)}</div>` : ""}
+        <h3>Reseller</h3>
+        <div class="resbox">
+          <input class="r-name" list="reslist" maxlength="60" placeholder="Not a reseller order"
+                 value="${esc(o.reseller || "")}" aria-label="Reseller's name">
+          <input class="r-phone" inputmode="numeric" maxlength="14" placeholder="Their phone (optional)"
+                 value="${esc(o.reseller_phone || "")}" aria-label="Reseller's phone">
+          <button type="button" class="act r-save">${o.reseller ? "Save" : "Mark as reseller"}</button>
+          ${o.reseller ? `<button type="button" class="act r-clear">Not a reseller</button>` : ""}
+          <span class="p-say r-say"></span>
+        </div>
+        <div class="paywhy">${o.reseller
+          ? "Its label prints plain: no Qala logo, and the reseller as the sender."
+          : "For a reseller's customer: the label then prints without the Qala logo."}</div>
         <h3>Instruction</h3>
         <div class="memo">
           <textarea class="m-box" rows="2" maxlength="1000"
@@ -1243,13 +1278,20 @@ function labelHtml(o){
         Number(o.total) ? "Collect " + rupees(o.total) : "Collect ₹ ________"}</span></div>`
     : `<div class="lb-stamp paid"><span class="a">PREPAID</span><span class="b">Do not collect cash</span></div>`;
   const len = addr.length;
-  return `<section class="lb-half"><div class="lb-card">
-    <div class="lb-border"></div>
-    <div class="lb-inner">
-      <div class="lb-head">
+  /* A reseller's parcel goes out as theirs: no logo, no shop address. */
+  const plain = !!o.reseller;
+  const rph = String(o.reseller_phone || "").replace(/\D/g, "");
+  const head = plain
+    ? `<div class="lb-head"><div class="lb-from"><span class="lb-k">From · प्रेषक</span><b>${esc(o.reseller)}</b>${
+        rph.length === 10 ? "<br>" + pretty(rph) : ""}</div></div>`
+    : `<div class="lb-head">
         <img src="/photos/logo.jpg" alt="The Qala">
         <div class="lb-from"><span class="lb-k">From · प्रेषक</span>${SHOP_FROM}</div>
-      </div>
+      </div>`;
+  return `<section class="lb-half"><div class="lb-card${plain ? " plain" : ""}">
+    <div class="lb-border"></div>
+    <div class="lb-inner">
+      ${head}
       <div class="lb-to">
         <div class="lb-k">Deliver to<span>प्रति</span></div>
         <div class="lb-name${deva(o.name) ? " mr" : ""}">${esc(o.name)}</div>
@@ -1329,13 +1371,13 @@ function wire(){
       box.hidden = !now;
       el.classList.toggle("open", now);
       el.querySelector(".row").setAttribute("aria-expanded", String(now));
-      if (now) { bindActs(el, ref); bindFill(el, ref); bindPurge(el, ref); bindPay(el, ref); bindMemo(el, ref); bindAddress(el, ref); bindPieces(el, ref);
+      if (now) { bindReseller(el, ref); bindActs(el, ref); bindFill(el, ref); bindPurge(el, ref); bindPay(el, ref); bindMemo(el, ref); bindAddress(el, ref); bindPieces(el, ref);
       bindPick(el, ref, ".p-poth", "poth", v => v ? v + " inches" : "poth not set");
       bindPick(el, ref, ".p-anj", "anjani", v =>
         v === "yes" ? "Anjani yes" : v === "no" ? "Anjani no" : "Anjani back to the check");
       bindSizes(el, ref); }
     };
-    if (OPEN.has(ref)) { bindActs(el, ref); bindFill(el, ref); bindPurge(el, ref); bindPay(el, ref); bindMemo(el, ref); bindAddress(el, ref); bindPieces(el, ref);
+    if (OPEN.has(ref)) { bindReseller(el, ref); bindActs(el, ref); bindFill(el, ref); bindPurge(el, ref); bindPay(el, ref); bindMemo(el, ref); bindAddress(el, ref); bindPieces(el, ref);
       bindPick(el, ref, ".p-poth", "poth", v => v ? v + " inches" : "poth not set");
       bindPick(el, ref, ".p-anj", "anjani", v =>
         v === "yes" ? "Anjani yes" : v === "no" ? "Anjani no" : "Anjani back to the check");
@@ -1586,6 +1628,48 @@ function bindPieces(el, ref){
       await load();
     } catch (err) { say.textContent = "not saved — " + err.message; say.className = "e-say bad"; }
   };
+}
+
+/* Marking an order as a reseller's (30 Nov 2026). */
+function bindReseller(el, ref){
+  const name = el.querySelector(".r-name");
+  if (!name || name.dataset.wired) return;
+  name.dataset.wired = "1";
+  const phone = el.querySelector(".r-phone"), say = el.querySelector(".r-say");
+  const send = async (who, tel) => {
+    say.textContent = "saving…"; say.className = "p-say r-say";
+    try {
+      const r = await api("/office/api", {method: "POST", headers: {"content-type": "application/json"},
+        body: JSON.stringify({ref, reseller: who, reseller_phone: tel})});
+      const d = await r.json();
+      if (r.status === 401) { gate(d.why); return; }
+      if (!r.ok || !d.ok) throw new Error(d.why || "refused");
+      snack(ref + (who ? " — reseller order for " + who : " — not a reseller order"));
+      RESELLERS = null; loadResellers();
+      await load();
+    } catch (err) { say.textContent = err.message; say.className = "p-say r-say er"; }
+  };
+  /* Picking a known reseller fills in the number used last time. */
+  name.addEventListener("change", () => {
+    const k = (RESELLERS || []).find(x => x.name.toLowerCase() === name.value.trim().toLowerCase());
+    if (k && !phone.value.trim()) phone.value = k.phone || "";
+  });
+  el.querySelector(".r-save").onclick = () => {
+    if (!name.value.trim()) { say.textContent = "Write the reseller's name."; say.className = "p-say r-say er"; name.focus(); return; }
+    send(name.value.trim(), phone.value.trim());
+  };
+  const clear = el.querySelector(".r-clear");
+  if (clear) clear.onclick = () => send("", "");
+}
+let RESELLERS = null;
+async function loadResellers(){
+  if (RESELLERS) return;
+  try {
+    const d = await (await api("/office/api?resellers=1")).json();
+    RESELLERS = (d && d.resellers) || [];
+    const dl = document.getElementById("reslist");
+    if (dl) dl.innerHTML = RESELLERS.map(x => `<option value="${esc(x.name)}"></option>`).join("");
+  } catch (e) { RESELLERS = []; }
 }
 
 function bindMemo(el, ref){

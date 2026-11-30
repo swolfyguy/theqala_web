@@ -2468,11 +2468,27 @@ async function whoGoes(request, env) {
    it refuses everything — including you. That is deliberate: the wrong way
    round would leave your customers exposed.
 */
+/* Everybody the shop has marked as a reseller, newest first, with the last
+   number used for them — for the name box to offer. */
+async function resellerList(env) {
+  await resellerColumns(env);
+  try {
+    const {results} = await env.DB.prepare(
+      `SELECT o.reseller AS name, MAX(o.placed_at) AS last, COUNT(*) AS n,
+              (SELECT p.reseller_phone FROM orders p WHERE p.reseller = o.reseller AND p.reseller_phone != ''
+                ORDER BY p.placed_at DESC LIMIT 1) AS phone
+         FROM orders o WHERE o.reseller != '' AND o.status != 'deleted'
+        GROUP BY o.reseller ORDER BY last DESC LIMIT 100`).all();
+    return json({ok: true, resellers: results || []});
+  } catch (e) { return json({ok: true, resellers: []}); }
+}
+
 async function officeApi(request, env, url) {
   const who = await whoGoes(request, env);
   if (!who.ok) return json({ok: false, login: true, why: who.why}, 401);
   if (!env.DB)  return json({ok: false, why: "The DB binding is not attached to this project yet."}, 503);
 
+  if (request.method === "GET" && url.searchParams.get("resellers")) return resellerList(env);
   if (request.method === "GET")  return listOrders(env, url, who.who);
   if (request.method === "POST") return updateOrder(request, env, who.who);
   return json({ok: false, why: "method"}, 405);
@@ -2582,10 +2598,11 @@ async function listOrders(env, url, who) {
   }
   if (from) { where.push("placed_at >= ?"); bind.push(from); }
   if (upto) { where.push("placed_at <= ?"); bind.push(upto); }
+  await resellerColumns(env);
   if (q) {
-    where.push("(ref LIKE ? OR name LIKE ? OR phone LIKE ?)");
+    where.push("(ref LIKE ? OR name LIKE ? OR phone LIKE ? OR reseller LIKE ?)");
     const like = "%" + q.replace(/[%_]/g, "") + "%";
-    bind.push(like, like, like);
+    bind.push(like, like, like, like);
   }
   if (where.length) sql += " WHERE " + where.join(" AND ");
   sql += " ORDER BY placed_at DESC LIMIT ?";
@@ -2763,6 +2780,15 @@ async function updateOrder(request, env, who = "") {
      the shop rings the branch and is told "yes we go to Shiravane", that
      answer beats anything worked out from a list of names. "" hands the order
      back to the automatic reading. */
+  /* Marking an order as a reseller's, or taking the mark off ("" clears it). */
+  if (b.reseller != null) {
+    await resellerColumns(env);
+    const name = resellerName(b.reseller);
+    const phone = name ? resellerPhone(b.reseller_phone) : "";
+    if (name && String(b.reseller_phone || "").replace(/\D/g, "") && !phone)
+      return json({ok: false, why: "The reseller's phone number does not look right."}, 400);
+    sets.push("reseller = ?", "reseller_phone = ?"); bind.push(name, phone);
+  }
   if (b.anjani != null) {
     const a = String(b.anjani);
     if (!["", "yes", "no"].includes(a)) return json({ok: false, why: "anjani"}, 400);
@@ -3043,6 +3069,30 @@ function toCsv(rows) {
      2. It does not touch how many are left on the website, because the piece
         was already set aside by hand when the chat was answered.
 */
+/* ===========================================================================
+   Reseller orders (30 Nov 2026)
+   ===========================================================================
+   Some people resell the shop's pieces to their own customers. The shop enters
+   the order under the END customer's name and address, and marks whose order
+   it is: `reseller` (their name) and `reseller_phone`. The order book greys it
+   out with a flag, and its parcel label prints plain — no Qala logo, no
+   maroon-and-gold border — with the reseller as the sender, so the parcel
+   reaches their customer as theirs.
+
+   Two columns added to orders the first time they are needed. ALTER TABLE has
+   no "if missing", so it is simply tried and "duplicate column" ignored. */
+let RESELLER_READY = false;
+async function resellerColumns(env) {
+  if (RESELLER_READY || !env.DB) return;
+  for (const sql of ["ALTER TABLE orders ADD COLUMN reseller TEXT DEFAULT ''",
+                     "ALTER TABLE orders ADD COLUMN reseller_phone TEXT DEFAULT ''"]) {
+    try { await env.DB.prepare(sql).run(); } catch (e) { /* already there */ }
+  }
+  RESELLER_READY = true;
+}
+const resellerName  = v => String(v == null ? "" : v).replace(/\s+/g, " ").trim().slice(0, 60);
+const resellerPhone = v => { const d = String(v == null ? "" : v).replace(/\D/g, "").slice(-10); return /^[6-9]\d{9}$/.test(d) ? d : ""; };
+
 async function newOrder(request, env) {
   const who = await whoGoes(request, env);
   if (!who.ok) return json({ok: false, login: true, why: who.why}, 401);
@@ -3075,6 +3125,16 @@ async function newOrder(request, env) {
   if (failed) return json({ok: false, why: "The order book has not been given its newer columns yet. "
     + "Run the three ALTER TABLE lines at the bottom of schema.sql, then try again."}, 500);
   if (!ref) return json({ok: false, why: "Could not make an order code. Try once more."}, 503);
+
+  if (o.reseller) {
+    await resellerColumns(env);
+    try {
+      await env.DB.prepare("UPDATE orders SET reseller = ?, reseller_phone = ? WHERE ref = ?")
+        .bind(o.reseller, o.reseller_phone, ref).run();
+    } catch (e) {
+      return json({ok: true, ref, photo: false, warn: "The order is saved, but it could not be marked as a reseller order. Mark it from the order book."});
+    }
+  }
 
   /* The picture is kept in a table of its own, so listing the book never drags
      photographs along, and a picture that will not save never costs the order. */
@@ -3286,7 +3346,11 @@ function cleanOffline(b) {
   const shots = cleanShots(b.photos != null ? b.photos : b.photo);
   if (shots && shots.error) return {error: shots.error};
 
-  return {placed_at: new Date().toISOString(), name, phone, pincode, address, pay, poth,
+  /* Whose order it is, when a reseller is selling it on to her. */
+  const reseller = resellerName(b.reseller);
+  const reseller_phone = reseller ? resellerPhone(b.reseller_phone) : "";
+
+  return {placed_at: new Date().toISOString(), name, phone, pincode, address, pay, poth, reseller, reseller_phone,
           items: [item], goods: price, total: price, note, source,
           shots: shots || [], mime: shots && shots.length ? shots[0].mime : ""};
 }
