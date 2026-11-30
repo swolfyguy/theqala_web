@@ -2985,7 +2985,54 @@ async function updateOrder(request, env, who = "") {
   const shots = cleanShots(b.photos != null ? b.photos : b.photo);
   if (shots && shots.error) return json({ok: false, why: shots.error}, 400);
 
-  if (!sets.length && !shots) return json({ok: false, why: "nothing to change"}, 400);
+  /* One picture more, or one taken away, without sending the whole set again
+     (30 Nov 2026). photos_add: pictures to put after the ones already there.
+     photo_drop: the number (from 0) of the one to remove; the rest move up. */
+  const adding = b.photos_add != null ? cleanShots(b.photos_add) : null;
+  if (adding && adding.error) return json({ok: false, why: adding.error}, 400);
+  const dropAt = b.photo_drop != null ? Math.floor(Number(b.photo_drop)) : null;
+  if (dropAt != null && !(dropAt >= 0 && dropAt < MAX_SHOTS)) return json({ok: false, why: "Which picture?"}, 400);
+  const picking = (adding && adding.length) || dropAt != null;
+
+  if (!sets.length && !shots && !picking) return json({ok: false, why: "nothing to change"}, 400);
+
+  if (picking && !shots) {
+    try {
+      /* An order from before several pictures were allowed keeps its one in
+         the old table. Move it across first, or adding would lose it. */
+      let have = await env.DB.prepare("SELECT COUNT(*) AS n FROM order_shots WHERE ref = ?").bind(ref).first();
+      have = have ? Number(have.n) || 0 : 0;
+      if (!have) {
+        let old = null;
+        try { old = await env.DB.prepare("SELECT mime, data FROM order_photos WHERE ref = ?").bind(ref).first(); } catch (e) {}
+        if (old) {
+          await env.DB.prepare("INSERT INTO order_shots (ref, n, mime, data) VALUES (?,0,?,?)").bind(ref, old.mime, old.data).run();
+          try { await env.DB.prepare("DELETE FROM order_photos WHERE ref = ?").bind(ref).run(); } catch (e) {}
+          have = 1;
+        }
+      }
+      if (dropAt != null) {
+        if (dropAt >= have) return json({ok: false, why: "That picture is already gone. Refresh the page."}, 409);
+        await env.DB.prepare("DELETE FROM order_shots WHERE ref = ? AND n = ?").bind(ref, dropAt).run();
+        /* One at a time, lowest first, so no two ever share a number. */
+        for (let n = dropAt + 1; n < have; n++)
+          await env.DB.prepare("UPDATE order_shots SET n = ? WHERE ref = ? AND n = ?").bind(n - 1, ref, n).run();
+        have -= 1;
+      }
+      if (adding && adding.length) {
+        if (have + adding.length > MAX_SHOTS)
+          return json({ok: false, why: `An order holds ${MAX_SHOTS} pictures. This one has ${have}, so ${MAX_SHOTS - have} more fit.`}, 400);
+        for (let i = 0; i < adding.length; i++)
+          await env.DB.prepare("INSERT INTO order_shots (ref, n, mime, data) VALUES (?,?,?,?)")
+            .bind(ref, have + i, adding[i].mime, adding[i].data).run();
+        have += adding.length;
+      }
+      const first = have ? await env.DB.prepare("SELECT mime FROM order_shots WHERE ref = ? AND n = 0").bind(ref).first() : null;
+      sets.push("photo = ?"); bind.push(first ? first.mime : "");
+    } catch (e) {
+      return json({ok: false, why: "The pictures could not be saved: " + String((e && e.message) || e)}, 500);
+    }
+  }
 
   if (shots) {
     try {

@@ -214,6 +214,21 @@ input[type=search]{flex:1 1 200px;min-width:0;padding:9px 12px;border:1px solid 
 .anjani.no{border-left-color:var(--accent);background:var(--wash-gold)}
 .anjani.ask{border-left-color:var(--gold)}
 .sentshots{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}
+/* Pictures on an order (30 Nov 2026): several, added and removed one by one. */
+.pics{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 4px}
+.pic{position:relative;margin:0}
+.pic img{width:84px;height:84px;object-fit:cover;border-radius:10px;border:1px solid var(--line-2);display:block;background:var(--panel-2)}
+.pic a:hover img{border-color:var(--gold-2)}
+.pic-x{position:absolute;top:-7px;right:-7px;width:24px;height:24px;border-radius:50%;border:1px solid var(--line-2);
+  background:var(--panel);color:var(--ink-2);font:inherit;font-size:15px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0}
+.pic-x:hover{color:var(--accent);border-color:var(--accent)}
+.pic-x.sure{background:var(--accent);color:var(--on-accent);border-color:var(--accent);width:auto;padding:0 8px;font-size:.7rem;border-radius:999px;right:-4px}
+.pic-add{width:84px;height:84px;border-radius:10px;border:1px dashed var(--line-2);background:var(--ground);color:var(--ink-2);
+  font:inherit;font-size:.74rem;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.pic-add span{font-size:1.5rem;line-height:1;color:var(--gold)}
+.pic-add:hover{border-color:var(--gold-2);color:var(--ink)}
+.pic-add:disabled{opacity:.5;cursor:wait}
+.piccount{font-weight:400;letter-spacing:0;text-transform:none;color:var(--ink-2);margin-left:4px}
 .sentshots img{width:74px;height:74px;object-fit:cover;border-radius:9px;
   border:1px solid var(--line-2);display:block}
 .sentshots a:hover img{border-color:var(--gold-2)}
@@ -1069,11 +1084,18 @@ function detail(o){
             </div>
           </div>
         </div>`}
-        ${howMany > 1 ? `<h3>What they sent</h3>
-        <div class="sentshots">${Array.from({length: howMany}, (_, i) =>
-          `<a href="${shotUrl(i)}" target="_blank" rel="noopener" title="Picture ${i + 1} of ${howMany}">
-             <img src="${shotUrl(i)}" alt="Picture ${i + 1}" loading="lazy"
-                  onerror="this.parentNode.remove()"></a>`).join("")}</div>` : ""}
+        <h3>Pictures <span class="piccount">${howMany ? `${howMany} of ${MAX_PICS}` : ""}</span></h3>
+        <div class="pics">${Array.from({length: howMany}, (_, i) =>
+          `<figure class="pic">
+             <a href="${shotUrl(i)}" target="_blank" rel="noopener" title="Picture ${i + 1} of ${howMany} — open full size">
+               <img src="${shotUrl(i)}" alt="Picture ${i + 1}" loading="lazy"></a>
+             <button type="button" class="pic-x" data-n="${i}" aria-label="Remove picture ${i + 1}" title="Remove">\u00d7</button>
+           </figure>`).join("")}
+          ${howMany < MAX_PICS ? `<button type="button" class="pic-add" aria-label="Add pictures">
+             <span aria-hidden="true">+</span>${howMany ? "Add more" : "Add pictures"}</button>` : ""}
+          <input type="file" class="pic-file" accept="image/*" multiple hidden>
+        </div>
+        <span class="p-say pic-say"></span>
         <h3>Parcel</h3>
         ${parcelNote(o)}
         ${anjaniNote(o)}
@@ -1194,12 +1216,7 @@ function fillIn(o, chat){
       </label>
       <button class="btn f-save" type="button">Save the price</button>
     </div>
-    <div class="fi-row">
-      <button class="btn f-add" type="button">${chat ? "Replace the picture" : "Add the picture"}</button>
-      ${chat ? `<button class="btn f-drop" type="button">Remove it</button>` : ""}
-      <input type="file" class="f-file" accept="image/*" hidden>
-      <span class="fi-say"></span>
-    </div>
+    <div class="fi-row"><span class="fi-say"></span></div>
   </div>`;
 }
 
@@ -1371,13 +1388,13 @@ function wire(){
       box.hidden = !now;
       el.classList.toggle("open", now);
       el.querySelector(".row").setAttribute("aria-expanded", String(now));
-      if (now) { bindReseller(el, ref); bindActs(el, ref); bindFill(el, ref); bindPurge(el, ref); bindPay(el, ref); bindMemo(el, ref); bindAddress(el, ref); bindPieces(el, ref);
+      if (now) { bindPics(el, ref); bindReseller(el, ref); bindActs(el, ref); bindFill(el, ref); bindPurge(el, ref); bindPay(el, ref); bindMemo(el, ref); bindAddress(el, ref); bindPieces(el, ref);
       bindPick(el, ref, ".p-poth", "poth", v => v ? v + " inches" : "poth not set");
       bindPick(el, ref, ".p-anj", "anjani", v =>
         v === "yes" ? "Anjani yes" : v === "no" ? "Anjani no" : "Anjani back to the check");
       bindSizes(el, ref); }
     };
-    if (OPEN.has(ref)) { bindReseller(el, ref); bindActs(el, ref); bindFill(el, ref); bindPurge(el, ref); bindPay(el, ref); bindMemo(el, ref); bindAddress(el, ref); bindPieces(el, ref);
+    if (OPEN.has(ref)) { bindPics(el, ref); bindReseller(el, ref); bindActs(el, ref); bindFill(el, ref); bindPurge(el, ref); bindPay(el, ref); bindMemo(el, ref); bindAddress(el, ref); bindPieces(el, ref);
       bindPick(el, ref, ".p-poth", "poth", v => v ? v + " inches" : "poth not set");
       bindPick(el, ref, ".p-anj", "anjani", v =>
         v === "yes" ? "Anjani yes" : v === "no" ? "Anjani no" : "Anjani back to the check");
@@ -1825,6 +1842,59 @@ function bindPay(el, ref){
 }
 
 /* Filling in a price, or putting a picture on afterwards. */
+/* Pictures on an order: add several at once, remove one (tap twice). */
+const MAX_PICS = 8;
+function bindPics(el, ref){
+  const box = el.querySelector(".pics");
+  if (!box || box.dataset.wired) return;
+  box.dataset.wired = "1";
+  const say = el.querySelector(".pic-say"), add = box.querySelector(".pic-add"), file = box.querySelector(".pic-file");
+  const tell = (t, bad) => { if (say) { say.textContent = t || ""; say.className = "p-say pic-say" + (bad ? " er" : ""); } };
+  const send = async (body, done) => {
+    try {
+      const r = await api("/office/api", {method: "POST", headers: {"content-type": "application/json"},
+        body: JSON.stringify(Object.assign({ref}, body))});
+      const d = await r.json();
+      if (r.status === 401) { gate(d.why); return false; }
+      if (!r.ok || !d.ok) throw new Error(d.why || "refused");
+      snack(ref + " — " + done);
+      await load();
+      return true;
+    } catch (err) { tell(err.message || "That did not save.", true); return false; }
+  };
+  if (add) add.onclick = e => { e.stopPropagation(); file.click(); };
+  if (file) file.onchange = async e => {
+    const files = [...(e.target.files || [])];
+    e.target.value = "";
+    if (!files.length) return;
+    const have = box.querySelectorAll(".pic").length, room = MAX_PICS - have;
+    const take = files.slice(0, room);
+    add.disabled = true;
+    const shots = [];
+    for (let i = 0; i < take.length; i++) {
+      tell(`Shrinking ${i + 1} of ${take.length}…`);
+      try { shots.push(await shrink(take[i])); }
+      catch (err) { tell(err.message, true); add.disabled = false; return; }
+    }
+    tell(`Saving ${shots.length} picture${shots.length === 1 ? "" : "s"}…`);
+    const ok = await send({photos_add: shots}, `${shots.length} picture${shots.length === 1 ? "" : "s"} added`);
+    if (ok && files.length > room) snack(`Only ${MAX_PICS} fit on one order — ${files.length - room} left out.`);
+    if (!ok) add.disabled = false;
+  };
+  box.querySelectorAll(".pic-x").forEach(x => {
+    x.onclick = async e => {
+      e.stopPropagation();
+      if (!x.classList.contains("sure")) {
+        x.classList.add("sure"); x.textContent = "Remove?";
+        setTimeout(() => { if (x.isConnected) { x.classList.remove("sure"); x.textContent = "\u00d7"; } }, 3000);
+        return;
+      }
+      x.disabled = true; tell("Removing…");
+      if (!(await send({photo_drop: Number(x.dataset.n)}, "picture removed"))) x.disabled = false;
+    };
+  });
+}
+
 function bindFill(el, ref){
   const say   = el.querySelector(".fi-say");
   const price = el.querySelector(".f-price");
@@ -1865,8 +1935,8 @@ function bindFill(el, ref){
   price.onclick = e => e.stopPropagation();
   price.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); save.click(); } };
 
-  add.onclick = e => { e.stopPropagation(); file.click(); };
-  file.onchange = async e => {
+  if (add) add.onclick = e => { e.stopPropagation(); file.click(); };
+  if (file) file.onchange = async e => {
     const f = e.target.files && e.target.files[0];
     e.target.value = "";
     if (!f) return;
