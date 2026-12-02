@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-02T16:58:05Z",
+ "generated": "2026-12-02T17:26:08Z",
  "version": 2,
  "hero": {
   "image": "photos/hero.jpg",
@@ -475,7 +475,7 @@
   {
    "slug": "double-wati-rajwadi-handmade",
    "cover": null,
-   "next": 82,
+   "next": 99,
    "products": [
     {
      "n": 69,
@@ -1644,7 +1644,7 @@
      "sizes": {
       "min": 24,
       "max": 36,
-      "qty": 1,
+      "qty": 2,
       "cod": true
      },
      "colors": {},
@@ -1669,7 +1669,7 @@
      "sizes": {
       "min": 24,
       "max": 36,
-      "qty": 4,
+      "qty": 2,
       "cod": true
      },
      "colors": {},
@@ -1694,7 +1694,7 @@
      "sizes": {
       "min": 24,
       "max": 36,
-      "qty": 5,
+      "qty": 2,
       "cod": true
      },
      "colors": {},
@@ -1719,7 +1719,7 @@
      "sizes": {
       "min": 24,
       "max": 36,
-      "qty": 5,
+      "qty": 2,
       "cod": true
      },
      "colors": {},
@@ -1744,7 +1744,7 @@
      "sizes": {
       "min": 24,
       "max": 36,
-      "qty": 4,
+      "qty": 2,
       "cod": true
      },
      "colors": {},
@@ -1769,7 +1769,7 @@
      "sizes": {
       "min": 24,
       "max": 36,
-      "qty": 1,
+      "qty": 2,
       "cod": true
      },
      "colors": {},
@@ -1794,7 +1794,7 @@
      "sizes": {
       "min": 24,
       "max": 36,
-      "qty": 1,
+      "qty": 2,
       "cod": true
      },
      "colors": {},
@@ -1819,7 +1819,7 @@
      "sizes": {
       "min": 24,
       "max": 36,
-      "qty": 1,
+      "qty": 2,
       "cod": true
      },
      "colors": {},
@@ -1844,7 +1844,7 @@
      "sizes": {
       "min": 24,
       "max": 36,
-      "qty": 1,
+      "qty": 2,
       "cod": true
      },
      "colors": {},
@@ -1869,7 +1869,7 @@
      "sizes": {
       "min": 24,
       "max": 36,
-      "qty": 1,
+      "qty": 2,
       "cod": true
      },
      "colors": {},
@@ -1894,7 +1894,7 @@
      "sizes": {
       "min": 24,
       "max": 36,
-      "qty": 1,
+      "qty": 2,
       "cod": true
      },
      "colors": {},
@@ -1919,7 +1919,358 @@
      "sizes": {
       "min": 24,
       "max": 36,
-      "qty": 1,
+      "qty": 2,
+      "cod": true
+     },
+     "colors": {},
+     "offer": null,
+     "about": {}
+    },
+    {
+     "n": 82,
+     "code": "DOUBLE-WATI-RAJWADI-HANDMADE-82",
+     "folder": "photos/double-wati-rajwadi-handmade/1600 (13)",
+     "title": "",
+     "price": 1600,
+     "band": {
+      "min": 1000,
+      "max": 2000
+     },
+     "images": [
+      "photos/double-wati-rajwadi-handmade/1600 (13)/1.jpg"
+     ],
+     "video": null,
+     "videoPoster": null,
+     "sizes": {
+      "min": 24,
+      "max": 36,
+      "qty": 2,
+      "cod": true
+     },
+     "colors": {},
+     "offer": null,
+     "about": {}
+    },
+    {
+     "n": 83,
+     "code": "DOUBLE-WATI-RAJWADI-HANDMADE-83",
+     "folder": "photos/double-wati-rajwadi-handmade/1600 (14)",
+     "title": "",
+     "price": 1600,
+     "band": {
+      "min": 1000,
+      "max": 2000
+     },
+     "images": [
+      "photos/double-wati-rajwadi-handmade/1600 (14)/1.jpg"
+     ],
+     "video": null,
+     "videoPoster": null,
+     "sizes": {
+      "min": 24,
+      "max": 36,
+      "qty": 2,
+      "cod": true
+     },
+     "colors": {},
+     "offer": null,
+     "about": {}
+    },
+    {
+     "n": 84,
+     "code": "DOUBLE-WATI-RAJWADI-HANDMADE-84",
+     "folder": "photos/double-wati-rajwadi-handmade/1600 (15)",
+     "title": "",
+     "price": 1600,
+     "band": {
+      "min": 1000,
+      "max": 2000
+     },
+     "images": [
+      "photos/double-wati-rajwadi-handmade/1600 (15)/1.jpg"
+     ],
+     "video": null,
+     "videoPoster": null,
+     "sizes": {
+      "min": 24,
+      "max": 36,
+      "qty": 2,
+      "cod": true
+     },
+     "colors": {},
+     "offer": null,
+     "about": {}
+    },
+    {
+     "n": 85,
+     "code": "DOUBLE-WATI-RAJWADI-HANDMADE-85",
+     "folder": "photos/double-wati-rajwadi-handmade/1600 (16)",
+     "title": "",
+     "price": 1600,
+     "band": {
+      "min": 1000,
+      "max": 2000
+     },
+     "images": [
+      "photos/double-wati-rajwadi-handmade/1600 (16)/1.jpg"
+     ],
+     "video": null,
+     "videoPoster": null,
+     "sizes": {
+      "min": 24,
+      "max": 36,
+      "qty": 2,
+      "cod": true
+     },
+     "colors": {},
+     "offer": null,
+     "about": {}
+    },
+    {
+     "n": 86,
+     "code": "DOUBLE-WATI-RAJWADI-HANDMADE-86",
+     "folder": "photos/double-wati-rajwadi-handmade/1600 (17)",
+     "title": "",
+     "price": 1600,
+     "band": {
+      "min": 1000,
+      "max": 2000
+     },
+     "images": [
+      "photos/double-wati-rajwadi-handmade/1600 (17)/1.jpg"
+     ],
+     "video": null,
+     "videoPoster": null,
+     "sizes": {
+      "min": 24,
+      "max": 36,
+      "qty": 2,
+      "cod": true
+     },
+     "colors": {},
+     "offer": null,
+     "about": {}
+    },
+    {
+     "n": 87,
+     "code": "DOUBLE-WATI-RAJWADI-HANDMADE-87",
+     "folder": "photos/double-wati-rajwadi-handmade/1600 (18)",
+     "title": "",
+     "price": 1600,
+     "band": {
+      "min": 1000,
+      "max": 2000
+     },
+     "images": [
+      "photos/double-wati-rajwadi-handmade/1600 (18)/1.jpg"
+     ],
+     "video": null,
+     "videoPoster": null,
+     "sizes": {
+      "min": 24,
+      "max": 36,
+      "qty": 2,
+      "cod": true
+     },
+     "colors": {},
+     "offer": null,
+     "about": {}
+    },
+    {
+     "n": 88,
+     "code": "DOUBLE-WATI-RAJWADI-HANDMADE-88",
+     "folder": "photos/double-wati-rajwadi-handmade/1600 (19)",
+     "title": "",
+     "price": 1600,
+     "band": {
+      "min": 1000,
+      "max": 2000
+     },
+     "images": [
+      "photos/double-wati-rajwadi-handmade/1600 (19)/1.jpg"
+     ],
+     "video": null,
+     "videoPoster": null,
+     "sizes": {
+      "min": 24,
+      "max": 36,
+      "qty": 2,
+      "cod": true
+     },
+     "colors": {},
+     "offer": null,
+     "about": {}
+    },
+    {
+     "n": 89,
+     "code": "DOUBLE-WATI-RAJWADI-HANDMADE-89",
+     "folder": "photos/double-wati-rajwadi-handmade/1600 (20)",
+     "title": "",
+     "price": 1600,
+     "band": {
+      "min": 1000,
+      "max": 2000
+     },
+     "images": [
+      "photos/double-wati-rajwadi-handmade/1600 (20)/1.jpg",
+      "photos/double-wati-rajwadi-handmade/1600 (20)/2.jpg"
+     ],
+     "video": null,
+     "videoPoster": null,
+     "sizes": {
+      "min": 24,
+      "max": 36,
+      "qty": 2,
+      "cod": true
+     },
+     "colors": {},
+     "offer": null,
+     "about": {}
+    },
+    {
+     "n": 90,
+     "code": "DOUBLE-WATI-RAJWADI-HANDMADE-90",
+     "folder": "photos/double-wati-rajwadi-handmade/1600 (21)",
+     "title": "",
+     "price": 1600,
+     "band": {
+      "min": 1000,
+      "max": 2000
+     },
+     "images": [
+      "photos/double-wati-rajwadi-handmade/1600 (21)/1.jpg"
+     ],
+     "video": null,
+     "videoPoster": null,
+     "sizes": {
+      "min": 24,
+      "max": 36,
+      "qty": 2,
+      "cod": true
+     },
+     "colors": {},
+     "offer": null,
+     "about": {}
+    },
+    {
+     "n": 91,
+     "code": "DOUBLE-WATI-RAJWADI-HANDMADE-91",
+     "folder": "photos/double-wati-rajwadi-handmade/1600 (22)",
+     "title": "",
+     "price": 1600,
+     "band": {
+      "min": 1000,
+      "max": 2000
+     },
+     "images": [
+      "photos/double-wati-rajwadi-handmade/1600 (22)/1.jpg"
+     ],
+     "video": null,
+     "videoPoster": null,
+     "sizes": {
+      "min": 24,
+      "max": 36,
+      "qty": 2,
+      "cod": true
+     },
+     "colors": {},
+     "offer": null,
+     "about": {}
+    },
+    {
+     "n": 92,
+     "code": "DOUBLE-WATI-RAJWADI-HANDMADE-92",
+     "folder": "photos/double-wati-rajwadi-handmade/1600 (23)",
+     "title": "",
+     "price": 1600,
+     "band": {
+      "min": 1000,
+      "max": 2000
+     },
+     "images": [
+      "photos/double-wati-rajwadi-handmade/1600 (23)/1.jpg"
+     ],
+     "video": null,
+     "videoPoster": null,
+     "sizes": {
+      "min": 24,
+      "max": 36,
+      "qty": 2,
+      "cod": true
+     },
+     "colors": {},
+     "offer": null,
+     "about": {}
+    },
+    {
+     "n": 93,
+     "code": "DOUBLE-WATI-RAJWADI-HANDMADE-93",
+     "folder": "photos/double-wati-rajwadi-handmade/1600 (24)",
+     "title": "",
+     "price": 1600,
+     "band": {
+      "min": 1000,
+      "max": 2000
+     },
+     "images": [
+      "photos/double-wati-rajwadi-handmade/1600 (24)/1.jpg"
+     ],
+     "video": null,
+     "videoPoster": null,
+     "sizes": {
+      "min": 24,
+      "max": 36,
+      "qty": 2,
+      "cod": true
+     },
+     "colors": {},
+     "offer": null,
+     "about": {}
+    },
+    {
+     "n": 94,
+     "code": "DOUBLE-WATI-RAJWADI-HANDMADE-94",
+     "folder": "photos/double-wati-rajwadi-handmade/1600 (25)",
+     "title": "",
+     "price": 1600,
+     "band": {
+      "min": 1000,
+      "max": 2000
+     },
+     "images": [
+      "photos/double-wati-rajwadi-handmade/1600 (25)/1.jpg"
+     ],
+     "video": null,
+     "videoPoster": null,
+     "sizes": {
+      "min": 24,
+      "max": 36,
+      "qty": 2,
+      "cod": true
+     },
+     "colors": {},
+     "offer": null,
+     "about": {}
+    },
+    {
+     "n": 95,
+     "code": "DOUBLE-WATI-RAJWADI-HANDMADE-95",
+     "folder": "photos/double-wati-rajwadi-handmade/1600 (26)",
+     "title": "",
+     "price": 1600,
+     "band": {
+      "min": 1000,
+      "max": 2000
+     },
+     "images": [
+      "photos/double-wati-rajwadi-handmade/1600 (26)/1.jpg"
+     ],
+     "video": null,
+     "videoPoster": null,
+     "sizes": {
+      "min": 24,
+      "max": 36,
+      "qty": 2,
       "cod": true
      },
      "colors": {},
@@ -1981,6 +2332,84 @@
       "en": "A two-line mangalsutra: black beads at the back, rows of gold-tone beads at the front, and a pair of teardrop pendants set with mint-green stones at the centre. The strands are a woven pattern of gold and black beads. The double wati is the classic Maharashtrian mangalsutra — the two watis are traditionally said to stand for the two families a marriage joins. Light enough for every day, and right for a puja or a wedding too. Pick your length from 24 to 36 inches when you order.",
       "mr": "दोन सरींचं मंगळसूत्र — मागे काळे मणी, पुढे सोनेरी मण्यांच्या सरी आणि मध्यभागी फिकट हिरव्या खड्यांची दोन थेंबाच्या आकाराची पेंडंट्स. सरी सोनेरी आणि काळ्या मण्यांच्या विणलेल्या नक्षीच्या आहेत. दुहेरी वाटीचं मंगळसूत्र हे पारंपरिक महाराष्ट्रीयन मंगळसूत्र — दोन वाट्या म्हणजे लग्नाने जोडलेली दोन घरं, असं मानलं जातं. रोज घालायला हलकं, आणि पूजा-लग्नसमारंभालाही शोभून दिसणारं. ऑर्डर करताना लांबी निवडा — 24 ते 36 इंच."
      }
+    },
+    {
+     "n": 96,
+     "code": "DOUBLE-WATI-RAJWADI-HANDMADE-96",
+     "folder": "photos/double-wati-rajwadi-handmade/2200 Double Wati with Earrings - Green",
+     "title": "Double Wati with Earrings - Green",
+     "price": 2200,
+     "band": {
+      "min": 2000,
+      "max": 3000
+     },
+     "images": [
+      "photos/double-wati-rajwadi-handmade/2200 Double Wati with Earrings - Green/1.jpg",
+      "photos/double-wati-rajwadi-handmade/2200 Double Wati with Earrings - Green/2.jpg"
+     ],
+     "video": null,
+     "videoPoster": null,
+     "sizes": {
+      "min": 24,
+      "max": 36,
+      "qty": 2,
+      "cod": true
+     },
+     "colors": {},
+     "offer": null,
+     "about": {}
+    },
+    {
+     "n": 97,
+     "code": "DOUBLE-WATI-RAJWADI-HANDMADE-97",
+     "folder": "photos/double-wati-rajwadi-handmade/2200 Double Wati with Earrings - Red",
+     "title": "Double Wati with Earrings - Red",
+     "price": 2200,
+     "band": {
+      "min": 2000,
+      "max": 3000
+     },
+     "images": [
+      "photos/double-wati-rajwadi-handmade/2200 Double Wati with Earrings - Red/1.jpg",
+      "photos/double-wati-rajwadi-handmade/2200 Double Wati with Earrings - Red/2.jpg"
+     ],
+     "video": null,
+     "videoPoster": null,
+     "sizes": {
+      "min": 24,
+      "max": 36,
+      "qty": 2,
+      "cod": true
+     },
+     "colors": {},
+     "offer": null,
+     "about": {}
+    },
+    {
+     "n": 98,
+     "code": "DOUBLE-WATI-RAJWADI-HANDMADE-98",
+     "folder": "photos/double-wati-rajwadi-handmade/2200 Double Wati with Earrings - Turquoise",
+     "title": "Double Wati with Earrings - Turquoise",
+     "price": 2200,
+     "band": {
+      "min": 2000,
+      "max": 3000
+     },
+     "images": [
+      "photos/double-wati-rajwadi-handmade/2200 Double Wati with Earrings - Turquoise/1.jpg",
+      "photos/double-wati-rajwadi-handmade/2200 Double Wati with Earrings - Turquoise/2.jpg"
+     ],
+     "video": null,
+     "videoPoster": null,
+     "sizes": {
+      "min": 24,
+      "max": 36,
+      "qty": 2,
+      "cod": true
+     },
+     "colors": {},
+     "offer": null,
+     "about": {}
     }
    ]
   },
@@ -2005,7 +2434,7 @@
      "video": null,
      "videoPoster": null,
      "sizes": {
-      "qty": 4,
+      "qty": 5,
       "cod": true
      },
      "colors": {},
@@ -2057,7 +2486,7 @@
      "video": null,
      "videoPoster": null,
      "sizes": {
-      "qty": 3,
+      "qty": 5,
       "cod": true
      },
      "colors": {},
@@ -2083,7 +2512,7 @@
      "video": null,
      "videoPoster": null,
      "sizes": {
-      "qty": 1,
+      "qty": 5,
       "cod": true
      },
      "colors": {},
@@ -2109,7 +2538,7 @@
      "video": null,
      "videoPoster": null,
      "sizes": {
-      "qty": 1,
+      "qty": 5,
       "cod": true
      },
      "colors": {},
@@ -2135,7 +2564,7 @@
      "video": null,
      "videoPoster": null,
      "sizes": {
-      "qty": 1,
+      "qty": 5,
       "cod": true
      },
      "colors": {},
@@ -2161,7 +2590,7 @@
      "video": null,
      "videoPoster": null,
      "sizes": {
-      "qty": 1,
+      "qty": 5,
       "cod": true
      },
      "colors": {},
@@ -2187,7 +2616,7 @@
      "video": null,
      "videoPoster": null,
      "sizes": {
-      "qty": 1,
+      "qty": 5,
       "cod": true
      },
      "colors": {},
@@ -2213,7 +2642,7 @@
      "video": null,
      "videoPoster": null,
      "sizes": {
-      "qty": 1,
+      "qty": 5,
       "cod": true
      },
      "colors": {},
@@ -2239,7 +2668,7 @@
      "video": null,
      "videoPoster": null,
      "sizes": {
-      "qty": 1,
+      "qty": 5,
       "cod": true
      },
      "colors": {},
@@ -2265,7 +2694,7 @@
      "video": null,
      "videoPoster": null,
      "sizes": {
-      "qty": 1,
+      "qty": 5,
       "cod": true
      },
      "colors": {},
@@ -2291,7 +2720,7 @@
      "video": null,
      "videoPoster": null,
      "sizes": {
-      "qty": 1,
+      "qty": 5,
       "cod": true
      },
      "colors": {},
@@ -2317,7 +2746,7 @@
      "video": null,
      "videoPoster": null,
      "sizes": {
-      "qty": 1,
+      "qty": 5,
       "cod": true
      },
      "colors": {},
@@ -2343,7 +2772,7 @@
      "video": null,
      "videoPoster": null,
      "sizes": {
-      "qty": 1,
+      "qty": 5,
       "cod": true
      },
      "colors": {},
@@ -2369,7 +2798,7 @@
      "video": null,
      "videoPoster": null,
      "sizes": {
-      "qty": 1,
+      "qty": 5,
       "cod": true
      },
      "colors": {},
@@ -2395,7 +2824,7 @@
      "video": null,
      "videoPoster": null,
      "sizes": {
-      "qty": 1,
+      "qty": 5,
       "cod": true
      },
      "colors": {},
@@ -2421,7 +2850,7 @@
      "video": null,
      "videoPoster": null,
      "sizes": {
-      "qty": 1,
+      "qty": 5,
       "cod": true
      },
      "colors": {},
@@ -2447,7 +2876,7 @@
      "video": null,
      "videoPoster": null,
      "sizes": {
-      "qty": 1,
+      "qty": 5,
       "cod": true
      },
      "colors": {},
@@ -2473,7 +2902,7 @@
      "video": null,
      "videoPoster": null,
      "sizes": {
-      "qty": 1,
+      "qty": 5,
       "cod": true
      },
      "colors": {},
@@ -2499,7 +2928,7 @@
      "video": null,
      "videoPoster": null,
      "sizes": {
-      "qty": 1,
+      "qty": 5,
       "cod": true
      },
      "colors": {},
@@ -2525,7 +2954,7 @@
      "video": null,
      "videoPoster": null,
      "sizes": {
-      "qty": 1,
+      "qty": 5,
       "cod": true
      },
      "colors": {},
@@ -2551,7 +2980,7 @@
      "video": null,
      "videoPoster": null,
      "sizes": {
-      "qty": 1,
+      "qty": 5,
       "cod": true
      },
      "colors": {},
@@ -2577,7 +3006,7 @@
      "video": null,
      "videoPoster": null,
      "sizes": {
-      "qty": 1,
+      "qty": 5,
       "cod": true
      },
      "colors": {},
@@ -2603,7 +3032,7 @@
      "video": null,
      "videoPoster": null,
      "sizes": {
-      "qty": 1,
+      "qty": 5,
       "cod": true
      },
      "colors": {},
@@ -2629,7 +3058,7 @@
      "video": null,
      "videoPoster": null,
      "sizes": {
-      "qty": 1,
+      "qty": 5,
       "cod": true
      },
      "colors": {},
@@ -2655,7 +3084,7 @@
      "video": null,
      "videoPoster": null,
      "sizes": {
-      "qty": 1,
+      "qty": 5,
       "cod": true
      },
      "colors": {},
@@ -2681,7 +3110,7 @@
      "video": null,
      "videoPoster": null,
      "sizes": {
-      "qty": 1,
+      "qty": 5,
       "cod": true
      },
      "colors": {},
@@ -2707,7 +3136,7 @@
      "video": null,
      "videoPoster": null,
      "sizes": {
-      "qty": 1,
+      "qty": 5,
       "cod": true
      },
      "colors": {},
@@ -2733,7 +3162,7 @@
      "video": null,
      "videoPoster": null,
      "sizes": {
-      "qty": 1,
+      "qty": 5,
       "cod": true
      },
      "colors": {},
@@ -2759,7 +3188,7 @@
      "video": null,
      "videoPoster": null,
      "sizes": {
-      "qty": 1,
+      "qty": 5,
       "cod": true
      },
      "colors": {},
@@ -2785,7 +3214,7 @@
      "video": null,
      "videoPoster": null,
      "sizes": {
-      "qty": 1,
+      "qty": 5,
       "cod": true
      },
      "colors": {},
@@ -2811,7 +3240,7 @@
      "video": null,
      "videoPoster": null,
      "sizes": {
-      "qty": 1,
+      "qty": 5,
       "cod": true
      },
      "colors": {},
@@ -2837,7 +3266,7 @@
      "video": null,
      "videoPoster": null,
      "sizes": {
-      "qty": 1,
+      "qty": 5,
       "cod": true
      },
      "colors": {},
@@ -2863,7 +3292,7 @@
      "video": null,
      "videoPoster": null,
      "sizes": {
-      "qty": 1,
+      "qty": 5,
       "cod": true
      },
      "colors": {},
@@ -2889,7 +3318,7 @@
      "video": null,
      "videoPoster": null,
      "sizes": {
-      "qty": 1,
+      "qty": 5,
       "cod": true
      },
      "colors": {},
@@ -2915,7 +3344,7 @@
      "video": null,
      "videoPoster": null,
      "sizes": {
-      "qty": 1,
+      "qty": 5,
       "cod": true
      },
      "colors": {},
@@ -2941,7 +3370,7 @@
      "video": null,
      "videoPoster": null,
      "sizes": {
-      "qty": 1,
+      "qty": 5,
       "cod": true
      },
      "colors": {},
@@ -2967,7 +3396,7 @@
      "video": null,
      "videoPoster": null,
      "sizes": {
-      "qty": 1,
+      "qty": 5,
       "cod": true
      },
      "colors": {},
@@ -2993,7 +3422,7 @@
      "video": null,
      "videoPoster": null,
      "sizes": {
-      "qty": 1,
+      "qty": 5,
       "cod": true
      },
      "colors": {},
@@ -3019,7 +3448,7 @@
      "video": null,
      "videoPoster": null,
      "sizes": {
-      "qty": 1,
+      "qty": 5,
       "cod": true
      },
      "colors": {},
@@ -3045,7 +3474,7 @@
      "video": null,
      "videoPoster": null,
      "sizes": {
-      "qty": 1,
+      "qty": 5,
       "cod": true
      },
      "colors": {},
@@ -3071,7 +3500,7 @@
      "video": null,
      "videoPoster": null,
      "sizes": {
-      "qty": 1,
+      "qty": 5,
       "cod": true
      },
      "colors": {},
@@ -3097,7 +3526,7 @@
      "video": null,
      "videoPoster": null,
      "sizes": {
-      "qty": 1,
+      "qty": 5,
       "cod": true
      },
      "colors": {},
@@ -3123,7 +3552,7 @@
      "video": null,
      "videoPoster": null,
      "sizes": {
-      "qty": 1,
+      "qty": 5,
       "cod": true
      },
      "colors": {},
@@ -3149,7 +3578,7 @@
      "video": null,
      "videoPoster": null,
      "sizes": {
-      "qty": 1,
+      "qty": 5,
       "cod": true
      },
      "colors": {},
@@ -3175,7 +3604,7 @@
      "video": null,
      "videoPoster": null,
      "sizes": {
-      "qty": 1,
+      "qty": 5,
       "cod": true
      },
      "colors": {},
@@ -3201,7 +3630,7 @@
      "video": null,
      "videoPoster": null,
      "sizes": {
-      "qty": 1,
+      "qty": 5,
       "cod": true
      },
      "colors": {},
@@ -3227,7 +3656,7 @@
      "video": null,
      "videoPoster": null,
      "sizes": {
-      "qty": 1,
+      "qty": 5,
       "cod": true
      },
      "colors": {},
@@ -3253,7 +3682,7 @@
      "video": null,
      "videoPoster": null,
      "sizes": {
-      "qty": 1,
+      "qty": 5,
       "cod": true
      },
      "colors": {},
@@ -3279,7 +3708,7 @@
      "video": null,
      "videoPoster": null,
      "sizes": {
-      "qty": 1,
+      "qty": 5,
       "cod": true
      },
      "colors": {},
@@ -3305,7 +3734,7 @@
      "video": null,
      "videoPoster": null,
      "sizes": {
-      "qty": 1,
+      "qty": 5,
       "cod": true
      },
      "colors": {},
@@ -3331,7 +3760,7 @@
      "video": null,
      "videoPoster": null,
      "sizes": {
-      "qty": 1,
+      "qty": 5,
       "cod": true
      },
      "colors": {},
@@ -3357,7 +3786,7 @@
      "video": null,
      "videoPoster": null,
      "sizes": {
-      "qty": 1,
+      "qty": 5,
       "cod": true
      },
      "colors": {},
@@ -3383,7 +3812,7 @@
      "video": null,
      "videoPoster": null,
      "sizes": {
-      "qty": 1,
+      "qty": 5,
       "cod": true
      },
      "colors": {},
@@ -3409,7 +3838,7 @@
      "video": null,
      "videoPoster": null,
      "sizes": {
-      "qty": 1,
+      "qty": 5,
       "cod": true
      },
      "colors": {},
@@ -3435,7 +3864,7 @@
      "video": null,
      "videoPoster": null,
      "sizes": {
-      "qty": 1,
+      "qty": 5,
       "cod": true
      },
      "colors": {},
@@ -3461,7 +3890,7 @@
      "video": null,
      "videoPoster": null,
      "sizes": {
-      "qty": 1,
+      "qty": 5,
       "cod": true
      },
      "colors": {},
@@ -3487,7 +3916,7 @@
      "video": null,
      "videoPoster": null,
      "sizes": {
-      "qty": 1,
+      "qty": 5,
       "cod": true
      },
      "colors": {},
@@ -3513,7 +3942,7 @@
      "video": null,
      "videoPoster": null,
      "sizes": {
-      "qty": 1,
+      "qty": 5,
       "cod": true
      },
      "colors": {},
@@ -3539,7 +3968,7 @@
      "video": null,
      "videoPoster": null,
      "sizes": {
-      "qty": 1,
+      "qty": 5,
       "cod": true
      },
      "colors": {},
@@ -3565,7 +3994,7 @@
      "video": null,
      "videoPoster": null,
      "sizes": {
-      "qty": 1,
+      "qty": 5,
       "cod": true
      },
      "colors": {},
@@ -3591,7 +4020,7 @@
      "video": null,
      "videoPoster": null,
      "sizes": {
-      "qty": 1,
+      "qty": 5,
       "cod": true
      },
      "colors": {},
@@ -3617,7 +4046,7 @@
      "video": null,
      "videoPoster": null,
      "sizes": {
-      "qty": 1,
+      "qty": 5,
       "cod": true
      },
      "colors": {},
@@ -3643,7 +4072,7 @@
      "video": null,
      "videoPoster": null,
      "sizes": {
-      "qty": 1,
+      "qty": 5,
       "cod": true
      },
      "colors": {},
@@ -3669,7 +4098,7 @@
      "video": null,
      "videoPoster": null,
      "sizes": {
-      "qty": 1,
+      "qty": 5,
       "cod": true
      },
      "colors": {},
@@ -3695,7 +4124,7 @@
      "video": null,
      "videoPoster": null,
      "sizes": {
-      "qty": 1,
+      "qty": 5,
       "cod": true
      },
      "colors": {},
@@ -3721,7 +4150,7 @@
      "video": null,
      "videoPoster": null,
      "sizes": {
-      "qty": 1,
+      "qty": 5,
       "cod": true
      },
      "colors": {},
@@ -3747,7 +4176,7 @@
      "video": null,
      "videoPoster": null,
      "sizes": {
-      "qty": 1,
+      "qty": 5,
       "cod": true
      },
      "colors": {},
@@ -3773,7 +4202,7 @@
      "video": null,
      "videoPoster": null,
      "sizes": {
-      "qty": 1,
+      "qty": 5,
       "cod": true
      },
      "colors": {},
@@ -3799,7 +4228,7 @@
      "video": null,
      "videoPoster": null,
      "sizes": {
-      "qty": 1,
+      "qty": 5,
       "cod": true
      },
      "colors": {},
@@ -3825,7 +4254,7 @@
      "video": null,
      "videoPoster": null,
      "sizes": {
-      "qty": 1,
+      "qty": 5,
       "cod": true
      },
      "colors": {},
