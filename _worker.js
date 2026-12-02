@@ -1357,15 +1357,60 @@ const phrasesOf = name => String(name || "").split(/,|&|\/|\s+AND\s+/i)
   .map(flatAddr).filter(p => p.length >= 4)
   .filter(p => !(p.split(" ").length === 1 && TOO_COMMON.has(p)));
 
+/* Spaces are not trusted (2 Dec 2026). The courier writes KESHAVNAGAR and she
+   writes "keshav nagar" — or PINGLEVASTI against "pingle vasti", or the other
+   way round. So a lane also matches when the same letters appear as whole
+   words in the address with the spaces between them taken out. Still whole
+   words only, and only for names of six letters or more. */
+const squashSp = s => s.replace(/ /g, "");
+function laneIn(addr, p){
+  if ((" " + addr + " ").includes(" " + p + " ")) return true;
+  const want = squashSp(p);
+  if (want.length < 6) return false;
+  const w = addr.split(" ");
+  for (let i = 0; i < w.length; i++){
+    let s = "";
+    for (let j = i; j < w.length && s.length < want.length; j++){
+      s += w[j];
+      if (s === want) return true;
+    }
+  }
+  return false;
+}
+/* Town names (2 Dec 2026).
+   A lane written "ISLAMPUR CITY" means the whole town, but nobody writes
+   "city" in an address — so "X CITY" also matches the town name X on its own,
+   as long as it is not just the taluka, district or post office ("Tal.
+   Shahapur", "Post Vasind"), which says where the office is, not where she
+   lives. Specific lanes still win: the town counts only as long as its own
+   name, so "Hanuman Nagar, Islampur" is read as Hanuman Nagar.
+   And towns that were renamed are read under the name the courier still uses. */
+const TOWN_RENAMED = [[/\b(ISHWARPUR|ISWARPUR|ISHVARPUR)\b/g, "ISLAMPUR"]];
+const NOT_WHERE_SHE_LIVES = new Set(["TA","TAL","TALUKA","TQ","TEL","TEHSIL","DIST","DISTRICT","JILHA","JILLA","ZILLA","PO","POST","VIA"]);
+function townIn(addr, p){
+  if (!/ CITY$/.test(p)) return "";
+  const base = p.slice(0, -5).trim();
+  if (base.length < 5 || TOO_COMMON.has(base)) return "";
+  if (base.includes(" ")) return laneIn(addr, base) ? base : "";
+  const w = addr.split(" ");
+  for (let i = 0; i < w.length; i++)
+    if (w[i] === base && !NOT_WHERE_SHE_LIVES.has(w[i - 1] || "")) return base;
+  return "";
+}
 function matchArea(address, centres) {
-  const addr = flatAddr(address);
+  let addr = flatAddr(address);
+  for (const [was, now] of TOWN_RENAMED) addr = addr.replace(was, now);
   if (!addr) return null;
   let best = null;
   for (const c of centres || [])
     for (const a of c.areas || [])
-      for (const p of phrasesOf(a.name))
-        if ((" " + addr + " ").includes(" " + p + " ") && (!best || p.length > best.on.length))
-          best = {on: p, area: a.name, d: a.d, z: a.z, centre: c.name};
+      for (const p of phrasesOf(a.name)) {
+        /* A lane she named always beats the bare town name. */
+        const lane = laneIn(addr, p), on = lane ? p : townIn(addr, p);
+        const score = on ? on.length + (lane ? 1000 : 0) : 0;
+        if (on && (!best || score > best.score))
+          best = {on, score, area: a.name, d: a.d, z: a.z, centre: c.name};
+      }
   return best;
 }
 

@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-30T13:24:46Z",
+ "generated": "2026-12-02T16:54:28Z",
  "version": 2,
  "hero": {
   "image": "photos/hero.jpg",
@@ -2005,7 +2005,7 @@
      "video": null,
      "videoPoster": null,
      "sizes": {
-      "qty": 1,
+      "qty": 4,
       "cod": true
      },
      "colors": {},
@@ -2031,7 +2031,7 @@
      "video": null,
      "videoPoster": null,
      "sizes": {
-      "qty": 1,
+      "qty": 5,
       "cod": true
      },
      "colors": {},
@@ -2057,7 +2057,7 @@
      "video": null,
      "videoPoster": null,
      "sizes": {
-      "qty": 1,
+      "qty": 3,
       "cod": true
      },
      "colors": {},
@@ -3840,7 +3840,7 @@
   {
    "slug": "necklace",
    "cover": null,
-   "next": 49,
+   "next": 52,
    "products": [
     {
      "n": 41,
@@ -4221,6 +4221,75 @@
       "en": "A broad antique-gold choker with a kundan at the centre, tied at the back with an adjustable dori so it fits any neck, and a pair of matching jhumkas. For weddings, receptions and festival days. Length: 24 inches.",
       "mr": "अँटिक सोनेरी रुंद चोकर, मध्यभागी कुंदन, मागे बांधायला डोरी — कोणत्याही गळ्याला बसतो — आणि सोबत जुळणारे झुमके. लग्न, रिसेप्शन आणि सणांसाठी. लांबी: 24 इंच."
      }
+    },
+    {
+     "n": 49,
+     "code": "NECKLACE-49",
+     "folder": "photos/necklace/1900",
+     "title": "",
+     "price": 1900,
+     "band": {
+      "min": 1000,
+      "max": 2000
+     },
+     "images": [
+      "photos/necklace/1900/1.jpg"
+     ],
+     "video": null,
+     "videoPoster": null,
+     "sizes": {
+      "qty": 1,
+      "cod": true
+     },
+     "colors": {},
+     "offer": null,
+     "about": {}
+    },
+    {
+     "n": 50,
+     "code": "NECKLACE-50",
+     "folder": "photos/necklace/1900 (2)",
+     "title": "",
+     "price": 1900,
+     "band": {
+      "min": 1000,
+      "max": 2000
+     },
+     "images": [
+      "photos/necklace/1900 (2)/1.jpg"
+     ],
+     "video": null,
+     "videoPoster": null,
+     "sizes": {
+      "qty": 1,
+      "cod": true
+     },
+     "colors": {},
+     "offer": null,
+     "about": {}
+    },
+    {
+     "n": 51,
+     "code": "NECKLACE-51",
+     "folder": "photos/necklace/1900 (3)",
+     "title": "",
+     "price": 1900,
+     "band": {
+      "min": 1000,
+      "max": 2000
+     },
+     "images": [
+      "photos/necklace/1900 (3)/1.jpg"
+     ],
+     "video": null,
+     "videoPoster": null,
+     "sizes": {
+      "qty": 1,
+      "cod": true
+     },
+     "colors": {},
+     "offer": null,
+     "about": {}
     },
     {
      "n": 43,
