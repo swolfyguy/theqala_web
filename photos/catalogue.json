@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03T05:03:22Z",
+ "generated": "2026-12-03T05:05:59Z",
  "version": 2,
  "hero": {
   "image": "photos/hero.jpg",
@@ -595,34 +595,6 @@
      },
      "images": [
       "photos/double-wati-rajwadi-handmade/1400 (8)/1.jpg"
-     ],
-     "video": null,
-     "videoPoster": null,
-     "sizes": {
-      "min": 30,
-      "max": 36,
-      "qty": 3,
-      "cod": true
-     },
-     "colors": {},
-     "offer": null,
-     "about": {
-      "en": "A two-line mangalsutra: black beads at the back, rows of gold-tone beads at the front, and a pair of gold lotus watis with open petals at the centre. The double wati is the classic Maharashtrian mangalsutra — the two watis are traditionally said to stand for the two families a marriage joins. Light enough for every day, and right for a puja or a wedding too. Pick your length from 30 to 36 inches when you order.",
-      "mr": "दोन सरींचं मंगळसूत्र — मागे काळे मणी, पुढे सोनेरी मण्यांच्या सरी आणि मध्यभागी कमळासारख्या उमललेल्या पाकळ्यांच्या दोन सोनेरी फुलवाट्या. दुहेरी वाटीचं मंगळसूत्र हे पारंपरिक महाराष्ट्रीयन मंगळसूत्र — दोन वाट्या म्हणजे लग्नाने जोडलेली दोन घरं, असं मानलं जातं. रोज घालायला हलकं, आणि पूजा-लग्नसमारंभालाही शोभून दिसणारं. ऑर्डर करताना लांबी निवडा — 30 ते 36 इंच."
-     }
-    },
-    {
-     "n": 30,
-     "code": "DOUBLE-WATI-RAJWADI-HANDMADE-30",
-     "folder": "photos/double-wati-rajwadi-handmade/1400 (9)",
-     "title": "Double Wati Mangalsutra — Gold Lotus",
-     "price": 1400,
-     "band": {
-      "min": 1000,
-      "max": 2000
-     },
-     "images": [
-      "photos/double-wati-rajwadi-handmade/1400 (9)/1.jpg"
      ],
      "video": null,
      "videoPoster": null,
