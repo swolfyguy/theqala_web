@@ -105,6 +105,10 @@ input[type=file]{position:absolute;width:1px;height:1px;opacity:0;pointer-events
 .total b{font-family:Marcellus,Georgia,serif;font-weight:400;font-size:1.4rem}
 
 .go{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.paste textarea{min-height:110px}
+.fillsay{font-size:.85rem;color:var(--ink-2)}
+.fillsay.good{color:var(--sent, #2F6E5B)}
+.fillsay.bad{color:var(--accent)}
 .resck{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:.9rem;color:var(--ink-2)}
 .resck input{margin-top:3px;width:18px;height:18px;accent-color:#6B6460;flex:none}
 .resck b{color:var(--ink)}
@@ -168,6 +172,18 @@ button.big:disabled{opacity:.55;cursor:default}
 <div class="wrap" id="main">
 
 <form id="f" autocomplete="on" novalidate>
+
+  <fieldset class="paste">
+    <legend>Paste from WhatsApp</legend>
+    <p class="hint">Paste her message as it is — name, address, pincode and mobile are picked out,
+      and so are a piece code (NATH-72), a price (₹3,200 / Rs 3200), a poth length (36 inch) and
+      COD / paid, if they are in it. Check the form below before saving.</p>
+    <textarea id="paste" placeholder="e.g. Pooja Korlekar, 504/A wing, Kanishka Heights, Manisha Nagar, Kalwa West, pincode 400605, 8291922381, RAJWADI-136, 36 inch, COD"></textarea>
+    <div class="links" style="margin-top:10px">
+      <button class="btn" type="button" id="fill">Fill the form</button>
+      <span class="fillsay" id="fillsay" role="status"></span>
+    </div>
+  </fieldset>
 
   <fieldset id="linkbox">
     <legend>Or let her fill it in herself</legend>
@@ -339,6 +355,109 @@ function payChanged(){
 }
 $("#i-pay").addEventListener("change", payChanged);
 payChanged();
+
+/* ---------- paste from WhatsApp (3 Dec 2026) ----------
+   The same reader as the Labels page for name, address, pincode and mobile,
+   plus the things only an order has. Those are taken out of the text first,
+   so they never end up inside the address. */
+/* Marathi digits typed on a phone keyboard count as digits too. */
+const asciiDigits = t => String(t || "").replace(/[०-९]/g, d => "०१२३४५६७८९".indexOf(d));
+const onlyDigits = t => asciiDigits(t).replace(/\D/g, "");
+
+/* ---------- reading a pasted WhatsApp message ----------
+   Mobile = a 10-digit number starting 6–9 (with or without +91 / 0 / spaces).
+   Pincode = a 6-digit number, preferring one written after "pin".
+   Name = the first line, or on a one-line message everything before the
+   first digit or comma. Whatever is left is the address. */
+function readPaste(raw){
+  let t = asciiDigits(raw).replace(/\r/g, "");
+  const out = {};
+  const ph = t.match(/(?<!\d)(?:\+?91[\s-]*|0)?([6-9]\d{4}[\s-]?\d{5})(?!\d)/);
+  if (ph){ out.phone = ph[1].replace(/\D/g, ""); t = t.replace(ph[0], " "); }
+  const pinAfter = t.match(/(?:pin\s*code|pincode|pin|पिन\s*कोड|पिन)\s*(?:no\.?|number)?\s*[:\-–.]?\s*(\d{3})\s?(\d{3})\b/i);
+  const pinAny = pinAfter || t.match(/(?<!\d)(\d{3})\s?(\d{3})(?!\d)/);
+  if (pinAny){ out.pin = pinAny[1] + pinAny[2]; t = t.replace(pinAny[0], " "); }
+  /* labels people type, and the "To," at the top of a note */
+  t = t.replace(/^\s*(to|प्रति)\s*[,:.]?\s*$/gim, "")
+       .replace(/\b(name|address|addr|mobile|mob|phone|contact|ph|no)\s*[:\-–]\s*/gi, "")
+       .replace(/(नाव|पत्ता|मोबाईल|मोबाइल)\s*[:\-–]\s*/g, "")
+       .replace(/\b(mob(?:ile)?|ph(?:one)?|contact|whatsapp)\b\.?(\s*no\.?)?/gi, "")
+       .replace(/(?:pin\s*code|pincode|पिन\s*कोड|पिन)\s*[:\-–]?/gi, "");
+  const lines = t.split("\n").map(l => l.replace(/\s+/g, " ").replace(/^[\s,.:;-]+|[\s,.:;-]+$/g, "")).filter(Boolean);
+  if (!lines.length) return out;
+  if (lines.length > 1 && !/\d/.test(lines[0]) && lines[0].length <= 60){
+    out.name = lines[0];
+    out.addr = lines.slice(1).join(", ");
+  } else {
+    const one = lines.join(", ");
+    const cut = one.search(/[\d,]/);
+    if (cut > 2){ out.name = one.slice(0, cut).replace(/[\s,]+$/, ""); out.addr = one.slice(cut).replace(/^[\s,]+/, ""); }
+    else out.addr = one;
+  }
+  if (out.addr) out.addr = out.addr.replace(/\s*,[\s,]*/g, ", ").replace(/[\s,]+$/, "");
+  return out;
+}
+
+function readOrderPaste(raw){
+  let t = asciiDigits(raw);
+  const out = {};
+  /* A piece already on the website, by its code. */
+  const codes = Object.keys(PIECES);
+  const cm = t.match(/\b([A-Za-z][A-Za-z-]*-\d{1,4})\b/g) || [];
+  for (const c of cm){
+    const up = c.toUpperCase();
+    if (codes.includes(up)){ out.code = up; t = t.replace(c, " "); break; }
+  }
+  /* A price: ₹3,200 · Rs 3200 · Rs.3200/- · price 3200 · 3200 rs · 3200/- */
+  const NUM = "(\\d{1,2},\\d{3}|\\d{3,6})";
+  const pm = t.match(new RegExp("(?:\\b(?:price|amount|total|rate)\\b\\s*[:\\-=]?\\s*)?(?:₹|\\brs\\.?|\\binr\\b)\\s*" + NUM + "(?:\\s*\\/-)?", "i"))
+          || t.match(new RegExp("\\b(?:price|amount|total|rate)\\b\\s*[:\\-=]?\\s*" + NUM + "(?:\\s*\\/-)?", "i"))
+          || t.match(new RegExp("(?<![\\d])(\\d{1,2},\\d{3}|\\d{3,5})\\s*(?:₹|\\/-|\\brs\\b|rupees)", "i"));
+  if (pm){ out.price = pm[1].replace(/,/g, ""); t = t.replace(pm[0], " "); }
+  /* A poth length: 36 inch · 36" · 36 इंच */
+  const lm = t.match(/(?<!\d)(\d{2})\s*(?:inches|inch|in\b|"|″|''|इंच)/i);
+  if (lm && POTH.includes(lm[1])){ out.poth = lm[1]; t = t.replace(lm[0], " "); }
+  /* How she pays. */
+  if (/\bcod\b|cash\s*on\s*delivery/i.test(t)){ out.pay = "cod"; t = t.replace(/\bcod\b|cash\s*on\s*delivery/ig, " "); }
+  else if (/\b(paid|prepaid|online|gpay|g pay|phonepe|phone pe|paytm|upi)\b/i.test(t)){
+    out.pay = "online"; t = t.replace(/\b(payment\s*)?(paid|prepaid|online|gpay|g pay|phonepe|phone pe|paytm|upi)\b/ig, " "); }
+  else if (/\b(pick\s*-?\s*up|collect(ing)? (from|at) (the )?shop)\b/i.test(t)){ out.pay = "shop"; }
+  Object.assign(out, readPaste(t));
+  /* A message that starts with "Address" has no name in it — what looked
+     like a name is the first part of the address. */
+  if (out.name && /^\s*(address|addr|पत्ता)\b/i.test(raw)){
+    out.addr = [out.name, out.addr].filter(Boolean).join(", ");
+    delete out.name;
+  }
+  return out;
+}
+$("#fill").addEventListener("click", () => {
+  const raw = $("#paste").value;
+  const s = $("#fillsay");
+  if (!raw.trim()){ s.textContent = "Paste her message in the box first."; s.className = "fillsay bad"; return; }
+  const got = readOrderPaste(raw), found = [];
+  const put = (sel, v, word) => { if (v){ $(sel).value = v; found.push(word); } };
+  put("#i-name", got.name, "name");
+  put("#i-phone", got.phone, "mobile");
+  put("#i-addr", got.addr, "address");
+  put("#i-pin", got.pin, "pincode");
+  if (got.pay){ $("#i-pay").value = got.pay; payChanged(); found.push(got.pay === "cod" ? "COD" : got.pay === "shop" ? "pickup" : "paid online"); }
+  if (got.poth){ $("#i-poth").value = got.poth; found.push(got.poth + " inch"); }
+  if (got.code){
+    $("#i-code").value = got.code; found.push(got.code);
+    const p = PIECES[got.code];
+    if (p && !$("#i-title").value.trim() && p.title) $("#i-title").value = p.title;
+    if (p && !got.price){
+      const now = p.offer && p.offer.pct > 0 && p.offer.pct <= 90 ? Math.round(p.price * (100 - p.offer.pct) / 1000) * 10 : p.price;
+      $("#i-price").value = now;
+    }
+  }
+  if (got.price){ $("#i-price").value = got.price; found.push("₹" + Number(got.price).toLocaleString("en-IN")); }
+  total();
+  s.textContent = found.length ? "Filled " + found.join(", ") + " — please check them below." : "Could not pick anything out — type it in below.";
+  s.className = "fillsay" + (found.length ? " good" : " bad");
+  const first = $("#i-name"); if (first) first.scrollIntoView({block: "center", behavior: "smooth"});
+});
 
 const total = () => $("#tot").textContent =
   $("#i-price").value ? rupees($("#i-price").value) : "not set yet";

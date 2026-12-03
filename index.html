@@ -1233,7 +1233,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <a href="#/poth">Poth guide</a>
       <a href="#/story">Our Story</a>
       <a href="#/contact">Contact</a>
-      <a href="/my/">Track order</a>
+      <a href="/track">Track order</a>
     </nav>
     <a class="iconbtn" id="savedBtn" href="#/saved" aria-label="Saved pieces">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 20.3 4.6 13a4.6 4.6 0 0 1 6.5-6.5l.9.9.9-.9A4.6 4.6 0 0 1 19.4 13Z"/></svg>
@@ -1267,7 +1267,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div>
         <h4>Help</h4>
         <ul>
-          <li><a href="/my/">Track my order</a></li>
+          <li><a href="/track">Track my order</a></li>
           <li><a href="#/contact">Contact us</a></li>
           <li><a href="#/poth">Poth length guide</a></li>
           <li><a href="#/story">Our story</a></li>
@@ -4975,7 +4975,7 @@ function paintNav(){
       + cats.map(c => `<a href="#/shop?c=${encodeURIComponent(c.slug)}">${esc(catName(c.slug).en)}</a>`).join("")
       + `</div></div>`
       + `<a href="#/poth">Poth guide</a><a href="#/story">Our Story</a><a href="#/contact">Contact</a>`
-      + `<a href="/my/">Track order</a>`;
+      + `<a href="/track">Track order</a>`;
     const box = nav.querySelector(".navshop"), btn = nav.querySelector(".navdrop");
     const set = open => { box.classList.toggle("open", open); btn.setAttribute("aria-expanded", open ? "true" : "false"); };
     btn.onclick = e => { e.stopPropagation(); set(!box.classList.contains("open")); };

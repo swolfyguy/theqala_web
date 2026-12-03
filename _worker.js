@@ -267,6 +267,16 @@ export default {
       if (path.startsWith("/office/note/") && request.method === "GET")
                                                                   return voiceOut(request, env, path);
 
+      /* "Track my order" lives at theqalashree.com/track (3 Dec 2026). The page
+         is still the my/ folder; /my and /my/ send people on to /track, so old
+         links, bookmarks and messages already sent keep working. Anything after
+         a ? (a number filled in, say) is carried along. */
+      if (path === "/track" && (request.method === "GET" || request.method === "HEAD"))
+        return env.ASSETS.fetch(new Request(url.origin + "/my/",
+          {method: request.method, headers: request.headers}));
+      if (path === "/my" && (request.method === "GET" || request.method === "HEAD"))
+        return Response.redirect(url.origin + "/track" + url.search, 301);
+
       /* /order/1 and /order/2 are the same page as /order/ — the page reads
          the number itself. */
       if ((path === "/order/1" || path === "/order/2")

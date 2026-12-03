@@ -333,7 +333,7 @@ http.createServer(async (req, res) => {
     the order book  http://localhost:${PORT}/office/
     a new order     http://localhost:${PORT}/office/new/
     parcels         http://localhost:${PORT}/office/parcels/
-    track an order  http://localhost:${PORT}/my/   (try 98123 45671)
+    track an order  http://localhost:${PORT}/track  (try 98123 45671)
 
     password        ${PASSWORD}
     numbers         90112 40352 · 75582 09163 · 95796 28754
