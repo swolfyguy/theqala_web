@@ -1,6 +1,6 @@
 {
-  "qty": 2,
+  "qty": 5,
+  "cod": true,
   "min": 24,
-  "max": 30,
-  "cod": true
+  "max": 30
 }
