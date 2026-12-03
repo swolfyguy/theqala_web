@@ -2932,6 +2932,12 @@ async function updateOrder(request, env, who = "") {
       if (!code || !Number.isFinite(qty) || qty < 1 || qty > 50)
         return json({ok: false, why: "Each piece needs a quantity from 1 to 50."}, 400);
       if (size && !POTH.includes(size)) return json({ok: false, why: "That is not a poth length we make."}, 400);
+      /* A price the shop typed for this piece (3 Dec 2026) — agreed with her on
+         WhatsApp, a different design, a discount. Empty means: keep the price
+         already on the order, or today's price for a piece added now. */
+      const typed = raw && raw.price != null && String(raw.price).trim() !== "" ? Math.floor(Number(raw.price)) : null;
+      if (typed != null && (!Number.isFinite(typed) || typed < 0 || typed > 5000000))
+        return json({ok: false, why: "That is not a price."}, 400);
       const before = old.find(l => l.code === code && (l.color || "") === color) || old.find(l => l.code === code);
       const piece  = PIECE_OF[code];
       if (!before && !piece) return json({ok: false, why: `There is no piece ${code} in the shop.`}, 400);
@@ -2945,6 +2951,15 @@ async function updateOrder(request, env, who = "") {
       }
       if (size) line.size = size; else delete line.size;
       if (color) line.color = color; else delete line.color;
+      if (typed != null && typed !== line.price) {
+        /* Still below the piece's regular price: keep showing it as a saving
+           off that price. Otherwise it is simply the price now. */
+        const mrp = Number(line.was) || (piece && piece.price) || 0;
+        line.price = typed;
+        if (mrp && typed < mrp) { line.was = mrp; line.off = Math.round((mrp - typed) / mrp * 100); }
+        else { delete line.was; delete line.off; }
+        line.byShop = 1;
+      }
       lines.push(line);
     }
     if (!(await colorsAllowed(env, lines)))

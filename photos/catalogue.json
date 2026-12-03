@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03T05:16:06Z",
+ "generated": "2026-12-03T05:55:31Z",
  "version": 2,
  "hero": {
   "image": "photos/hero.jpg",
@@ -2388,7 +2388,7 @@
   {
    "slug": "nath",
    "cover": null,
-   "next": 72,
+   "next": 82,
    "products": [
     {
      "n": 1,
@@ -3145,6 +3145,32 @@
      }
     },
     {
+     "n": 72,
+     "code": "NATH-72",
+     "folder": "photos/nath/530 (17)",
+     "title": "Pearl Nath — Green",
+     "price": 530,
+     "band": {
+      "min": 0,
+      "max": 1000
+     },
+     "images": [
+      "photos/nath/530 (17)/1.jpg"
+     ],
+     "video": null,
+     "videoPoster": null,
+     "sizes": {
+      "qty": 5,
+      "cod": true
+     },
+     "colors": {},
+     "offer": null,
+     "about": {
+      "en": "A pearl nath: an emerald-green drop in a sparkling AD (American diamond) border, an arc of small pearls, three green stones and a gold ball with a pearl drop. The Maharashtrian nath, for weddings, Mangalagaur, Gudi Padwa and Navratri.",
+      "mr": "मोत्यांची नथ — चमकदार अमेरिकन डायमंडच्या कोंदणात पाचू-हिरवा थेंब, वर बारीक मोत्यांची महिरप, तीन हिरवे खडे आणि खाली मोत्यासह सोनेरी मणी. महाराष्ट्रीयन नथ — लग्न, मंगळागौर, गुढीपाडवा आणि नवरात्रीसाठी."
+     }
+    },
+    {
      "n": 30,
      "code": "NATH-30",
      "folder": "photos/nath/540",
@@ -3636,6 +3662,84 @@
      "about": {
       "en": "A stone nath set with sparkling AD (American diamond) stones in emerald-green, on a gold-tone wire with a bead below. The Maharashtrian nath, for weddings, Mangalagaur, Gudi Padwa and Navratri. Comes in red, green, sky blue, baby pink and dark pink — tell us your colour when you order.",
       "mr": "चमकदार अमेरिकन डायमंड खड्यांची नथ — पाचू-हिरव्या खडे, सोनेरी तारेवर, खाली मणी. महाराष्ट्रीयन नथ — लग्न, मंगळागौर, गुढीपाडवा आणि नवरात्रीसाठी. उपलब्ध रंग: लाल, हिरवा, आकाशी, फिकट गुलाबी, गडद गुलाबी — ऑर्डर करताना रंग सांगा."
+     }
+    },
+    {
+     "n": 73,
+     "code": "NATH-73",
+     "folder": "photos/nath/600 (7)",
+     "title": "Flower Nath — Ruby & Blush Pink",
+     "price": 600,
+     "band": {
+      "min": 0,
+      "max": 1000
+     },
+     "images": [
+      "photos/nath/600 (7)/1.jpg"
+     ],
+     "video": null,
+     "videoPoster": null,
+     "sizes": {
+      "qty": 5,
+      "cod": true
+     },
+     "colors": {},
+     "offer": null,
+     "about": {
+      "en": "A flower nath: a ruby-red stone in a ring of AD stones, two soft blush-pink flowers, sparkling balls and a cluster of tiny gold drops. The Maharashtrian nath, for weddings, Mangalagaur, Gudi Padwa and Navratri.",
+      "mr": "फुलाची नथ — अमेरिकन डायमंडच्या वर्तुळात माणिक-लाल खडा, दोन फिकट गुलाबी फुलं, चमकदार मणी आणि बारीक सोनेरी घुंगरांचा घोस. महाराष्ट्रीयन नथ — लग्न, मंगळागौर, गुढीपाडवा आणि नवरात्रीसाठी."
+     }
+    },
+    {
+     "n": 74,
+     "code": "NATH-74",
+     "folder": "photos/nath/600 (8)",
+     "title": "Kundan Drop Nath — Green",
+     "price": 600,
+     "band": {
+      "min": 0,
+      "max": 1000
+     },
+     "images": [
+      "photos/nath/600 (8)/1.jpg"
+     ],
+     "video": null,
+     "videoPoster": null,
+     "sizes": {
+      "qty": 5,
+      "cod": true
+     },
+     "colors": {},
+     "offer": null,
+     "about": {
+      "en": "A kundan nath: a large kundan drop in a sparkling AD border, an emerald-green flower, an AD ball and gold drops. The Maharashtrian nath, for weddings, Mangalagaur, Gudi Padwa and Navratri.",
+      "mr": "कुंदन नथ — चमकदार अमेरिकन डायमंडच्या कोंदणात मोठा कुंदन थेंब, पाचू-हिरवं फूल, अमेरिकन डायमंड मणी आणि सोनेरी घुंगरू. महाराष्ट्रीयन नथ — लग्न, मंगळागौर, गुढीपाडवा आणि नवरात्रीसाठी."
+     }
+    },
+    {
+     "n": 75,
+     "code": "NATH-75",
+     "folder": "photos/nath/600 (9)",
+     "title": "Pearl Nath — Ruby",
+     "price": 600,
+     "band": {
+      "min": 0,
+      "max": 1000
+     },
+     "images": [
+      "photos/nath/600 (9)/1.jpg"
+     ],
+     "video": null,
+     "videoPoster": null,
+     "sizes": {
+      "qty": 5,
+      "cod": true
+     },
+     "colors": {},
+     "offer": null,
+     "about": {
+      "en": "A pearl nath: a ruby-red drop in an AD and pearl frame, a string of tiny pearls and a sparkling AD ball. The Maharashtrian nath, for weddings, Mangalagaur, Gudi Padwa and Navratri.",
+      "mr": "मोत्यांची नथ — अमेरिकन डायमंड आणि मोत्यांच्या कोंदणात माणिक-लाल थेंब, बारीक मोत्यांची सर आणि चमकदार अमेरिकन डायमंड मणी. महाराष्ट्रीयन नथ — लग्न, मंगळागौर, गुढीपाडवा आणि नवरात्रीसाठी."
      }
     },
     {
@@ -4234,6 +4338,162 @@
      "about": {
       "en": "A stone nath set with sparkling AD (American diamond) stones in emerald-green and white, on a gold-tone wire with a bead below. The Maharashtrian nath, for weddings, Mangalagaur, Gudi Padwa and Navratri.",
       "mr": "चमकदार अमेरिकन डायमंड खड्यांची नथ — पाचू-हिरव्या आणि पांढऱ्या खडे, सोनेरी तारेवर, खाली मणी. महाराष्ट्रीयन नथ — लग्न, मंगळागौर, गुढीपाडवा आणि नवरात्रीसाठी."
+     }
+    },
+    {
+     "n": 76,
+     "code": "NATH-76",
+     "folder": "photos/nath/700 (20)",
+     "title": "Pearl Kundan Nath — Green",
+     "price": 700,
+     "band": {
+      "min": 0,
+      "max": 1000
+     },
+     "images": [
+      "photos/nath/700 (20)/1.jpg"
+     ],
+     "video": null,
+     "videoPoster": null,
+     "sizes": {
+      "qty": 5,
+      "cod": true
+     },
+     "colors": {},
+     "offer": null,
+     "about": {
+      "en": "A bold pearl nath: a kundan and emerald-green drop framed in pearls, a pearl flower below and a green bead on the wire. The Maharashtrian nath, for weddings, Mangalagaur, Gudi Padwa and Navratri.",
+      "mr": "मोत्यांची कुंदन नथ — मोत्यांच्या कोंदणात कुंदन आणि पाचू-हिरवा थेंब, खाली मोत्यांचं फूल आणि तारेवर हिरवा मणी. महाराष्ट्रीयन नथ — लग्न, मंगळागौर, गुढीपाडवा आणि नवरात्रीसाठी."
+     }
+    },
+    {
+     "n": 77,
+     "code": "NATH-77",
+     "folder": "photos/nath/700 (21)",
+     "title": "Flower Nath — Green",
+     "price": 700,
+     "band": {
+      "min": 0,
+      "max": 1000
+     },
+     "images": [
+      "photos/nath/700 (21)/1.jpg"
+     ],
+     "video": null,
+     "videoPoster": null,
+     "sizes": {
+      "qty": 5,
+      "cod": true
+     },
+     "colors": {},
+     "offer": null,
+     "about": {
+      "en": "A flower nath: emerald-green petals set as flowers with a pearl, sparkling AD balls and tiny gold drops along the curve. The Maharashtrian nath, for weddings, Mangalagaur, Gudi Padwa and Navratri.",
+      "mr": "फुलाची नथ — पाचू-हिरव्या पाकळ्यांची फुलं, मोती, चमकदार अमेरिकन डायमंड मणी आणि वळणावर बारीक सोनेरी घुंगरू. महाराष्ट्रीयन नथ — लग्न, मंगळागौर, गुढीपाडवा आणि नवरात्रीसाठी."
+     }
+    },
+    {
+     "n": 78,
+     "code": "NATH-78",
+     "folder": "photos/nath/700 (22)",
+     "title": "Marquise Nath — Ruby Pink",
+     "price": 700,
+     "band": {
+      "min": 0,
+      "max": 1000
+     },
+     "images": [
+      "photos/nath/700 (22)/1.jpg"
+     ],
+     "video": null,
+     "videoPoster": null,
+     "sizes": {
+      "qty": 5,
+      "cod": true
+     },
+     "colors": {},
+     "offer": null,
+     "about": {
+      "en": "A stone nath: three ruby-pink marquise stones in AD borders leading to a pink flower, finished with sparkling AD balls. The Maharashtrian nath, for weddings, Mangalagaur, Gudi Padwa and Navratri.",
+      "mr": "खड्यांची नथ — अमेरिकन डायमंडच्या कोंदणात तीन माणिक-गुलाबी लांबट खडे, गुलाबी फूल आणि चमकदार अमेरिकन डायमंड मणी. महाराष्ट्रीयन नथ — लग्न, मंगळागौर, गुढीपाडवा आणि नवरात्रीसाठी."
+     }
+    },
+    {
+     "n": 79,
+     "code": "NATH-79",
+     "folder": "photos/nath/700 (23)",
+     "title": "Stone Nath — Green",
+     "price": 700,
+     "band": {
+      "min": 0,
+      "max": 1000
+     },
+     "images": [
+      "photos/nath/700 (23)/1.jpg"
+     ],
+     "video": null,
+     "videoPoster": null,
+     "sizes": {
+      "qty": 5,
+      "cod": true
+     },
+     "colors": {},
+     "offer": null,
+     "about": {
+      "en": "A stone nath: an emerald-green centre in an AD border under a crown of sparkling balls, an AD flower and green leaf stones. The Maharashtrian nath, for weddings, Mangalagaur, Gudi Padwa and Navratri.",
+      "mr": "खड्यांची नथ — अमेरिकन डायमंडच्या कोंदणात पाचू-हिरवा मध्य, वर चमकदार मण्यांचा मुकुट, अमेरिकन डायमंडचं फूल आणि हिरवी पानं. महाराष्ट्रीयन नथ — लग्न, मंगळागौर, गुढीपाडवा आणि नवरात्रीसाठी."
+     }
+    },
+    {
+     "n": 80,
+     "code": "NATH-80",
+     "folder": "photos/nath/700 (24)",
+     "title": "Stone Nath — Ruby & Pink",
+     "price": 700,
+     "band": {
+      "min": 0,
+      "max": 1000
+     },
+     "images": [
+      "photos/nath/700 (24)/1.jpg"
+     ],
+     "video": null,
+     "videoPoster": null,
+     "sizes": {
+      "qty": 5,
+      "cod": true
+     },
+     "colors": {},
+     "offer": null,
+     "about": {
+      "en": "A stone nath: a ruby-red drop in a sparkling AD border with a crown of balls, pale pink stones and an AD ball below. The Maharashtrian nath, for weddings, Mangalagaur, Gudi Padwa and Navratri.",
+      "mr": "खड्यांची नथ — अमेरिकन डायमंडच्या कोंदणात माणिक-लाल थेंब, वर मण्यांचा मुकुट, फिकट गुलाबी खडे आणि खाली अमेरिकन डायमंड मणी. महाराष्ट्रीयन नथ — लग्न, मंगळागौर, गुढीपाडवा आणि नवरात्रीसाठी."
+     }
+    },
+    {
+     "n": 81,
+     "code": "NATH-81",
+     "folder": "photos/nath/700 (25)",
+     "title": "Stone Nath — Green & White",
+     "price": 700,
+     "band": {
+      "min": 0,
+      "max": 1000
+     },
+     "images": [
+      "photos/nath/700 (25)/1.jpg"
+     ],
+     "video": null,
+     "videoPoster": null,
+     "sizes": {
+      "qty": 5,
+      "cod": true
+     },
+     "colors": {},
+     "offer": null,
+     "about": {
+      "en": "A stone nath: an emerald-green drop under a crown of AD balls, three white solitaire stones and an AD flower with a green centre. The Maharashtrian nath, for weddings, Mangalagaur, Gudi Padwa and Navratri.",
+      "mr": "खड्यांची नथ — अमेरिकन डायमंड मण्यांच्या मुकुटाखाली पाचू-हिरवा थेंब, तीन पांढरे सॉलिटेअर खडे आणि हिरव्या मध्याचं अमेरिकन डायमंड फूल. महाराष्ट्रीयन नथ — लग्न, मंगळागौर, गुढीपाडवा आणि नवरात्रीसाठी."
      }
     }
    ]
