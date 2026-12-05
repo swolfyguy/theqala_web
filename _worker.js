@@ -681,7 +681,8 @@ async function howManyMade(env) {
           /* What a link preview needs — see realPage(). */
           pieces[p.code] = {n: p.n, title: p.title || "", price: p.price, offer: p.offer || null,
                             image: (p.images || [])[0] || "", cat: c.slug, qty: out[p.code],
-                            about: (p.about && p.about.en) || ""};
+                            about: (p.about && p.about.en) || "", mr: (p.about && p.about.mr) || "",
+                            images: (p.images || []).slice(0, 6)};
           if (p.sizes && p.sizes.cod === true) cod[p.code] = true;
           /* Which colour names this piece actually offers — one photograph
              can be tagged as a colour, several usually are. A piece with
@@ -3657,13 +3658,74 @@ const PAGE_NAMES = {
   terms:    "Terms & conditions",
   privacy:  "Privacy policy",
   refunds:  "Refunds & cancellation",
-  pune:     "Bridal & Rajwadi jewellery in Pune"
+  pune:     "Bridal & Rajwadi jewellery in Pune",
+  poth:     "Mangalsutra length guide — which poth length suits your height"
 };
-/* A line for the pages that need more than their name in a link preview. */
+/* A line for the pages that need more than their name in a link preview —
+   and in Google's results (5 Dec 2026: every page has its own now). */
 const PAGE_DESC = {
   pune: "Thushi, mangalsutra, nath, Rajwadi and Victorian jewellery, handmade in Dighi, Pune. "
-      + "Visit the shop or order on WhatsApp — delivered to your door."
+      + "Visit the shop or order on WhatsApp — delivered to your door.",
+  poth: "Which mangalsutra (poth) length suits you? Pick your height from 4'8\" to 6' and see where "
+      + "every length from 18 to 44 inches falls — a free guide from The Qala, Pune.",
+  story: "The Qala is a small jewellery workshop in Dighi, Pune, making Rajwadi, Victorian and bridal "
+      + "Maharashtrian jewellery by hand — mangalsutra, nath, thushi and rani haar.",
+  contact: "Visit The Qala in Dighi, Pune, or order on WhatsApp. Shop address, phone numbers, "
+      + "opening hours and directions.",
+  care: "How to keep Rajwadi and Victorian imitation jewellery bright: storing, cleaning and polishing tips.",
+  shipping: "Free insured shipping across India on orders over ₹1,499. Delivery in 4–5 days; cash on "
+      + "delivery on selected pieces.",
+  returns: "Damaged in transit? We replace or refund with an unbroken opening video. See it on a video "
+      + "call before you buy.",
+  terms: "Terms and conditions for ordering from The Qala, Dighi, Pune.",
+  privacy: "How The Qala keeps your name, number and address private.",
+  refunds: "Refunds and cancellations at The Qala — how and when money is returned."
 };
+
+/* What Google is told about delivery and returns on every piece (5 Dec 2026),
+   from the shop's own rules: free over ₹1,499, ₹79 below; 1–2 days to pack,
+   2–5 days on the road; no returns except damage in transit. */
+const shipDetails = price => ({
+  "@type": "OfferShippingDetails",
+  "shippingRate": {"@type": "MonetaryAmount", "value": String(price >= SHIP_FREE_OVER ? 0 : SHIP_FLAT), "currency": "INR"},
+  "shippingDestination": {"@type": "DefinedRegion", "addressCountry": "IN"},
+  "deliveryTime": {"@type": "ShippingDeliveryTime",
+    "handlingTime": {"@type": "QuantitativeValue", "minValue": 0, "maxValue": 2, "unitCode": "DAY"},
+    "transitTime":  {"@type": "QuantitativeValue", "minValue": 2, "maxValue": 5, "unitCode": "DAY"}}
+});
+const RETURN_POLICY = {
+  "@type": "MerchantReturnPolicy",
+  "applicableCountry": "IN",
+  "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
+  "merchantReturnLink": "https://theqalashree.com/returns/"
+};
+const esc = s => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const ldTag = obj => `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, "\\u003c")}</script>\n`;
+const crumbs = list => ({"@context": "https://schema.org", "@type": "BreadcrumbList",
+  "itemListElement": list.map(([name, item], i) => ({"@type": "ListItem", "position": i + 1, "name": name, "item": item}))});
+/* The shelf a piece code belongs to: RAJWADI-30 → rajwadi. */
+const shelfOfCode = code => String(code).toLowerCase().replace(/-\d+$/, "");
+
+/* What is in the page before its script runs (5 Dec 2026). The shop draws
+   everything itself, so the HTML a search engine first receives had no
+   heading, no text and no links at all — every piece looked alike. Now each
+   real address carries its own heading, words, photo and links inside
+   <main id="view">; the shop replaces them the moment it starts, so a
+   visitor sees the same page as ever. Nothing here is hidden from people. */
+const ssrPiece = (p, code, name, price, shelfName, slug, others) => `<div class="wrap ssr">
+<nav class="ssr-crumbs"><a href="/">The Qala</a> › <a href="/shop/${slug}/">${esc(shelfName)}</a> › ${esc(name)}</nav>
+<h1>${esc(name)}</h1>
+<p class="ssr-price"><b>${inr(price)}</b>${offerLive(p.offer) && price < p.price ? ` <s>${inr(p.price)}</s> · ${p.offer.pct}% off` : ""} · ${esc(code)}</p>
+${p.image ? `<img src="/${p.image.split("/").map(encodeURIComponent).join("/")}" alt="${esc(name)} — handmade ${esc(shelfName)} jewellery from The Qala, Dighi, Pune" width="600" loading="eager">` : ""}
+${p.about ? `<p>${esc(p.about)}</p>` : ""}
+${p.mr ? `<p lang="mr">${esc(p.mr)}</p>` : ""}
+<p>Handmade in Dighi, Pune. Free insured shipping across India over ₹1,499, delivered in 4–5 days. Order on WhatsApp or online.</p>
+${others.length ? `<h2>More ${esc(shelfName)}</h2><ul>${others.map(([c, o, nm, pr]) => `<li><a href="/piece/${c.toLowerCase()}/">${esc(nm)} — ${inr(pr)}</a></li>`).join("")}</ul>` : ""}
+</div>`;
+
+/* A page cached for five minutes at Cloudflare's edge, so Google (and a
+   customer on a slow phone) gets it in milliseconds instead of seconds. */
+const EDGE = typeof caches !== "undefined" && caches.default ? caches.default : null;
 
 /* ₹1,40,000 — the Indian grouping, without leaning on the runtime's locale data. */
 const inr = n => {
@@ -3695,24 +3757,47 @@ async function realPage(url, path, env) {
   else if ((m = path.match(/^\/([a-z]+)$/)) && PAGE_NAMES[m[1]]) want = {kind: "page", page: m[1]};
   if (!want) return null;
 
+  const cacheKey = new Request(url.origin + path + "/");
+  if (EDGE && true) {
+    try { const hit = await EDGE.match(cacheKey); if (hit) return hit; } catch (e) {}
+  }
+
   await howManyMade(env);
   const page = await env.ASSETS.fetch(new Request(url.origin + "/"));
   if (!page.ok) return null;
   let html = await page.text();
   const names = shelfNames(html);
   const shelf = slug => names[slug] || titleish(slug);
+  const shelfMr = slug => (MR_NAMES(html))[slug] || "";
+  const priceNow = p => offerLive(p.offer) ? offPrice(p.price, p.offer.pct) : p.price;
+  const nameOf = (p, code) => p.title || shelf(p.cat) + " " + String(p.n).padStart(2, "0");
+  let ssr = "", status = 200, noindex = false;
 
   let hash, canonical, title, ogTitle, desc, image = null, type = "website", extra = "";
 
   if (want.kind === "piece") {
     const p = PIECE_OF[want.code];
     hash = "#/piece/" + want.code;
-    if (!p) return Response.redirect(url.origin + "/" + url.search + hash, 302);
-    const name  = p.title || shelf(p.cat) + " " + String(p.n).padStart(2, "0");
+    if (!p) {
+      /* Sold and taken off the shop. Said plainly — 410 Gone, not to be
+         indexed — with the way to similar pieces, instead of a redirect to
+         the shop that Google counted as a "soft 404" (80 of them, Dec 2026).
+         The shop's own script still shows the visitor its "gone" message. */
+      const slug = shelfOfCode(want.code);
+      const has = Object.values(PIECE_OF).some(x => x.cat === slug);
+      status = 410; noindex = true;
+      canonical = `${SITE_URL}/piece/${want.code.toLowerCase()}/`;
+      title = ogTitle = "This piece has found its home · The Qala";
+      desc = "This piece is no longer available. See similar handmade jewellery at The Qala, Dighi, Pune.";
+      ssr = `<div class="wrap ssr"><h1>This piece has found its home</h1>
+<p>${esc(want.code)} is no longer available — each of our pieces is made in small numbers.</p>
+<p><a href="${has ? `/shop/${slug}/` : "/shop/"}">See ${has ? "more " + esc(shelf(slug)) : "all our jewellery"} →</a></p></div>`;
+    } else {
+    const name  = nameOf(p, want.code);
     const live  = offerLive(p.offer);
     const price = live ? offPrice(p.price, p.offer.pct) : p.price;
     canonical = `${SITE_URL}/piece/${want.code.toLowerCase()}/`;
-    title   = `${name} · ${inr(price)} · The Qala`;
+    title   = `${name} · ${inr(price)} · The Qala, Pune`;
     ogTitle = `${name} · ${inr(price)}`;
     desc    = `${name} — handmade ${shelf(p.cat).toLowerCase()} at ${inr(price)}`
             + (live ? ` (${p.offer.pct}% off ${inr(p.price)})` : "")
@@ -3740,23 +3825,46 @@ async function realPage(url, path, env) {
         "url": canonical,
         "priceCurrency": "INR",
         "price": String(price),
+        ...(live && p.offer.until ? {"priceValidUntil": p.offer.until} : {}),
         "availability": p.qty > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
         "itemCondition": "https://schema.org/NewCondition",
+        "shippingDetails": shipDetails(price),
+        "hasMerchantReturnPolicy": RETURN_POLICY,
         "seller": {"@id": SITE_URL + "/#shop"}
       }
     };
+    if ((p.images || []).length > 1) ld.image = p.images.map(pathUrl);
     extra = `<meta property="product:price:amount" content="${price}">\n`
           + `<meta property="product:price:currency" content="INR">\n`
-          + `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>\n`;
+          + ldTag(ld)
+          + ldTag(crumbs([["The Qala", SITE_URL + "/"], [shelf(p.cat), `${SITE_URL}/shop/${p.cat}/`], [name, canonical]]));
+    /* Up to twelve neighbours on the same shelf, so every piece links to
+       others — that is how Google finds and weighs the whole collection. */
+    const others = Object.entries(PIECE_OF).filter(([c, o]) => o.cat === p.cat && c !== want.code)
+      .sort((a, b) => b[1].n - a[1].n).slice(0, 12).map(([c, o]) => [c, o, nameOf(o, c), priceNow(o)]);
+    ssr = ssrPiece(p, want.code, name, price, shelf(p.cat), p.cat, others);
+    }
   }
   else if (want.kind === "shelf") {
     const mine = Object.entries(PIECE_OF).filter(([, p]) => p.cat === want.slug);
-    if (!mine.length) return Response.redirect(url.origin + "/" + url.search + "#/shop", 302);
+    /* A shelf that was emptied for good: moved permanently to the whole shop. */
+    if (!mine.length) return Response.redirect(url.origin + "/shop/" + url.search, 301);
     hash = "#/shop?c=" + want.slug;
     canonical = `${SITE_URL}/shop/${want.slug}/`;
-    const from = Math.min(...mine.map(([, p]) => offerLive(p.offer) ? offPrice(p.price, p.offer.pct) : p.price));
-    title   = `${shelf(want.slug)} · The Qala`;
+    const from = Math.min(...mine.map(([, p]) => priceNow(p)));
+    const mr = shelfMr(want.slug);
+    title   = `${shelf(want.slug)}${mr ? ` (${mr})` : ""} — ${mine.length} handmade designs from ${inr(from)} · The Qala, Pune`;
     ogTitle = `${shelf(want.slug)} — The Qala`;
+    const blurb = (BLURBS(html))[want.slug] || "";
+    mine.sort((a, b) => b[1].n - a[1].n);
+    ssr = `<div class="wrap ssr">
+<nav class="ssr-crumbs"><a href="/">The Qala</a> › <a href="/shop/">Shop</a> › ${esc(shelf(want.slug))}</nav>
+<h1>${esc(shelf(want.slug))}${mr ? ` <span lang="mr">${esc(mr)}</span>` : ""}</h1>
+<p>${mine.length} handmade designs from ${inr(from)}, made in Dighi, Pune and sent insured across India.</p>
+${blurb ? `<p>${esc(blurb)}</p>` : ""}
+<ul>${mine.map(([c, o]) => `<li><a href="/piece/${c.toLowerCase()}/">${esc(nameOf(o, c))} — ${inr(priceNow(o))}</a></li>`).join("")}</ul>
+</div>`;
+    extra = ldTag(crumbs([["The Qala", SITE_URL + "/"], ["Shop", SITE_URL + "/shop/"], [shelf(want.slug), canonical]]));
     desc    = `${mine.length} handmade ${shelf(want.slug)} piece${mine.length === 1 ? "" : "s"} from ${inr(from)}, `
             + `made in Dighi, Pune and sent insured across India. Order on WhatsApp.`;
     const first = mine.find(([, p]) => p.image);
@@ -3765,13 +3873,19 @@ async function realPage(url, path, env) {
   else if (want.kind === "shop") {
     hash = "#/shop";
     canonical = `${SITE_URL}/shop/`;
-    title = ogTitle = "Shop all jewellery · The Qala";
+    title = ogTitle = "Shop Rajwadi, Victorian & bridal jewellery online · The Qala, Pune";
+    const slugs = [...new Set(Object.values(PIECE_OF).map(p => p.cat))];
+    ssr = `<div class="wrap ssr"><h1>Shop all jewellery</h1>
+<p>Rajwadi, Victorian, mangalsutra, nath and bridal jewellery, handmade in Dighi, Pune.</p>
+<ul>${slugs.map(sl => `<li><a href="/shop/${sl}/">${esc(shelf(sl))}${shelfMr(sl) ? ` (${esc(shelfMr(sl))})` : ""}</a></li>`).join("")}</ul></div>`;
   }
   else {
     hash = "#/" + want.page;
     canonical = `${SITE_URL}/${want.page}/`;
     title = ogTitle = `${PAGE_NAMES[want.page]} · The Qala`;
     desc = PAGE_DESC[want.page] || desc;
+    ssr = `<div class="wrap ssr"><h1>${esc(PAGE_NAMES[want.page])}</h1>${desc ? `<p>${esc(desc)}</p>` : ""}
+<p><a href="/shop/">Shop all jewellery →</a></p></div>`;
   }
 
   const setMeta = (re, value) => { html = html.replace(re, (all, a, b) => a + attr(value) + b); };
@@ -3789,11 +3903,35 @@ async function realPage(url, path, env) {
   if (desc)  setMeta(/(<meta property="og:description" content=")[^"]*(")/, desc);
   if (image) setMeta(/(<meta property="og:image" content=")[^"]*(")/, image);
   if (extra) html = html.replace(/<meta name="twitter:card"[^>]*>/, tag => tag + "\n" + extra);
+  if (noindex) html = html.replace(/<meta name="viewport"[^>]*>/, tag => tag + "\n<meta name=\"robots\" content=\"noindex\">");
+  if (ssr) html = html.replace(/<main id="view">[\s\S]*?<\/main>/, `<main id="view">${ssr}</main>`);
 
-  return new Response(html, {
+  const res = new Response(html, {
+    status,
     headers: {
       "content-type": "text/html; charset=utf-8",
       "cache-control": "public, max-age=300"
     }
   });
+  if (EDGE) { try { await EDGE.put(cacheKey, res.clone()); } catch (e) {} }
+  return res;
+}
+
+/* Marathi shelf names and the shelf blurbs, read from CAT_NAMES in the page
+   being served, like the English names in shelfNames(). */
+function MR_NAMES(html) {
+  const out = {};
+  const block = html.slice(html.indexOf("const CAT_NAMES"), html.indexOf("const CAT_NAMES") + 20000);
+  const re = /"([a-z0-9-]+)":\s*\{\s*mr:\s*"([^"]*)"/g;
+  let m;
+  while ((m = re.exec(block))) out[m[1]] = m[2];
+  return out;
+}
+function BLURBS(html) {
+  const out = {};
+  const block = html.slice(html.indexOf("const CAT_NAMES"), html.indexOf("const CAT_NAMES") + 20000);
+  const re = /"([a-z0-9-]+)":\s*\{[^}]*?blurb:\s*"((?:[^"\\]|\\.)*)"/g;
+  let m;
+  while ((m = re.exec(block))) out[m[1]] = m[2].replace(/\\"/g, '"');
+  return out;
 }

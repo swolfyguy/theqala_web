@@ -754,10 +754,14 @@ def write_sitemap(categories):
         lines.append("  </url>")
 
     entry(f"{SITE}/", "daily", "1.0")
-    entry(f"{SITE}/order", "monthly", "0.5")
+    # /order is a form with nothing in it until a piece is chosen — not a
+    # page to send searchers to (5 Dec 2026). /shop/ lists every shelf.
+    entry(f"{SITE}/shop/", "weekly", "0.8")
 
     url_count = 2
     for c in categories:
+        if not c["products"]:
+            continue                      # an emptied shelf redirects; never list it
         entry(f"{SITE}/shop/{c['slug']}/", "weekly", "0.8")
         url_count += 1
         for pr in c["products"]:
@@ -771,6 +775,13 @@ def write_sitemap(categories):
 
     entry(f"{SITE}/pune/", "weekly", "0.8")      # where the adverts land (4 Nov 2026)
     url_count += 1
+
+    # the mangalsutra length guide answers a real search — "which length suits my height"
+    entry(f"{SITE}/poth/", "monthly", "0.7")
+    url_count += 1
+    for r in ("story", "contact", "care"):
+        entry(f"{SITE}/{r}/", "monthly", "0.5")
+        url_count += 1
 
     for r in ("terms", "privacy", "shipping", "returns", "refunds"):
         entry(f"{SITE}/{r}/", "monthly", "0.3")
