@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03T12:55:07Z",
+ "generated": "2026-12-05T13:21:11Z",
  "version": 2,
  "hero": {
   "image": "photos/hero.jpg",
@@ -4501,7 +4501,7 @@
   {
    "slug": "necklace",
    "cover": null,
-   "next": 52,
+   "next": 53,
    "products": [
     {
      "n": 41,
@@ -4941,6 +4941,32 @@
      },
      "images": [
       "photos/necklace/1900 (3)/1.jpg"
+     ],
+     "video": null,
+     "videoPoster": null,
+     "sizes": {
+      "qty": 1,
+      "cod": true
+     },
+     "colors": {},
+     "offer": null,
+     "about": {}
+    },
+    {
+     "n": 52,
+     "code": "NECKLACE-52",
+     "folder": "photos/necklace/1900 (4)",
+     "title": "",
+     "price": 1900,
+     "band": {
+      "min": 1000,
+      "max": 2000
+     },
+     "images": [
+      "photos/necklace/1900 (4)/1.jpg",
+      "photos/necklace/1900 (4)/2.jpg",
+      "photos/necklace/1900 (4)/3.jpg",
+      "photos/necklace/1900 (4)/4.jpg"
      ],
      "video": null,
      "videoPoster": null,
@@ -6515,7 +6541,7 @@
   {
    "slug": "rani-haar",
    "cover": null,
-   "next": 12,
+   "next": 16,
    "products": [
     {
      "n": 4,
