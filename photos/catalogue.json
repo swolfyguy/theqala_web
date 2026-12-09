@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-07T18:15:29Z",
+ "generated": "2026-12-09T05:57:40Z",
  "version": 2,
  "hero": {
   "image": "photos/hero.jpg",
@@ -166,313 +166,6 @@
  ],
  "categories": [
   {
-   "slug": "damru-mangalsutra",
-   "cover": null,
-   "next": 16,
-   "products": [
-    {
-     "n": 1,
-     "code": "DAMRU-MANGALSUTRA-01",
-     "folder": "photos/damru-mangalsutra/1500",
-     "title": "Damru Mangalsutra — Leaf Vatis",
-     "price": 1500,
-     "band": {
-      "min": 1000,
-      "max": 2000
-     },
-     "images": [
-      "photos/damru-mangalsutra/1500/1.jpg"
-     ],
-     "video": null,
-     "videoPoster": null,
-     "sizes": {
-      "min": 36,
-      "max": 36,
-      "qty": 0,
-      "cod": true
-     },
-     "colors": {},
-     "offer": {
-      "pct": 20
-     },
-     "about": {
-      "en": "A long Damru mangalsutra: gold-tone beads and little damru-shaped spacers strung between sections of black beads, ending in a pair of textured gold vatis shaped like leaves, each with a fringe of tiny gold drops. The traditional Maharashtrian mangalsutra, long enough to sit at the chest over a saree — everyday wear that still looks right with a Paithani. Length: 36 inches.",
-      "mr": "लांब डमरू मंगळसूत्र — काळ्या मण्यांच्या सरींमध्ये सोनेरी मणी आणि छोटे डमरू, आणि शेवटी पानाच्या आकाराच्या दोन नक्षीदार सोनेरी वाट्या, खाली बारीक सोनेरी लटकन. साडीवर छातीपर्यंत येणारं पारंपरिक महाराष्ट्रीयन मंगळसूत्र — रोज घालायलाही आणि पैठणीवरही शोभणारं. लांबी: 36 इंच."
-     }
-    },
-    {
-     "n": 2,
-     "code": "DAMRU-MANGALSUTRA-02",
-     "folder": "photos/damru-mangalsutra/1500 (2)",
-     "title": "Damru Mangalsutra — Leaf Vatis",
-     "price": 1500,
-     "band": {
-      "min": 1000,
-      "max": 2000
-     },
-     "images": [
-      "photos/damru-mangalsutra/1500 (2)/1.jpg"
-     ],
-     "video": null,
-     "videoPoster": null,
-     "sizes": {
-      "min": 36,
-      "max": 36,
-      "qty": 0,
-      "cod": true
-     },
-     "colors": {},
-     "offer": {
-      "pct": 20
-     },
-     "about": {
-      "en": "A long Damru mangalsutra: gold-tone beads and little damru-shaped spacers strung between sections of black beads, ending in a pair of textured gold vatis shaped like leaves, each with a fringe of tiny gold drops. The traditional Maharashtrian mangalsutra, long enough to sit at the chest over a saree — everyday wear that still looks right with a Paithani. Length: 36 inches.",
-      "mr": "लांब डमरू मंगळसूत्र — काळ्या मण्यांच्या सरींमध्ये सोनेरी मणी आणि छोटे डमरू, आणि शेवटी पानाच्या आकाराच्या दोन नक्षीदार सोनेरी वाट्या, खाली बारीक सोनेरी लटकन. साडीवर छातीपर्यंत येणारं पारंपरिक महाराष्ट्रीयन मंगळसूत्र — रोज घालायलाही आणि पैठणीवरही शोभणारं. लांबी: 36 इंच."
-     }
-    },
-    {
-     "n": 3,
-     "code": "DAMRU-MANGALSUTRA-03",
-     "folder": "photos/damru-mangalsutra/1500 (3)",
-     "title": "Damru Mangalsutra — Round Vatis",
-     "price": 1500,
-     "band": {
-      "min": 1000,
-      "max": 2000
-     },
-     "images": [
-      "photos/damru-mangalsutra/1500 (3)/1.jpg"
-     ],
-     "video": null,
-     "videoPoster": null,
-     "sizes": {
-      "min": 36,
-      "max": 36,
-      "qty": 1,
-      "cod": true
-     },
-     "colors": {},
-     "offer": {
-      "pct": 20
-     },
-     "about": {
-      "en": "A long Damru mangalsutra: gold-tone beads and little damru-shaped spacers strung between sections of black beads, ending in a pair of round filigree gold vatis edged with tiny gold drops. The traditional Maharashtrian mangalsutra, long enough to sit at the chest over a saree — everyday wear that still looks right with a Paithani. Length: 36 inches.",
-      "mr": "लांब डमरू मंगळसूत्र — काळ्या मण्यांच्या सरींमध्ये सोनेरी मणी आणि छोटे डमरू, आणि शेवटी जाळीदार नक्षीच्या दोन गोल सोनेरी वाट्या, कडेला बारीक लटकन. साडीवर छातीपर्यंत येणारं पारंपरिक महाराष्ट्रीयन मंगळसूत्र — रोज घालायलाही आणि पैठणीवरही शोभणारं. लांबी: 36 इंच."
-     }
-    },
-    {
-     "n": 4,
-     "code": "DAMRU-MANGALSUTRA-04",
-     "folder": "photos/damru-mangalsutra/1500 (4)",
-     "title": "Damru Mangalsutra — Round Vatis",
-     "price": 1500,
-     "band": {
-      "min": 1000,
-      "max": 2000
-     },
-     "images": [
-      "photos/damru-mangalsutra/1500 (4)/1.jpg"
-     ],
-     "video": null,
-     "videoPoster": null,
-     "sizes": {
-      "min": 36,
-      "max": 36,
-      "qty": 1,
-      "cod": true
-     },
-     "colors": {},
-     "offer": {
-      "pct": 20
-     },
-     "about": {
-      "en": "A long Damru mangalsutra: gold-tone beads and little damru-shaped spacers strung between sections of black beads, ending in a pair of round filigree gold vatis edged with tiny gold drops. The traditional Maharashtrian mangalsutra, long enough to sit at the chest over a saree — everyday wear that still looks right with a Paithani. Length: 36 inches.",
-      "mr": "लांब डमरू मंगळसूत्र — काळ्या मण्यांच्या सरींमध्ये सोनेरी मणी आणि छोटे डमरू, आणि शेवटी जाळीदार नक्षीच्या दोन गोल सोनेरी वाट्या, कडेला बारीक लटकन. साडीवर छातीपर्यंत येणारं पारंपरिक महाराष्ट्रीयन मंगळसूत्र — रोज घालायलाही आणि पैठणीवरही शोभणारं. लांबी: 36 इंच."
-     }
-    },
-    {
-     "n": 5,
-     "code": "DAMRU-MANGALSUTRA-05",
-     "folder": "photos/damru-mangalsutra/1500 (5)",
-     "title": "Damru Mangalsutra — Round Vatis",
-     "price": 1500,
-     "band": {
-      "min": 1000,
-      "max": 2000
-     },
-     "images": [
-      "photos/damru-mangalsutra/1500 (5)/1.jpg"
-     ],
-     "video": null,
-     "videoPoster": null,
-     "sizes": {
-      "min": 36,
-      "max": 36,
-      "qty": 1,
-      "cod": true
-     },
-     "colors": {},
-     "offer": {
-      "pct": 20
-     },
-     "about": {
-      "en": "A long Damru mangalsutra: gold-tone beads and little damru-shaped spacers strung between sections of black beads, ending in a pair of round filigree gold vatis edged with tiny gold drops. The traditional Maharashtrian mangalsutra, long enough to sit at the chest over a saree — everyday wear that still looks right with a Paithani. Length: 36 inches.",
-      "mr": "लांब डमरू मंगळसूत्र — काळ्या मण्यांच्या सरींमध्ये सोनेरी मणी आणि छोटे डमरू, आणि शेवटी जाळीदार नक्षीच्या दोन गोल सोनेरी वाट्या, कडेला बारीक लटकन. साडीवर छातीपर्यंत येणारं पारंपरिक महाराष्ट्रीयन मंगळसूत्र — रोज घालायलाही आणि पैठणीवरही शोभणारं. लांबी: 36 इंच."
-     }
-    },
-    {
-     "n": 6,
-     "code": "DAMRU-MANGALSUTRA-06",
-     "folder": "photos/damru-mangalsutra/1500 (6)",
-     "title": "Damru Mangalsutra — Round Vatis",
-     "price": 1500,
-     "band": {
-      "min": 1000,
-      "max": 2000
-     },
-     "images": [
-      "photos/damru-mangalsutra/1500 (6)/1.jpg"
-     ],
-     "video": null,
-     "videoPoster": null,
-     "sizes": {
-      "min": 36,
-      "max": 36,
-      "qty": 1,
-      "cod": true
-     },
-     "colors": {},
-     "offer": {
-      "pct": 20
-     },
-     "about": {
-      "en": "A long Damru mangalsutra: gold-tone beads and little damru-shaped spacers strung between sections of black beads, ending in a pair of round filigree gold vatis edged with tiny gold drops. The traditional Maharashtrian mangalsutra, long enough to sit at the chest over a saree — everyday wear that still looks right with a Paithani. Length: 36 inches.",
-      "mr": "लांब डमरू मंगळसूत्र — काळ्या मण्यांच्या सरींमध्ये सोनेरी मणी आणि छोटे डमरू, आणि शेवटी जाळीदार नक्षीच्या दोन गोल सोनेरी वाट्या, कडेला बारीक लटकन. साडीवर छातीपर्यंत येणारं पारंपरिक महाराष्ट्रीयन मंगळसूत्र — रोज घालायलाही आणि पैठणीवरही शोभणारं. लांबी: 36 इंच."
-     }
-    },
-    {
-     "n": 11,
-     "code": "DAMRU-MANGALSUTRA-11",
-     "folder": "photos/damru-mangalsutra/1500 (11)",
-     "title": "Damru Mangalsutra — Leaf Vatis",
-     "price": 1500,
-     "band": {
-      "min": 1000,
-      "max": 2000
-     },
-     "images": [
-      "photos/damru-mangalsutra/1500 (11)/1.jpg"
-     ],
-     "video": null,
-     "videoPoster": null,
-     "sizes": {
-      "min": 36,
-      "max": 36,
-      "qty": 1,
-      "cod": true
-     },
-     "colors": {},
-     "offer": {
-      "pct": 20
-     },
-     "about": {
-      "en": "A long Damru mangalsutra: gold-tone beads and little damru-shaped spacers strung between sections of black beads, ending in a pair of textured gold vatis shaped like leaves, each with a fringe of tiny gold drops. The traditional Maharashtrian mangalsutra, long enough to sit at the chest over a saree — everyday wear that still looks right with a Paithani. Length: 36 inches.",
-      "mr": "लांब डमरू मंगळसूत्र — काळ्या मण्यांच्या सरींमध्ये सोनेरी मणी आणि छोटे डमरू, आणि शेवटी पानाच्या आकाराच्या दोन नक्षीदार सोनेरी वाट्या, खाली बारीक सोनेरी लटकन. साडीवर छातीपर्यंत येणारं पारंपरिक महाराष्ट्रीयन मंगळसूत्र — रोज घालायलाही आणि पैठणीवरही शोभणारं. लांबी: 36 इंच."
-     }
-    },
-    {
-     "n": 13,
-     "code": "DAMRU-MANGALSUTRA-13",
-     "folder": "photos/damru-mangalsutra/1500 (13)",
-     "title": "Damru Mangalsutra — Round Vatis",
-     "price": 1500,
-     "band": {
-      "min": 1000,
-      "max": 2000
-     },
-     "images": [
-      "photos/damru-mangalsutra/1500 (13)/1.jpg"
-     ],
-     "video": null,
-     "videoPoster": null,
-     "sizes": {
-      "min": 36,
-      "max": 36,
-      "qty": 0,
-      "cod": true
-     },
-     "colors": {},
-     "offer": {
-      "pct": 20
-     },
-     "about": {
-      "en": "A long Damru mangalsutra: gold-tone beads and little damru-shaped spacers strung between sections of black beads, ending in a pair of round filigree gold vatis edged with tiny gold drops. The traditional Maharashtrian mangalsutra, long enough to sit at the chest over a saree — everyday wear that still looks right with a Paithani. Length: 36 inches.",
-      "mr": "लांब डमरू मंगळसूत्र — काळ्या मण्यांच्या सरींमध्ये सोनेरी मणी आणि छोटे डमरू, आणि शेवटी जाळीदार नक्षीच्या दोन गोल सोनेरी वाट्या, कडेला बारीक लटकन. साडीवर छातीपर्यंत येणारं पारंपरिक महाराष्ट्रीयन मंगळसूत्र — रोज घालायलाही आणि पैठणीवरही शोभणारं. लांबी: 36 इंच."
-     }
-    },
-    {
-     "n": 14,
-     "code": "DAMRU-MANGALSUTRA-14",
-     "folder": "photos/damru-mangalsutra/1500 (14)",
-     "title": "Damru Mangalsutra — Round Vatis with Red Stone",
-     "price": 1500,
-     "band": {
-      "min": 1000,
-      "max": 2000
-     },
-     "images": [
-      "photos/damru-mangalsutra/1500 (14)/1.jpg"
-     ],
-     "video": null,
-     "videoPoster": null,
-     "sizes": {
-      "min": 36,
-      "max": 36,
-      "qty": 0,
-      "cod": true
-     },
-     "colors": {},
-     "offer": {
-      "pct": 20
-     },
-     "about": {
-      "en": "A long Damru mangalsutra: gold-tone beads and little damru-shaped spacers strung between sections of black beads, ending in a pair of round filigree gold vatis edged with tiny gold drops, with a small red stone at the centre. The traditional Maharashtrian mangalsutra, long enough to sit at the chest over a saree — everyday wear that still looks right with a Paithani. Length: 36 inches.",
-      "mr": "लांब डमरू मंगळसूत्र — काळ्या मण्यांच्या सरींमध्ये सोनेरी मणी आणि छोटे डमरू, आणि शेवटी जाळीदार नक्षीच्या दोन गोल सोनेरी वाट्या, कडेला बारीक लटकन, मध्यभागी छोटा लाल खडा. साडीवर छातीपर्यंत येणारं पारंपरिक महाराष्ट्रीयन मंगळसूत्र — रोज घालायलाही आणि पैठणीवरही शोभणारं. लांबी: 36 इंच."
-     }
-    },
-    {
-     "n": 15,
-     "code": "DAMRU-MANGALSUTRA-15",
-     "folder": "photos/damru-mangalsutra/1500 (15)",
-     "title": "Damru Mangalsutra — Round Vatis with Red Stone",
-     "price": 1500,
-     "band": {
-      "min": 1000,
-      "max": 2000
-     },
-     "images": [
-      "photos/damru-mangalsutra/1500 (15)/1.jpg"
-     ],
-     "video": null,
-     "videoPoster": null,
-     "sizes": {
-      "min": 36,
-      "max": 36,
-      "qty": 0,
-      "cod": true
-     },
-     "colors": {},
-     "offer": {
-      "pct": 20
-     },
-     "about": {
-      "en": "A long Damru mangalsutra: gold-tone beads and little damru-shaped spacers strung between sections of black beads, ending in a pair of round filigree gold vatis edged with tiny gold drops, with a small red stone at the centre. The traditional Maharashtrian mangalsutra, long enough to sit at the chest over a saree — everyday wear that still looks right with a Paithani. Length: 36 inches.",
-      "mr": "लांब डमरू मंगळसूत्र — काळ्या मण्यांच्या सरींमध्ये सोनेरी मणी आणि छोटे डमरू, आणि शेवटी जाळीदार नक्षीच्या दोन गोल सोनेरी वाट्या, कडेला बारीक लटकन, मध्यभागी छोटा लाल खडा. साडीवर छातीपर्यंत येणारं पारंपरिक महाराष्ट्रीयन मंगळसूत्र — रोज घालायलाही आणि पैठणीवरही शोभणारं. लांबी: 36 इंच."
-     }
-    }
-   ]
-  },
-  {
    "slug": "double-wati-rajwadi-handmade",
    "cover": null,
    "next": 99,
@@ -521,31 +214,6 @@
       "min": 24,
       "max": 36,
       "qty": 4,
-      "cod": true
-     },
-     "colors": {},
-     "offer": null,
-     "about": {}
-    },
-    {
-     "n": 83,
-     "code": "DOUBLE-WATI-RAJWADI-HANDMADE-83",
-     "folder": "photos/double-wati-rajwadi-handmade/1100 (4)",
-     "title": "",
-     "price": 1100,
-     "band": {
-      "min": 1000,
-      "max": 2000
-     },
-     "images": [
-      "photos/double-wati-rajwadi-handmade/1100 (4)/1.jpg"
-     ],
-     "video": null,
-     "videoPoster": null,
-     "sizes": {
-      "min": 24,
-      "max": 36,
-      "qty": 2,
       "cod": true
      },
      "colors": {},
@@ -603,34 +271,6 @@
      "about": {
       "en": "A two-line mangalsutra: black beads at the back, rows of gold-tone beads at the front, and a pair of round kundan-style watis set with pink and emerald-green stones at the centre. The double wati is the classic Maharashtrian mangalsutra — the two watis are traditionally said to stand for the two families a marriage joins. Light enough for every day, and right for a puja or a wedding too. Pick your length from 30 to 36 inches when you order.",
       "mr": "दोन सरींचं मंगळसूत्र — मागे काळे मणी, पुढे सोनेरी मण्यांच्या सरी आणि मध्यभागी गुलाबी आणि पाचू-हिरव्या खड्यांनी सजवलेल्या दोन गोल कुंदन वाट्या. दुहेरी वाटीचं मंगळसूत्र हे पारंपरिक महाराष्ट्रीयन मंगळसूत्र — दोन वाट्या म्हणजे लग्नाने जोडलेली दोन घरं, असं मानलं जातं. रोज घालायला हलकं, आणि पूजा-लग्नसमारंभालाही शोभून दिसणारं. ऑर्डर करताना लांबी निवडा — 30 ते 36 इंच."
-     }
-    },
-    {
-     "n": 26,
-     "code": "DOUBLE-WATI-RAJWADI-HANDMADE-26",
-     "folder": "photos/double-wati-rajwadi-handmade/1400 (5)",
-     "title": "Double Wati Mangalsutra — Pink & White Kundan",
-     "price": 1400,
-     "band": {
-      "min": 1000,
-      "max": 2000
-     },
-     "images": [
-      "photos/double-wati-rajwadi-handmade/1400 (5)/1.jpg"
-     ],
-     "video": null,
-     "videoPoster": null,
-     "sizes": {
-      "min": 30,
-      "max": 36,
-      "qty": 1,
-      "cod": true
-     },
-     "colors": {},
-     "offer": null,
-     "about": {
-      "en": "A two-line mangalsutra: black beads at the back, rows of gold-tone beads at the front, and a pair of round kundan-style watis set with pink and white stones at the centre. The double wati is the classic Maharashtrian mangalsutra — the two watis are traditionally said to stand for the two families a marriage joins. Light enough for every day, and right for a puja or a wedding too. Pick your length from 30 to 36 inches when you order.",
-      "mr": "दोन सरींचं मंगळसूत्र — मागे काळे मणी, पुढे सोनेरी मण्यांच्या सरी आणि मध्यभागी गुलाबी आणि पांढऱ्या खड्यांनी सजवलेल्या दोन गोल कुंदन वाट्या. दुहेरी वाटीचं मंगळसूत्र हे पारंपरिक महाराष्ट्रीयन मंगळसूत्र — दोन वाट्या म्हणजे लग्नाने जोडलेली दोन घरं, असं मानलं जातं. रोज घालायला हलकं, आणि पूजा-लग्नसमारंभालाही शोभून दिसणारं. ऑर्डर करताना लांबी निवडा — 30 ते 36 इंच."
      }
     },
     {
@@ -1332,34 +972,6 @@
      "about": {}
     },
     {
-     "n": 22,
-     "code": "DOUBLE-WATI-RAJWADI-HANDMADE-22",
-     "folder": "photos/double-wati-rajwadi-handmade/1500 double",
-     "title": "double",
-     "price": 1500,
-     "band": {
-      "min": 1000,
-      "max": 2000
-     },
-     "images": [
-      "photos/double-wati-rajwadi-handmade/1500 double/1.jpg"
-     ],
-     "video": null,
-     "videoPoster": null,
-     "sizes": {
-      "min": 30,
-      "max": 36,
-      "qty": 2,
-      "cod": true
-     },
-     "colors": {},
-     "offer": null,
-     "about": {
-      "en": "A two-line mangalsutra: black beads at the back, rows of gold-tone beads at the front, and a pair of round kundan-style watis set with emerald-green and pink stones at the centre. The double wati is the classic Maharashtrian mangalsutra — the two watis are traditionally said to stand for the two families a marriage joins. Light enough for every day, and right for a puja or a wedding too. Pick your length from 30 to 36 inches when you order.",
-      "mr": "दोन सरींचं मंगळसूत्र — मागे काळे मणी, पुढे सोनेरी मण्यांच्या सरी आणि मध्यभागी पाचू-हिरव्या आणि गुलाबी खड्यांनी सजवलेल्या दोन गोल कुंदन वाट्या. दुहेरी वाटीचं मंगळसूत्र हे पारंपरिक महाराष्ट्रीयन मंगळसूत्र — दोन वाट्या म्हणजे लग्नाने जोडलेली दोन घरं, असं मानलं जातं. रोज घालायला हलकं, आणि पूजा-लग्नसमारंभालाही शोभून दिसणारं. ऑर्डर करताना लांबी निवडा — 30 ते 36 इंच."
-     }
-    },
-    {
      "n": 71,
      "code": "DOUBLE-WATI-RAJWADI-HANDMADE-71",
      "folder": "photos/double-wati-rajwadi-handmade/1500 (4)",
@@ -1675,56 +1287,6 @@
      }
     },
     {
-     "n": 61,
-     "code": "DOUBLE-WATI-RAJWADI-HANDMADE-61",
-     "folder": "photos/double-wati-rajwadi-handmade/1600",
-     "title": "",
-     "price": 1600,
-     "band": {
-      "min": 1000,
-      "max": 2000
-     },
-     "images": [
-      "photos/double-wati-rajwadi-handmade/1600/1.jpg"
-     ],
-     "video": null,
-     "videoPoster": null,
-     "sizes": {
-      "min": 24,
-      "max": 36,
-      "qty": 5,
-      "cod": true
-     },
-     "colors": {},
-     "offer": null,
-     "about": {}
-    },
-    {
-     "n": 62,
-     "code": "DOUBLE-WATI-RAJWADI-HANDMADE-62",
-     "folder": "photos/double-wati-rajwadi-handmade/1600 (2)",
-     "title": "",
-     "price": 1600,
-     "band": {
-      "min": 1000,
-      "max": 2000
-     },
-     "images": [
-      "photos/double-wati-rajwadi-handmade/1600 (2)/1.jpg"
-     ],
-     "video": null,
-     "videoPoster": null,
-     "sizes": {
-      "min": 24,
-      "max": 36,
-      "qty": 2,
-      "cod": true
-     },
-     "colors": {},
-     "offer": null,
-     "about": {}
-    },
-    {
      "n": 63,
      "code": "DOUBLE-WATI-RAJWADI-HANDMADE-63",
      "folder": "photos/double-wati-rajwadi-handmade/1600 (3)",
@@ -1736,56 +1298,6 @@
      },
      "images": [
       "photos/double-wati-rajwadi-handmade/1600 (3)/1.jpg"
-     ],
-     "video": null,
-     "videoPoster": null,
-     "sizes": {
-      "min": 24,
-      "max": 36,
-      "qty": 5,
-      "cod": true
-     },
-     "colors": {},
-     "offer": null,
-     "about": {}
-    },
-    {
-     "n": 64,
-     "code": "DOUBLE-WATI-RAJWADI-HANDMADE-64",
-     "folder": "photos/double-wati-rajwadi-handmade/1600 (4)",
-     "title": "",
-     "price": 1600,
-     "band": {
-      "min": 1000,
-      "max": 2000
-     },
-     "images": [
-      "photos/double-wati-rajwadi-handmade/1600 (4)/1.jpg"
-     ],
-     "video": null,
-     "videoPoster": null,
-     "sizes": {
-      "min": 24,
-      "max": 36,
-      "qty": 5,
-      "cod": true
-     },
-     "colors": {},
-     "offer": null,
-     "about": {}
-    },
-    {
-     "n": 65,
-     "code": "DOUBLE-WATI-RAJWADI-HANDMADE-65",
-     "folder": "photos/double-wati-rajwadi-handmade/1600 (5)",
-     "title": "",
-     "price": 1600,
-     "band": {
-      "min": 1000,
-      "max": 2000
-     },
-     "images": [
-      "photos/double-wati-rajwadi-handmade/1600 (5)/1.jpg"
      ],
      "video": null,
      "videoPoster": null,
@@ -1817,57 +1329,7 @@
      "sizes": {
       "min": 24,
       "max": 36,
-      "qty": 6,
-      "cod": true
-     },
-     "colors": {},
-     "offer": null,
-     "about": {}
-    },
-    {
-     "n": 67,
-     "code": "DOUBLE-WATI-RAJWADI-HANDMADE-67",
-     "folder": "photos/double-wati-rajwadi-handmade/1600 (7)",
-     "title": "",
-     "price": 1600,
-     "band": {
-      "min": 1000,
-      "max": 2000
-     },
-     "images": [
-      "photos/double-wati-rajwadi-handmade/1600 (7)/1.jpg"
-     ],
-     "video": null,
-     "videoPoster": null,
-     "sizes": {
-      "min": 24,
-      "max": 36,
-      "qty": 6,
-      "cod": true
-     },
-     "colors": {},
-     "offer": null,
-     "about": {}
-    },
-    {
-     "n": 68,
-     "code": "DOUBLE-WATI-RAJWADI-HANDMADE-68",
-     "folder": "photos/double-wati-rajwadi-handmade/1600 (8)",
-     "title": "",
-     "price": 1600,
-     "band": {
-      "min": 1000,
-      "max": 2000
-     },
-     "images": [
-      "photos/double-wati-rajwadi-handmade/1600 (8)/1.jpg"
-     ],
-     "video": null,
-     "videoPoster": null,
-     "sizes": {
-      "min": 24,
-      "max": 36,
-      "qty": 4,
+      "qty": 1,
       "cod": true
      },
      "colors": {},
@@ -1911,31 +1373,6 @@
      },
      "images": [
       "photos/double-wati-rajwadi-handmade/1600 (10)/1.jpg"
-     ],
-     "video": null,
-     "videoPoster": null,
-     "sizes": {
-      "min": 24,
-      "max": 36,
-      "qty": 2,
-      "cod": true
-     },
-     "colors": {},
-     "offer": null,
-     "about": {}
-    },
-    {
-     "n": 80,
-     "code": "DOUBLE-WATI-RAJWADI-HANDMADE-80",
-     "folder": "photos/double-wati-rajwadi-handmade/1600 (11)",
-     "title": "",
-     "price": 1600,
-     "band": {
-      "min": 1000,
-      "max": 2000
-     },
-     "images": [
-      "photos/double-wati-rajwadi-handmade/1600 (11)/1.jpg"
      ],
      "video": null,
      "videoPoster": null,
