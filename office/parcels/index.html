@@ -138,6 +138,9 @@ textarea:focus{outline:none;border-color:var(--gold-2);box-shadow:0 0 0 3px var(
 .linkrow{display:flex;gap:9px;align-items:center;flex-wrap:wrap;font-size:.86rem;
   color:var(--ink-2);margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
 .linkrow b{color:inherit;font-weight:600}
+.guessrow{margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--panel-2,rgba(0,0,0,.04));font-size:.92em}
+.guessrow .chip{background:none;border:1px solid var(--line-2);border-radius:999px;padding:4px 10px;margin:2px 4px 2px 0;cursor:pointer;font:inherit}
+.guessrow .why{display:block;margin-top:4px;opacity:.7;font-size:.9em}
 .linkrow .chip{background:none;border:1px solid var(--line-2);border-radius:999px;
   padding:3px 11px;font:inherit;font-size:.8rem;color:inherit;cursor:pointer}
 .linkrow .chip:hover{border-color:var(--accent);color:var(--accent)}
@@ -408,9 +411,18 @@ function paint(){
 }
 
 /* Whether she can find this parcel on her own page, and the one control that
-   changes it. Tying is always by order number, typed or already worked out
-   from her mobile number when the parcel was added — never by matching her
-   name, for the same reason the order book itself never does. */
+   changes it. Tying is by order number, typed or worked out from her mobile
+   number. When her number finds nothing, the orders that look like hers by
+   name and town are offered (9 Dec 2026) — but only offered: a name is not
+   proof, so nothing is tied until somebody taps one. */
+function guessRow(p){
+  const g = p.guesses || [];
+  if (!g.length) return "";
+  return `<div class="guessrow">Looks like ${g.length > 1 ? "one of these" : "this order"}: ${
+    g.map(m => `<button type="button" class="chip" data-tieto="${esc(p.awb)}" data-ref="${esc(m.ref)}"
+      title="${esc(m.status)} · ${m.names > 1 ? "full name" : "first name"}${m.town ? " + town" : ""} match">Tie to ${esc(m.ref)} · ${esc(m.name)}</button>`).join(" ")}
+    <span class="why">matched on ${g[0].names > 1 ? "her name" : "first name only"}${g[0].town ? " and town" : ""} — check before you tap</span></div>`;
+}
 function link(p){
   if (p.ref) return `<div class="linkrow">Linked to order <b>${esc(p.ref)}</b>${
     p.phone ? ` · ${esc(pretty(p.phone))}` : ""
@@ -427,7 +439,7 @@ function link(p){
     : "Not linked to an order — she cannot see it on her own page yet."
     } <input class="tieinput" type="text" data-tieinput="${esc(p.awb)}"
       placeholder="Order number, e.g. Q-2609-01" maxlength="24" autocapitalize="characters" spellcheck="false">
-    <button type="button" class="chip" data-tie="${esc(p.awb)}">Tie to that order</button></div>`;
+    <button type="button" class="chip" data-tie="${esc(p.awb)}">Tie to that order</button></div>${guessRow(p)}`;
 }
 
 function card(p){

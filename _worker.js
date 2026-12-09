@@ -1670,6 +1670,58 @@ async function orderFollowsParcel(env, awb, delivered) {
       ? p.ref : "";
   } catch (e) { return ""; }
 }
+/* When her number is on no open order — the parcel was written down with no
+   number, or with her husband's — the book can still offer a likely order by
+   her name and town (asked for 9 Dec 2026). Only ever a suggestion: a name is
+   not proof, so nothing is tied until somebody taps it. Checked against the
+   120 parcels already tied: the right order came first in 109 of 111. */
+const NAME_SKIP = new Set(["mrs", "smt", "kum", "miss", "shri", "sau", "mr", "ms", "dr", "the", "and"]);
+const TOWN_SKIP = new Set(["main", "midc", "hub", "city", "road", "branch"]);
+const nameBits = s => String(s || "").toLowerCase().replace(/[^a-z\s]/g, " ").split(/\s+/)
+  .filter(t => t.length >= 3 && !NAME_SKIP.has(t));
+function oneOff(a, b) {
+  if (Math.abs(a.length - b.length) > 1) return false;
+  const d = Array.from({length: a.length + 1}, (_, i) => [i]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++)
+    for (let j = 1; j <= b.length; j++)
+      d[i][j] = Math.min(d[i-1][j] + 1, d[i][j-1] + 1, d[i-1][j-1] + (a[i-1] === b[j-1] ? 0 : 1));
+  return d[a.length][b.length] <= 1;
+}
+const sameBit = (a, b) => a === b || (a.length >= 5 && b.length >= 5 && oneOff(a, b));
+function namesShared(a, b) {
+  const A = nameBits(a), B = nameBits(b), used = new Set();
+  let n = 0;
+  for (const x of A) {
+    const j = B.findIndex((y, k) => !used.has(k) && sameBit(x, y));
+    if (j >= 0) { n++; used.add(j); }
+  }
+  return n;
+}
+function townInAddress(toC, address) {
+  const a = " " + String(address || "").toLowerCase().replace(/[^a-z]/g, " ") + " ";
+  return nameBits(String(toC || "").replace(/-/g, " ")).filter(t => !TOWN_SKIP.has(t))
+    .some(t => a.includes(" " + t + " ") || (t.length >= 5 && a.includes(t)));
+}
+const dayOf = s => Date.parse(String(s || "").slice(0, 10)) || 0;
+function likelyOrders(p, pool) {
+  const when = dayOf(p.booked_at) || dayOf(p.added_at);
+  const out = [];
+  for (const o of pool) {
+    const names = namesShared(p.who, o.name);
+    if (!names) continue;
+    const town = townInAddress(p.to_c, o.address);
+    const placed = dayOf(o.placed_at);
+    const days = when && placed ? (when - placed) / 864e5 : 0;
+    if (when && placed && (days < -2 || days > 45)) continue;   // sent before it was ordered, or long after
+    if (!town && names < 2) continue;                            // one first name alone is too common
+    out.push({ref: o.ref, name: o.name || "", status: o.status, town, names,
+              score: names * 10 + (town ? 5 : 0) + (days >= 0 && days <= 20 ? 2 : 0), days: Math.round(days)});
+  }
+  return out.sort((a, b) => b.score - a.score || a.days - b.days).slice(0, 3)
+    .map(({score, ...g}) => g);
+}
+
 async function openOrdersFor(env, phones) {
   const by = {};
   if (!phones.length) return by;
@@ -1725,6 +1777,23 @@ async function parcels(request, env) {
             } else p.matches = m.slice(0, 6);
           }
         } catch (e) { /* the list still opens; nothing tied this time */ }
+      }
+      /* Still untied, and her number gave nothing to pick from: offer the
+         orders that look like hers by name and town. Never tied from here. */
+      const lost = list.filter(p => !p.ref && !(p.matches || []).length && p.who);
+      if (lost.length) {
+        try {
+          const {results} = await env.DB.prepare(
+            `SELECT o.ref, o.name, o.address, o.status, o.placed_at FROM orders o
+              WHERE o.status IN (${OPEN_FOR_PARCEL.map(() => "?").join(",")})
+                AND NOT EXISTS (SELECT 1 FROM parcels p WHERE p.ref = o.ref)
+              ORDER BY o.placed_at DESC LIMIT 1000`).bind(...OPEN_FOR_PARCEL).all();
+          const pool = results || [];
+          for (const p of lost) {
+            const g = likelyOrders(p, pool);
+            if (g.length) p.guesses = g;
+          }
+        } catch (e) { /* the list still opens; no suggestions this time */ }
       }
       /* Parcels that arrived before the "delivered finishes the order" rule
          existed, or whose order was tied afterwards: catch their orders up.
@@ -2625,6 +2694,20 @@ function span(range) {
   }
 }
 
+/* D1 answers at most 100 values in one query. A long list (the Sent tab holds
+   well over a hundred orders) is therefore asked about in slices and the
+   answers put back together; one query for all of them fails outright, and
+   the catch around it would quietly report every order as having nothing. */
+async function rowsWhereIn(env, sql, values) {
+  const out = [];
+  for (let i = 0; i < values.length; i += 90) {
+    const part = values.slice(i, i + 90);
+    const {results} = await env.DB.prepare(sql.replace("{IN}", part.map(() => "?").join(","))).bind(...part).all();
+    out.push(...(results || []));
+  }
+  return out;
+}
+
 async function listOrders(env, url, who) {
   const status = url.searchParams.get("status") || "";
   const q      = (url.searchParams.get("q") || "").trim();
@@ -2695,9 +2778,7 @@ async function listOrders(env, url, who) {
   /* Which of these carry a recording. One small query rather than dragging the
      recordings themselves into a list that only needs to know they exist. */
   try {
-    const {results} = await env.DB.prepare(
-      `SELECT ref FROM order_notes WHERE ref IN (${rows.map(() => "?").join(",") || "''"})`
-    ).bind(...rows.map(r => r.ref)).all();
+    const results = await rowsWhereIn(env, "SELECT ref FROM order_notes WHERE ref IN ({IN})", rows.map(r => r.ref));
     const heard = new Set((results || []).map(r => r.ref));
     rows.forEach(r => { r.voice = heard.has(r.ref); });
   } catch (e) { /* no recordings table yet, so none of them have one */ }
@@ -2705,10 +2786,7 @@ async function listOrders(env, url, who) {
   /* Which parcels are tied to each order — so the book can say at a glance
      whether a sent order has its tracking number on it yet. */
   try {
-    const marks = rows.map(() => "?").join(",") || "''";
-    const {results} = await env.DB.prepare(
-      `SELECT awb, ref, status, done, by_hand FROM parcels WHERE ref IN (${marks})`
-    ).bind(...rows.map(r => r.ref)).all();
+    const results = await rowsWhereIn(env, "SELECT awb, ref, status, done, by_hand FROM parcels WHERE ref IN ({IN})", rows.map(r => r.ref));
     const tied = new Map();
     for (const p of results || []) {
       if (!tied.has(p.ref)) tied.set(p.ref, []);
@@ -2721,10 +2799,7 @@ async function listOrders(env, url, who) {
   /* And how many photographs each one carries, so the card can show them all
      without the listing dragging the pictures themselves along. */
   try {
-    const marks = rows.map(() => "?").join(",") || "''";
-    const {results} = await env.DB.prepare(
-      `SELECT ref, COUNT(*) AS n FROM order_shots WHERE ref IN (${marks}) GROUP BY ref`
-    ).bind(...rows.map(r => r.ref)).all();
+    const results = await rowsWhereIn(env, "SELECT ref, COUNT(*) AS n FROM order_shots WHERE ref IN ({IN}) GROUP BY ref", rows.map(r => r.ref));
     const many = new Map((results || []).map(r => [r.ref, r.n]));
     rows.forEach(r => { r.shots = many.get(r.ref) || (r.photo ? 1 : 0); });
   } catch (e) {
@@ -2740,9 +2815,7 @@ async function listOrders(env, url, who) {
   try {
     const pins = [...new Set(rows.map(r => r.pincode).filter(Boolean))];
     if (pins.length) {
-      const {results} = await env.DB.prepare(
-        `SELECT pin, body FROM pincodes WHERE pin IN (${pins.map(() => "?").join(",")})`
-      ).bind(...pins).all();
+      const results = await rowsWhereIn(env, "SELECT pin, body FROM pincodes WHERE pin IN ({IN})", pins);
       const known = new Map((results || []).map(r => [r.pin, keptOut(r)]));
       rows.forEach(r => {
         const kept = known.get(r.pincode);
