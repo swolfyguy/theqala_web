@@ -32,6 +32,7 @@ numbers of deleted products are never handed out again.
     python3 build_catalogue.py --optimize     also shrink oversized photos
 """
 
+import hashlib
 import json
 import re
 import shutil
@@ -51,6 +52,18 @@ VIDEO_EXT = {".mp4", ".webm", ".mov", ".m4v", ".ogv"}
 
 PRODUCT_RE = re.compile(r"^(\d{2,8})\s*[-_. ]*\s*(.*)$")
 OLD_BAND_RE = re.compile(r"^\d+-\d+$")
+
+# Small copies for the shop's grids (9 Dec 2026). A card is about 290 px wide but
+# was loading the 1400 px photograph — a 48-piece shelf came to ~7 MB on a phone.
+# Each photograph gets a WebP copy THUMB_W wide under thumbs/, at the same path
+# (photos/rajwadi/1100/1.jpg -> thumbs/rajwadi/1100/1.webp). The piece page and
+# the enlarged view still use the original. thumbs/manifest.json remembers which
+# photograph each copy was made from, so only new or changed ones are redone and
+# copies of deleted photographs are cleared away.
+THUMBS = ROOT / "thumbs"
+THUMB_MANIFEST = THUMBS / "manifest.json"
+THUMB_W = 560
+THUMB_Q = 74
 
 BIG_FILE = 400_000
 MAX_WIDTH = 1400
@@ -199,6 +212,83 @@ def optimize(path):
             print(f"  optimised {rel(path)}  {before/1000:.0f} KB -> {after/1000:.0f} KB")
     except Exception as e:
         warn(f"could not optimise {rel(path)}: {e}")
+
+
+_thumb_seen = set()
+_thumb_book = None
+_thumb_new = 0
+
+
+def _thumb_manifest():
+    global _thumb_book
+    if _thumb_book is None:
+        try:
+            _thumb_book = json.loads(THUMB_MANIFEST.read_text(encoding="utf-8"))
+        except Exception:
+            _thumb_book = {}
+    return _thumb_book
+
+
+def thumb_for(img):
+    """Make (or keep) the small WebP copy of one photograph. Quiet when Pillow is
+       missing — the shop then simply shows the original."""
+    if img.suffix.lower() in {".svg", ".gif"}:
+        return
+    try:
+        key = img.relative_to(PHOTOS).as_posix()
+    except ValueError:
+        return
+    dest = THUMBS / Path(key).with_suffix(".webp")
+    _thumb_seen.add(dest.relative_to(THUMBS).as_posix())
+    book = _thumb_manifest()
+    data = img.read_bytes()
+    sig = hashlib.sha1(data).hexdigest()[:16]
+    if dest.exists() and book.get(key) == sig:
+        return
+    if dest.exists() and key not in book and dest.stat().st_mtime >= img.stat().st_mtime:
+        book[key] = sig          # made by an earlier run that stopped before writing the manifest
+        return
+    Image = pillow()
+    if not Image:
+        return
+    try:
+        import io
+        with Image.open(io.BytesIO(data)) as im:
+            im = im.convert("RGB")
+            if im.width > THUMB_W:
+                im.thumbnail((THUMB_W, THUMB_W * 4), Image.LANCZOS)
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            im.save(dest, "WEBP", quality=THUMB_Q, method=6)
+        book[key] = sig
+        global _thumb_new
+        _thumb_new += 1
+        if _thumb_new % 25 == 0:       # a long first run keeps its progress if it is stopped
+            THUMB_MANIFEST.parent.mkdir(parents=True, exist_ok=True)
+            THUMB_MANIFEST.write_text(json.dumps(book, indent=0, sort_keys=True) + "\n", encoding="utf-8")
+    except Exception as e:
+        warn(f"could not make the small copy of {rel(img)}: {e}")
+
+
+def finish_thumbs():
+    """Write the manifest and clear copies whose photograph has gone."""
+    if not THUMBS.is_dir():
+        return 0
+    book = _thumb_manifest()
+    gone = 0
+    for f in sorted(THUMBS.rglob("*.webp")):
+        if f.relative_to(THUMBS).as_posix() not in _thumb_seen:
+            f.unlink()
+            gone += 1
+    for k in list(book):
+        if Path(k).with_suffix(".webp").as_posix() not in _thumb_seen:
+            del book[k]
+    for d in sorted((d for d in THUMBS.rglob("*") if d.is_dir()), key=lambda d: -len(d.parts)):
+        try:
+            d.rmdir()
+        except OSError:
+            pass
+    THUMB_MANIFEST.write_text(json.dumps(book, indent=0, sort_keys=True) + "\n", encoding="utf-8")
+    return len(_thumb_seen)
 
 
 def to_jpeg(src):
@@ -457,6 +547,8 @@ def media_in(folder):
         if v.stat().st_size > 6_000_000:
             warn(f"{rel(v)} is {v.stat().st_size/1_000_000:.1f} MB — trim it to 10 seconds and "
                  f"under about 4 MB, or the product page will crawl on mobile data")
+    for f in uniq:
+        thumb_for(f)
     return sorted(uniq, key=lambda f: natural(f.name)), videos
 
 
@@ -888,6 +980,8 @@ def write_llms_txt(categories, total_products):
 
 
 def main():
+    global _thumb_book, _thumb_new
+    _thumb_seen.clear(); _thumb_book = None; _thumb_new = 0   # studio.py calls main() again and again
     if not PHOTOS.is_dir():
         print(f"no photos/ folder at {PHOTOS}", file=sys.stderr)
         return 1
@@ -918,6 +1012,11 @@ def main():
         "bands": [bands[k] for k in sorted(bands)],
         "categories": categories,
     }
+    made = finish_thumbs()
+    if made:
+        # The shop builds each small copy's address from the photograph's own:
+        # photos/<path>.jpg -> thumbs/<path>.webp. Without this key it uses the originals.
+        data["thumbs"] = {"dir": "thumbs", "ext": "webp", "w": THUMB_W}
     poster_note()
     OUT.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 

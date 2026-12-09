@@ -61,3 +61,6 @@ prerender-report.json
 node_modules
 package.json
 package-lock.json
+
+# the small copies' bookkeeping — which photograph each was made from
+thumbs/manifest.json

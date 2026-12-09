@@ -1,0 +1,17 @@
+# How long a phone may keep each file before asking Cloudflare again (9 Dec 2026).
+# Without this every file went out as "max-age=0, must-revalidate", so every
+# visit re-checked every photograph — slow on a weak connection.
+#
+# Photographs and their small copies: a day, then served from the phone while it
+# quietly checks for a new one. (Not "for ever": the studio can replace a photo
+# under the same name.)
+/photos/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/thumbs/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+# The catalogue changes whenever a piece is added or sold — five minutes only.
+# "!" removes the photographs' rule above, which also matches this path.
+/photos/catalogue.json
+  ! Cache-Control
+  Cache-Control: public, max-age=300

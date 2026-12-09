@@ -82,7 +82,7 @@ jobs:
             exit 0
           fi
 
-          git add -A photos sitemap.xml llms.txt robots.txt
+          git add -A photos thumbs sitemap.xml llms.txt robots.txt
           git commit -m "Rebuild catalogue"
           for i in 1 2 3; do
             git pull --rebase origin main && git push origin HEAD:main && exit 0

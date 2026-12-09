@@ -1418,6 +1418,16 @@ const PHONES = [
   {label:"95796 28754", wa:"919579628754"}
 ];
 
+/* The trackers' own scripts (Meta ~210 KB, Google's gtag) are fetched only once
+   the shop itself has loaded, so on a slow phone they do not compete with the
+   photographs (9 Dec 2026). fbq() and gtag() queue their calls straight away,
+   so nothing sent before then is lost. */
+function afterLoad(fn){
+  const idle = () => ("requestIdleCallback" in window)
+    ? requestIdleCallback(fn, {timeout: 2500}) : setTimeout(fn, 800);
+  if (document.readyState === "complete") idle();
+  else window.addEventListener("load", idle, {once: true});
+}
 /* Loaded once, and only if there is something to load. */
 function startTags(){
   if (window.qalaConsent)
@@ -1436,7 +1446,7 @@ function startTags(){
   const t = document.createElement("script");
   t.async = true;
   t.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(GA4_ID || ADS_ID);
-  document.head.appendChild(t);
+  afterLoad(() => document.head.appendChild(t));
 }
 /* Google's container snippet, reshaped to read and run only after a yes. */
 function startGTM(){
@@ -1505,7 +1515,7 @@ function startPixel(){
   const t = document.createElement("script");
   t.async = true;
   t.src = "https://connect.facebook.net/en_US/fbevents.js";
-  document.head.appendChild(t);
+  afterLoad(() => document.head.appendChild(t));
   fbq("init", META_PIXEL_ID);
   /* Page views are sent by hand from track("page_view"), like Google's,
      because the shop is one page with a changing #. */
@@ -2187,13 +2197,40 @@ function mark(){
     </g>
   </svg>`;
 }
+/* The small copy of a product photograph, for grids and cards (9 Dec 2026).
+   A card is about 290 px wide but used to load the 1400 px original — a
+   48-piece shelf came to ~7 MB on a phone. build_catalogue.py writes a WebP
+   copy of every product photograph under thumbs/ at the same path, and says
+   so with a "thumbs" key in the catalogue; without that key, or for anything
+   that is not a product photograph (hero, covers, video stills), the original
+   is used. If a copy is missing the <img> quietly falls back to the original. */
+let THUMBED = null;
+function thumbOf(src){
+  const t = CATALOGUE && CATALOGUE.thumbs;
+  if (!t || !src || !/^photos\//.test(src) || /\.(svg|gif)$/i.test(src)) return "";
+  if (!THUMBED) {
+    THUMBED = new Set();
+    (CATALOGUE.categories || []).forEach(c => (c.products || []).forEach(p =>
+      (p.images || []).forEach(f => THUMBED.add(f))));
+  }
+  if (!THUMBED.has(src)) return "";
+  return (t.dir || "thumbs") + "/" + src.slice(7).replace(/\.[^.\/]+$/, "." + (t.ext || "webp"));
+}
 function shot(src, opts){
   opts = opts || {};
   if (!src) return "";
-  return `<img class="photo" src="${esc(url(src))}" alt="${esc(opts.alt||"")}"`
+  const small = opts.full ? "" : thumbOf(src);
+  return `<img class="photo" src="${esc(url(small || src))}"${small ? ` data-full="${esc(url(src))}"` : ""} alt="${esc(opts.alt||"")}"`
     + ` loading="${opts.eager?"eager":"lazy"}" decoding="async" onerror="qalaMiss(this)">`;
 }
 window.qalaMiss = function(img){
+  /* A small copy that is not there yet: show the original instead. */
+  if (img.dataset && img.dataset.full) {
+    const full = img.dataset.full;
+    delete img.dataset.full;
+    img.src = full;
+    return;
+  }
   const slot = img.closest("[data-slot]");
   if (slot){
     const row = slot.parentElement;
@@ -2979,7 +3016,7 @@ function piece(code){
   <div class="wrap" style="padding-top:22px"><a class="linkbtn" href="#/shop?c=${it.cat}">← Back to ${esc(it.catEn)}</a></div>
   <div class="wrap pdp">
     <div class="gallery">
-      <div class="arch" id="mainArt" role="button" tabindex="0" aria-label="Enlarge photograph">${mark()}${shot(it.images[0], {alt: titleOf(it) + " — " + it.catEn, eager:true})}</div>
+      <div class="arch" id="mainArt" role="button" tabindex="0" aria-label="Enlarge photograph">${mark()}${shot(it.images[0], {alt: titleOf(it) + " — " + it.catEn, eager:true, full:true})}</div>
       <div class="thumbs" ${mediaCount(it) < 2 ? "hidden" : ""}>
         ${it.images.map((f,i) => {
           const cname = (it.colors && it.colors[f.split("/").pop()]) || "";
