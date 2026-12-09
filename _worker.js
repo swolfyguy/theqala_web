@@ -1689,14 +1689,18 @@ function oneOff(a, b) {
   return d[a.length][b.length] <= 1;
 }
 const sameBit = (a, b) => a === b || (a.length >= 5 && b.length >= 5 && oneOff(a, b));
+/* A spelling one letter off (Pratiksha / Pratikshaa) only counts beside a word
+   that matches exactly — on its own it turns Sarita into Savita. */
 function namesShared(a, b) {
   const A = nameBits(a), B = nameBits(b), used = new Set();
-  let n = 0;
+  let exact = 0, near = 0;
   for (const x of A) {
-    const j = B.findIndex((y, k) => !used.has(k) && sameBit(x, y));
-    if (j >= 0) { n++; used.add(j); }
+    let j = B.findIndex((y, k) => !used.has(k) && x === y);
+    if (j >= 0) { exact++; used.add(j); continue; }
+    j = B.findIndex((y, k) => !used.has(k) && sameBit(x, y));
+    if (j >= 0) { near++; used.add(j); }
   }
-  return n;
+  return exact ? exact + near : 0;
 }
 function townInAddress(toC, address) {
   const a = " " + String(address || "").toLowerCase().replace(/[^a-z]/g, " ") + " ";

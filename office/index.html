@@ -321,6 +321,8 @@ input[type=search]{flex:1 1 200px;min-width:0;padding:9px 12px;border:1px solid 
 .pedit .e-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .pedit .e-say{font-size:.8rem;color:var(--ink-2)}
 .pedit .e-say.bad{color:var(--accent)}
+.pedit .e-sum{font-size:.86rem;padding:6px 0 8px;font-variant-numeric:tabular-nums}
+.pedit .e-sum b{font-weight:600}
 .pedit .e-note{margin:0;font-size:.76rem;color:var(--ink-2)}
 /* display:grid above would otherwise beat the hidden attribute. */
 .addrbox .a-form[hidden],.pedit .e-form[hidden],.addrbox .a-open[hidden],.pedit .e-open[hidden]{display:none}
@@ -1172,6 +1174,7 @@ function detail(o){
           <button type="button" class="act e-open">Change pieces or price</button>
           <div class="e-form" hidden>
             <div class="e-rows"></div>
+            <div class="e-sum"></div>
             <div class="e-add">
               <input class="e-code" list="pieceList" placeholder="Add a piece — type its code or name"
                 aria-label="Piece to add" autocapitalize="characters" spellcheck="false">
@@ -1607,13 +1610,28 @@ function bindPieces(el, ref){
   const say = box.querySelector(".e-say"), open = box.querySelector(".e-open");
   let list = [];
 
+  /* What the pieces come to as they stand in the editor, so the new money is
+     visible before saving (9 Dec 2026). The book still works out shipping,
+     the offer and the coupon itself when it saves. */
+  const sumBox = box.querySelector(".e-sum");
+  const each = l => l.newPrice != null ? l.newPrice
+    : l.price != null ? Number(l.price) || 0 : todayPrice(PIECES[l.code]);
+  const sumUp = () => {
+    if (!sumBox) return;
+    const o = ORDERS.find(x => x.ref === ref) || {};
+    const was = realLines(o).reduce((a, l) => a + (Number(l.price) || 0) * (Number(l.qty) || 1), 0);
+    const now = list.reduce((a, l) => a + each(l) * (Number(l.qty) || 1), 0);
+    sumBox.innerHTML = `Pieces now come to <b>${rupees(now)}</b>${now !== was ? ` (was ${rupees(was)})` : ""}
+      · shipping, offer and total are worked out again when you save.`;
+  };
+
   const draw = () => {
     rows.innerHTML = list.length ? list.map((l, i) => {
       const p = PIECES[l.code];
       return `<div class="e-line">
         <span class="nm">${esc(nameOf(l, p))}<small>${esc(l.code === "OFFLINE" ? "no code" : l.code)}${
           l.color ? " \u00b7 " + esc(l.color) : ""}${l.price != null ? " \u00b7 " + rupees(l.price) + " each"
-          : p ? " \u00b7 " + rupees(p.price) + " each (today)" : ""}${l.isNew ? " \u00b7 new" : ""}</small></span>
+          : p ? " \u00b7 " + rupees(todayPrice(p)) + " each (today)" : ""}${l.isNew ? " \u00b7 new" : ""}</small></span>
         <label class="e-pr" title="Price of one piece. Leave as it is to keep it.">\u20b9
           <input type="number" min="0" max="5000000" step="1" inputmode="numeric" data-p="${i}"
                  value="${l.newPrice != null ? l.newPrice : (l.price != null ? l.price : "")}"
@@ -1623,12 +1641,13 @@ function bindPieces(el, ref){
         <button type="button" class="act" data-x="${i}">Remove</button></div>`;
     }).join("") : `<div class="e-say bad">No pieces left — add one, or cancel the order instead.</div>`;
     rows.querySelectorAll("[data-q]").forEach(inp => inp.oninput = () => {
-      list[+inp.dataset.q].qty = Math.max(1, Math.min(50, parseInt(inp.value, 10) || 1)); });
+      list[+inp.dataset.q].qty = Math.max(1, Math.min(50, parseInt(inp.value, 10) || 1)); sumUp(); });
     rows.querySelectorAll("[data-x]").forEach(b => b.onclick = () => { list.splice(+b.dataset.x, 1); draw(); });
     rows.querySelectorAll("[data-p]").forEach(inp => inp.oninput = () => {
       const l = list[+inp.dataset.p], v = inp.value.trim();
       l.newPrice = v === "" ? null : Math.max(0, Math.floor(Number(v)) || 0);
-      if (l.newPrice != null && l.newPrice === l.price) l.newPrice = null; });
+      if (l.newPrice != null && l.newPrice === l.price) l.newPrice = null; sumUp(); });
+    sumUp();
   };
 
   open.onclick = () => {
@@ -1637,18 +1656,32 @@ function bindPieces(el, ref){
     form.hidden = false; open.hidden = true; say.textContent = ""; draw();
   };
   box.querySelector(".e-cancel").onclick = () => { form.hidden = true; open.hidden = false; say.textContent = ""; };
-  box.querySelector(".e-addbtn").onclick = () => {
-    const code = box.querySelector(".e-code").value.trim().toUpperCase();
+  /* The piece typed in the add box goes onto the list. Saving with a piece
+     still sitting in the box adds it first — before 9 Dec it was quietly left
+     out, so the order saved unchanged and the total never moved. */
+  const addTyped = () => {
+    const inp = box.querySelector(".e-code");
+    let code = inp.value.trim().toUpperCase();
+    if (!code) return true;
+    if (!PIECES[code]) {
+      /* Typed a name rather than picking the code: take it if exactly one piece has that name. */
+      const hits = Object.values(PIECES).filter(p => nameOf({}, p).toUpperCase() === code);
+      if (hits.length === 1) code = hits[0].code;
+    }
     const qty  = Math.max(1, Math.min(50, parseInt(box.querySelector(".e-qty").value, 10) || 1));
     const p = PIECES[code];
-    if (!p) { say.textContent = "No piece " + (code || "") + " in the shop — pick one from the list."; say.className = "e-say bad"; return; }
+    if (!p) { say.textContent = "No piece " + code + " in the shop — pick one from the list."; say.className = "e-say bad"; return false; }
     const same = list.find(l => l.code === code && !l.color);
     if (same) same.qty = Math.min(50, same.qty + qty);
     else list.push({code, qty, title: nameOf({}, p), isNew: true});
-    box.querySelector(".e-code").value = ""; box.querySelector(".e-qty").value = "1";
+    inp.value = ""; box.querySelector(".e-qty").value = "1";
     say.textContent = ""; draw();
+    return true;
   };
+  box.querySelector(".e-addbtn").onclick = () => { addTyped(); };
+  box.querySelector(".e-code").onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); addTyped(); } };
   box.querySelector(".e-save").onclick = async () => {
+    if (!addTyped()) return;
     if (!list.length) { say.textContent = "An order needs at least one piece."; say.className = "e-say bad"; return; }
     say.textContent = "saving…"; say.className = "e-say";
     try {
