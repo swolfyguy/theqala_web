@@ -920,8 +920,8 @@ def write_llms_txt(categories, total_products):
     lines = [
         "# The Qala",
         "",
-        "> Handmade Rajwadi, Victorian and moissanite jewellery — thushi, saaj, "
-        "mangalsutra, bangles and bridal pieces — made by hand in Dighi, Pune, "
+        "> Handmade Rajwadi and Victorian jewellery — mangalsutra, nath, saaj, "
+        "rani haar and bridal pieces — made by hand in Dighi, Pune, "
         "India, and shipped insured across India. Orders are placed on WhatsApp.",
         "",
         f"The shop currently lists {total_products} pieces across {len(categories)} categories.",
