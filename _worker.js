@@ -3849,6 +3849,7 @@ async function realPage(url, path, env) {
   const shelfMr = slug => (MR_NAMES(html))[slug] || "";
   const priceNow = p => offerLive(p.offer) ? offPrice(p.price, p.offer.pct) : p.price;
   const nameOf = (p, code) => p.title || shelf(p.cat) + " " + String(p.n).padStart(2, "0");
+  const hubs = HUBS_OF(html);
   let ssr = "", status = 200, noindex = false;
 
   let hash, canonical, title, ogTitle, desc, image = null, type = "website", extra = "";
@@ -3869,7 +3870,8 @@ async function realPage(url, path, env) {
       desc = "This piece is no longer available. See similar handmade jewellery at The Qala, Dighi, Pune.";
       ssr = `<div class="wrap ssr"><h1>This piece has found its home</h1>
 <p>${esc(want.code)} is no longer available — each of our pieces is made in small numbers.</p>
-<p><a href="${has ? `/shop/${slug}/` : "/shop/"}">See ${has ? "more " + esc(shelf(slug)) : "all our jewellery"} →</a></p></div>`;
+<p><a href="${has ? `/shop/${slug}/` : SHELF_MOVED[slug] ? `/shop/${SHELF_MOVED[slug]}/` : "/shop/"}">See ${has ? "more " + esc(shelf(slug))
+  : SHELF_MOVED[slug] ? "our " + esc(hubs[SHELF_MOVED[slug]] ? hubs[SHELF_MOVED[slug]].en.toLowerCase() : "jewellery") : "all our jewellery"} →</a></p></div>`;
     } else {
     const name  = nameOf(p, want.code);
     const live  = offerLive(p.offer);
@@ -3923,27 +3925,65 @@ async function realPage(url, path, env) {
     ssr = ssrPiece(p, want.code, name, price, shelf(p.cat), p.cat, others);
     }
   }
+  else if (want.kind === "shelf" && hubs[want.slug]) {
+    /* One page for several shelves — /shop/mangalsutra/ (11 Dec 2026). */
+    const hub = hubs[want.slug];
+    const mine = Object.entries(PIECE_OF).filter(([, p]) => hub.cats.includes(p.cat));
+    if (!mine.length) return Response.redirect(url.origin + "/shop/" + url.search, 301);
+    hash = "#/shop?c=" + hub.cats.join(",");
+    canonical = `${SITE_URL}/shop/${want.slug}/`;
+    const from = Math.min(...mine.map(([, p]) => priceNow(p)));
+    title   = `${hub.en} (${hub.mr}) — ${mine.length} handmade designs from ${inr(from)} · The Qala, Pune`;
+    ogTitle = `${hub.en} — The Qala`;
+    desc    = `${mine.length} designs from ${inr(from)}. ${hub.desc}`;
+    mine.sort((a, b) => b[1].n - a[1].n);
+    const parts = hub.cats.map(c => {
+      const here = mine.filter(([, p]) => p.cat === c);
+      if (!here.length) return "";
+      const low = Math.min(...here.map(([, p]) => priceNow(p)));
+      const label = (hub.labels || {})[c] || shelf(c);
+      return `<h2>${esc(label)}${shelfMr(c) ? ` <span lang="mr">(${esc(shelfMr(c))})</span>` : ""}</h2>
+<p>${here.length} designs from ${inr(low)}. <a href="/shop/${c}/">See all ${esc(label.toLowerCase())} →</a></p>
+<ul>${here.slice(0, 12).map(([code, o]) => `<li><a href="/piece/${code.toLowerCase()}/">${esc(nameOf(o, code))} — ${inr(priceNow(o))}</a></li>`).join("")}</ul>`;
+    }).join("\n");
+    ssr = `<div class="wrap ssr">
+<nav class="ssr-crumbs"><a href="/">The Qala</a> › <a href="/shop/">Shop</a> › ${esc(hub.en)}</nav>
+<h1>${esc(hub.en)} <span lang="mr">${esc(hub.mr)}</span></h1>
+<p>${mine.length} handmade designs from ${inr(from)}, made in Dighi, Pune and sent insured across India.</p>
+<p>${esc(hub.blurb)}</p>
+<p><a href="/poth/">Which mangalsutra length suits my height? →</a></p>
+${parts}
+</div>`;
+    extra = ldTag(crumbs([["The Qala", SITE_URL + "/"], ["Shop", SITE_URL + "/shop/"], [hub.en, canonical]]));
+    const first = mine.find(([, p]) => p.image);
+    image = first ? pathUrl(first[1].image) : null;
+  }
   else if (want.kind === "shelf") {
     const mine = Object.entries(PIECE_OF).filter(([, p]) => p.cat === want.slug);
-    /* A shelf that was emptied for good: moved permanently to the whole shop. */
-    if (!mine.length) return Response.redirect(url.origin + "/shop/" + url.search, 301);
+    /* A shelf that was emptied for good: moved permanently to the page that
+       took its place, or else to the whole shop. */
+    if (!mine.length) return Response.redirect(url.origin + (SHELF_MOVED[want.slug] ? `/shop/${SHELF_MOVED[want.slug]}/` : "/shop/") + url.search, 301);
+    const inHub = hubFor(hubs, want.slug);
     hash = "#/shop?c=" + want.slug;
     canonical = `${SITE_URL}/shop/${want.slug}/`;
     const from = Math.min(...mine.map(([, p]) => priceNow(p)));
     const mr = shelfMr(want.slug);
-    title   = `${shelf(want.slug)}${mr ? ` (${mr})` : ""} — ${mine.length} handmade designs from ${inr(from)} · The Qala, Pune`;
+    /* On a mangalsutra shelf the title says "Victorian Mangalsutra" — the words people search. */
+    const label = (inHub && (hubs[inHub].labels || {})[want.slug]) || shelf(want.slug);
+    title   = `${label}${mr ? ` (${mr})` : ""} — ${mine.length} handmade design${mine.length === 1 ? "" : "s"} from ${inr(from)} · The Qala, Pune`;
     ogTitle = `${shelf(want.slug)} — The Qala`;
     const blurb = (BLURBS(html))[want.slug] || "";
     mine.sort((a, b) => b[1].n - a[1].n);
     ssr = `<div class="wrap ssr">
-<nav class="ssr-crumbs"><a href="/">The Qala</a> › <a href="/shop/">Shop</a> › ${esc(shelf(want.slug))}</nav>
+<nav class="ssr-crumbs"><a href="/">The Qala</a> › <a href="/shop/">Shop</a> › ${inHub ? `<a href="/shop/${inHub}/">${esc(hubs[inHub].en)}</a> › ` : ""}${esc(shelf(want.slug))}</nav>
 <h1>${esc(shelf(want.slug))}${mr ? ` <span lang="mr">${esc(mr)}</span>` : ""}</h1>
 <p>${mine.length} handmade designs from ${inr(from)}, made in Dighi, Pune and sent insured across India.</p>
 ${blurb ? `<p>${esc(blurb)}</p>` : ""}
 <ul>${mine.map(([c, o]) => `<li><a href="/piece/${c.toLowerCase()}/">${esc(nameOf(o, c))} — ${inr(priceNow(o))}</a></li>`).join("")}</ul>
 </div>`;
-    extra = ldTag(crumbs([["The Qala", SITE_URL + "/"], ["Shop", SITE_URL + "/shop/"], [shelf(want.slug), canonical]]));
-    desc    = `${mine.length} handmade ${shelf(want.slug)} piece${mine.length === 1 ? "" : "s"} from ${inr(from)}, `
+    extra = ldTag(crumbs([["The Qala", SITE_URL + "/"], ["Shop", SITE_URL + "/shop/"],
+      ...(inHub ? [[hubs[inHub].en, `${SITE_URL}/shop/${inHub}/`]] : []), [shelf(want.slug), canonical]]));
+    desc    = `${mine.length} handmade ${label} ${inHub ? "design" : "piece"}${mine.length === 1 ? "" : "s"} from ${inr(from)}, `
             + `made in Dighi, Pune and sent insured across India. Order on WhatsApp.`;
     const first = mine.find(([, p]) => p.image);
     image = first ? pathUrl(first[1].image) : null;
@@ -3952,10 +3992,19 @@ ${blurb ? `<p>${esc(blurb)}</p>` : ""}
     hash = "#/shop";
     canonical = `${SITE_URL}/shop/`;
     title = ogTitle = "Shop Rajwadi, Victorian & bridal jewellery online · The Qala, Pune";
-    const slugs = [...new Set(Object.values(PIECE_OF).map(p => p.cat))];
-    ssr = `<div class="wrap ssr"><h1>Shop all jewellery</h1>
-<p>Rajwadi, Victorian, mangalsutra, nath and bridal jewellery, handmade in Dighi, Pune.</p>
-<ul>${slugs.map(sl => `<li><a href="/shop/${sl}/">${esc(shelf(sl))}${shelfMr(sl) ? ` (${esc(shelfMr(sl))})` : ""}</a></li>`).join("")}</ul></div>`;
+    const all = Object.values(PIECE_OF);
+    const slugs = [...new Set(all.map(p => p.cat))];
+    const count = sl => all.filter(p => p.cat === sl).length;
+    const low = sl => Math.min(...all.filter(p => p.cat === sl).map(priceNow));
+    desc = `${all.length} handmade designs: Rajwadi and Victorian mangalsutra, nath, rani haar, necklaces and saaj `
+         + `from The Qala, Dighi, Pune. Every design priced and sent insured across India.`;
+    ssr = `<div class="wrap ssr"><nav class="ssr-crumbs"><a href="/">The Qala</a> › Shop</nav>
+<h1>Shop all jewellery</h1>
+<p>${all.length} handmade designs, every one made in our workshop in Dighi, Pune and photographed in the shop. Mangalsutras are the heart of it — Rajwadi long mangalsutras, Victorian designs and the traditional single and double wati — alongside Maharashtrian naths, rani haar, necklaces and saaj. Every design shows its price.</p>
+<p>Shipping is free across India on orders over ₹1,499 and takes 4–5 days, with cash on delivery on selected pieces. Order online, message us on WhatsApp, or visit the shop in Dighi.</p>
+<ul>${Object.keys(hubs).map(k => `<li><a href="/shop/${k}/">${esc(hubs[k].en)} (${esc(hubs[k].mr)})</a></li>`).join("")}${slugs.map(sl => `<li><a href="/shop/${sl}/">${esc(shelf(sl))}${shelfMr(sl) ? ` (${esc(shelfMr(sl))})` : ""}</a> — ${count(sl)} design${count(sl) === 1 ? "" : "s"} from ${inr(low(sl))}</li>`).join("")}
+<li><a href="/poth/">Mangalsutra length guide</a></li><li><a href="/pune/">Visit our shop in Pune</a></li></ul></div>`;
+    extra = ldTag(crumbs([["The Qala", SITE_URL + "/"], ["Shop", canonical]]));
   }
   else {
     hash = "#/" + want.page;
@@ -4005,6 +4054,22 @@ function MR_NAMES(html) {
   while ((m = re.exec(block))) out[m[1]] = m[2];
   return out;
 }
+/* Pages that gather several shelves — HUBS in index.html, kept as JSON
+   between the two markers (11 Dec 2026). */
+function HUBS_OF(html) {
+  try {
+    const a = html.indexOf("/*HUBS*/"), b = html.indexOf("/*/HUBS*/");
+    if (a < 0 || b < 0) return {};
+    const t = html.slice(a, b);
+    return JSON.parse(t.slice(t.indexOf("{"), t.lastIndexOf("}") + 1));
+  } catch (e) { return {}; }
+}
+const hubFor = (hubs, slug) => Object.keys(hubs).find(k => hubs[k].cats.includes(slug)) || "";
+/* Shelves that were emptied for good, and the page that took their place —
+   the damru mangalsutras went on 9 Dec 2026 and their searchers want
+   mangalsutras, not the whole shop. */
+const SHELF_MOVED = {"damru-mangalsutra": "mangalsutra", "short-mangalsutra": "mangalsutra"};
+
 function BLURBS(html) {
   const out = {};
   const block = html.slice(html.indexOf("const CAT_NAMES"), html.indexOf("const CAT_NAMES") + 20000);

@@ -849,8 +849,11 @@ def write_sitemap(categories):
     # /order is a form with nothing in it until a piece is chosen — not a
     # page to send searchers to (5 Dec 2026). /shop/ lists every shelf.
     entry(f"{SITE}/shop/", "weekly", "0.8")
+    # every mangalsutra shelf on one page — what most searchers type (11 Dec 2026);
+    # the worker builds it from HUBS in index.html
+    entry(f"{SITE}/shop/mangalsutra/", "weekly", "0.9")
 
-    url_count = 2
+    url_count = 3
     for c in categories:
         if not c["products"]:
             continue                      # an emptied shelf redirects; never list it
@@ -925,6 +928,8 @@ def write_llms_txt(categories, total_products):
         "",
         "## Shop",
         "",
+        f"- [Mangalsutra designs]({SITE}/shop/mangalsutra/): every Rajwadi, Victorian, "
+        "single wati and double wati mangalsutra on one page",
     ]
     for c in categories:
         if not c["products"]:
