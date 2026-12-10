@@ -2703,13 +2703,11 @@ function span(range) {
    answers put back together; one query for all of them fails outright, and
    the catch around it would quietly report every order as having nothing. */
 async function rowsWhereIn(env, sql, values) {
-  const out = [];
-  for (let i = 0; i < values.length; i += 90) {
-    const part = values.slice(i, i + 90);
-    const {results} = await env.DB.prepare(sql.replace("{IN}", part.map(() => "?").join(","))).bind(...part).all();
-    out.push(...(results || []));
-  }
-  return out;
+  const parts = [];
+  for (let i = 0; i < values.length; i += 90) parts.push(values.slice(i, i + 90));
+  const answers = await Promise.all(parts.map(part =>
+    env.DB.prepare(sql.replace("{IN}", part.map(() => "?").join(","))).bind(...part).all()));
+  return answers.flatMap(a => a.results || []);
 }
 
 async function listOrders(env, url, who) {
@@ -2751,8 +2749,10 @@ async function listOrders(env, url, who) {
   sql += " ORDER BY placed_at DESC LIMIT ?";
   bind.push(limit);
 
+  const timing = [["start", Date.now()]];
   const {results} = await env.DB.prepare(sql).bind(...bind).all();
   const rows = (results || []).map(r => ({...r, items: safeItems(r.items)}));
+  timing.push(["orders", Date.now()]);
 
   if (url.searchParams.get("format") === "csv") {
     return new Response(toCsv(rows), {
@@ -2764,69 +2764,67 @@ async function listOrders(env, url, who) {
     });
   }
 
-  /* Counted over the same stretch of time, so the tabs match the list. */
+  /* Everything else the list needs is asked for AT ONCE, not one after the
+     other (10 Dec 2026). Each question to D1 is a round trip from wherever
+     Cloudflare runs this to wherever the database lives; done in a row, six of
+     them took the order book ~10 s to open. None depends on another. */
+  const refs = rows.map(r => r.ref);
   const cWhere = [], cBind = [];
   if (from) { cWhere.push("placed_at >= ?"); cBind.push(from); }
   if (upto) { cWhere.push("placed_at <= ?"); cBind.push(upto); }
-  const counts = await env.DB.prepare(
-    "SELECT status, COUNT(*) AS n FROM orders"
-    + (cWhere.length ? " WHERE " + cWhere.join(" AND ") : "")
-    + " GROUP BY status"
-  ).bind(...cBind).all();
+  const pins = [...new Set(rows.map(r => r.pincode).filter(Boolean))];
+  const soft = p => p.then(v => v, () => null);       // a missing table answers null, never breaks the list
+  const [counts, notes, tiedRows, shotRows, pinRows] = await Promise.all([
+    /* Counted over the same stretch of time, so the tabs match the list. */
+    env.DB.prepare(
+      "SELECT status, COUNT(*) AS n FROM orders"
+      + (cWhere.length ? " WHERE " + cWhere.join(" AND ") : "")
+      + " GROUP BY status"
+    ).bind(...cBind).all(),
+    /* Which of these carry a recording. */
+    soft(rowsWhereIn(env, "SELECT ref FROM order_notes WHERE ref IN ({IN})", refs)),
+    /* Which parcels are tied to each order. */
+    soft(rowsWhereIn(env, "SELECT awb, ref, status, done, by_hand FROM parcels WHERE ref IN ({IN})", refs)),
+    /* How many photographs each one carries. */
+    soft(rowsWhereIn(env, "SELECT ref, COUNT(*) AS n FROM order_shots WHERE ref IN ({IN}) GROUP BY ref", refs)),
+    /* What we already know about the courier for these pincodes — never
+       somebody else's website, so the list never waits on one. */
+    pins.length ? soft(rowsWhereIn(env, "SELECT pin, body FROM pincodes WHERE pin IN ({IN})", pins)) : Promise.resolve([])
+  ]);
+  timing.push(["lookups", Date.now()]);
 
   /* The Everything tab counts what Everything shows, so the bin is not in it.
      The bin's own tab counts itself, from the same rows. */
   const rows2 = counts.results || [];
   const binned = (rows2.find(r => r.status === "deleted") || {}).n || 0;
 
-  /* Which of these carry a recording. One small query rather than dragging the
-     recordings themselves into a list that only needs to know they exist. */
-  try {
-    const results = await rowsWhereIn(env, "SELECT ref FROM order_notes WHERE ref IN ({IN})", rows.map(r => r.ref));
-    const heard = new Set((results || []).map(r => r.ref));
-    rows.forEach(r => { r.voice = heard.has(r.ref); });
-  } catch (e) { /* no recordings table yet, so none of them have one */ }
+  const heard = new Set((notes || []).map(r => r.ref));
+  rows.forEach(r => { r.voice = heard.has(r.ref); });
 
-  /* Which parcels are tied to each order — so the book can say at a glance
-     whether a sent order has its tracking number on it yet. */
-  try {
-    const results = await rowsWhereIn(env, "SELECT awb, ref, status, done, by_hand FROM parcels WHERE ref IN ({IN})", rows.map(r => r.ref));
-    const tied = new Map();
-    for (const p of results || []) {
-      if (!tied.has(p.ref)) tied.set(p.ref, []);
-      tied.get(p.ref).push({awb: p.awb, carrier: carrierOf(p.awb), link: trackLink(p.awb),
-        status: p.by_hand ? "Delivered" : (p.status || ""), done: !!p.done});
-    }
-    rows.forEach(r => { r.parcels = tied.get(r.ref) || []; });
-  } catch (e) { rows.forEach(r => { r.parcels = []; }); }
-
-  /* And how many photographs each one carries, so the card can show them all
-     without the listing dragging the pictures themselves along. */
-  try {
-    const results = await rowsWhereIn(env, "SELECT ref, COUNT(*) AS n FROM order_shots WHERE ref IN ({IN}) GROUP BY ref", rows.map(r => r.ref));
-    const many = new Map((results || []).map(r => [r.ref, r.n]));
-    rows.forEach(r => { r.shots = many.get(r.ref) || (r.photo ? 1 : 0); });
-  } catch (e) {
-    /* no order_shots table yet: fall back on the one the row remembers */
-    rows.forEach(r => { r.shots = r.photo ? 1 : 0; });
+  /* So the book can say at a glance whether a sent order has its tracking
+     number on it yet. */
+  const tied = new Map();
+  for (const p of tiedRows || []) {
+    if (!tied.has(p.ref)) tied.set(p.ref, []);
+    tied.get(p.ref).push({awb: p.awb, carrier: carrierOf(p.awb), link: trackLink(p.awb),
+      status: p.by_hand ? "Delivered" : (p.status || ""), done: !!p.done});
   }
+  rows.forEach(r => { r.parcels = tied.get(r.ref) || []; });
 
-  /* Whether the usual courier goes to each of these addresses. Worked out
-     from what we already know — the listing must never wait on somebody
-     else's website — and matched against the full address, not just the
-     pincode, because one pincode can hold both a lane they serve and one
-     they skip. A pincode never looked up simply carries no answer. */
+  /* No order_shots table yet: fall back on the one photo the row remembers. */
+  const many = new Map((shotRows || []).map(r => [r.ref, r.n]));
+  rows.forEach(r => { r.shots = many.get(r.ref) || (r.photo ? 1 : 0); });
+
+  /* Whether the usual courier goes to each address — matched against the full
+     address, not just the pincode, because one pincode can hold both a lane
+     they serve and one they skip. A pincode never looked up has no answer. */
   try {
-    const pins = [...new Set(rows.map(r => r.pincode).filter(Boolean))];
-    if (pins.length) {
-      const results = await rowsWhereIn(env, "SELECT pin, body FROM pincodes WHERE pin IN ({IN})", pins);
-      const known = new Map((results || []).map(r => [r.pin, keptOut(r)]));
-      rows.forEach(r => {
-        const kept = known.get(r.pincode);
-        if (kept) r.anjani = courierSays(r.address || "", kept);
-      });
-    }
-  } catch (e) { /* no pincode table yet, so nothing is answered */ }
+    const known = new Map((pinRows || []).map(r => [r.pin, keptOut(r)]));
+    rows.forEach(r => {
+      const kept = known.get(r.pincode);
+      if (kept) r.anjani = courierSays(r.address || "", kept);
+    });
+  } catch (e) { /* nothing is answered */ }
 
   /* And the shop has the last word. Set by hand, it overrules the reading —
      and says so, so nobody wonders why the lane names disagree with it. */
@@ -2836,8 +2834,11 @@ async function listOrders(env, url, who) {
                   why: "set by hand in the order book"};
   });
 
+  /* How long each part took, readable in the browser's network panel
+     (Server-Timing), to see whether the database or the line is slow. */
+  const st = timing.slice(1).map(([k, t], i) => `${k};dur=${t - timing[i][1]}`).join(", ");
   return json({ok: true, you: who, orders: rows, counts: rows2, binned,
-                range: picked ? "picked" : range});
+                range: picked ? "picked" : range}, 200, {"server-timing": st});
 }
 
 async function updateOrder(request, env, who = "") {

@@ -26,6 +26,15 @@ binding = "ASSETS"
 run_worker_first = ["/api/*", "/office/*", "/studio/*"]
 
 
+#  Run the Worker next to the database rather than next to the visitor when
+#  that is faster (10 Dec 2026). The order book asks D1 several questions per
+#  page; from India the Worker was running in Paris (colo CDG), so each
+#  question crossed to wherever D1 lives and back. Cloudflare measures and
+#  only moves it when it helps; pages that never touch D1 are unaffected.
+[placement]
+mode = "smart"
+
+
 #  The order book. The database already exists — this is the id Cloudflare
 #  gave it, so nothing needs creating again.
 [[d1_databases]]
