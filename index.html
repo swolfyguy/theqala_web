@@ -181,6 +181,14 @@ window.qalaLogoMiss = function(img){
   if (alt) alt.hidden = false;
 };
 </script>
+<script>
+/* The front page's picture is drawn by the script once the catalogue arrives;
+   asking for it now, first, saves that wait on the slowest phones (11 Dec 2026). */
+if (location.pathname === "/" && (location.hash === "" || location.hash === "#/")) {
+  var l = document.createElement("link"); l.rel = "preload"; l.as = "image";
+  l.href = "photos/hero.jpg"; l.setAttribute("fetchpriority", "high"); document.head.appendChild(l);
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Karla:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Tiro+Devanagari+Marathi:ital@0;1&display=swap">
@@ -343,9 +351,11 @@ h1,h2,h3{font-family:Marcellus,"Iowan Old Style",Georgia,serif;font-weight:400;t
 .rule{height:1px;background:var(--line);border:0;margin:0}
 
 /* ---------- header ---------- */
+/* min-height keeps one line's room while the script fills the bar in, so the
+   whole page does not jump down by a line when it does (11 Dec 2026). */
 .topbar{background:var(--velvet);color:var(--on-velvet);font-size:.72rem;letter-spacing:.14em;
   text-transform:uppercase;padding:9px 12px;display:flex;flex-wrap:wrap;justify-content:center;
-  align-items:center;gap:5px 12px;line-height:1.5}
+  align-items:center;gap:5px 12px;line-height:1.5;min-height:calc(1.5em + 18px);box-sizing:border-box}
 .topbar a{color:var(--gold-2);white-space:nowrap}
 .topbar a:hover{color:#fff}
 .topbar .sep{opacity:.4}
@@ -354,6 +364,10 @@ h1,h2,h3{font-family:Marcellus,"Iowan Old Style",Georgia,serif;font-weight:400;t
   .topbar{letter-spacing:.1em;gap:4px 10px}
   .topbar .tag{display:none}
   .topbar .tb-wa,.topbar .tb-more{display:none}
+}
+@media(max-width:400px){
+  /* one line on small phones too, so the room kept for it is right */
+  .topbar{letter-spacing:.04em;gap:4px 8px;padding-left:8px;padding-right:8px;font-size:.68rem}
 }
 .topbar a.tb-offer{color:#F6E3A8;font-weight:700}
 .topbar a.tb-offer::after{content:"";display:inline-block;width:5px;height:5px;margin-left:10px;
@@ -372,10 +386,13 @@ h1,h2,h3{font-family:Marcellus,"Iowan Old Style",Georgia,serif;font-weight:400;t
 .offercard:focus-visible{outline:2px solid var(--gold-2);outline-offset:3px}
 .offercard::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.5;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23CFA84F' stroke-width='1' opacity='0.18'%3E%3Cpath d='M32 2C44 14 44 24 32 32 20 24 20 14 32 2Z'/%3E%3Cpath d='M32 32C44 40 44 50 32 62 20 50 20 40 32 32Z'/%3E%3Cpath d='M2 32C14 20 24 20 32 32 24 44 14 44 2 32Z'/%3E%3Cpath d='M32 32C40 20 50 20 62 32 50 44 40 44 32 32Z'/%3E%3C/g%3E%3C/svg%3E")}
+/* The sweep moves by transform, not by "left": moving "left" counts as a layout
+   shift on every frame, and Google's Core Web Vitals failed on it (11 Dec 2026).
+   500% of its own 38% width is the same 190% of the card it used to travel. */
 .oc-shine{position:absolute;top:-40%;bottom:-40%;width:38%;left:-60%;z-index:-1;pointer-events:none;
   background:linear-gradient(100deg,transparent 0%,rgba(246,227,168,.20) 50%,transparent 100%);
-  transform:skewX(-18deg);animation:ocShine 5.5s ease-in-out 1.2s infinite}
-@keyframes ocShine{0%{left:-60%}38%,100%{left:130%}}
+  transform:translateX(0) skewX(-18deg);will-change:transform;animation:ocShine 5.5s ease-in-out 1.2s infinite}
+@keyframes ocShine{0%{transform:translateX(0) skewX(-18deg)}38%,100%{transform:translateX(500%) skewX(-18deg)}}
 .oc-num{display:flex;align-items:flex-start;font-family:Marcellus,serif;line-height:.78;
   background:linear-gradient(180deg,#FBEFC6 0%,#E3C06B 48%,#B58A2E 100%);
   -webkit-background-clip:text;background-clip:text;color:transparent;
@@ -1061,7 +1078,9 @@ form.orderform{display:grid;gap:18px;background:var(--panel);border:1px solid va
 
 /* What a search engine (or a phone without scripts) reads before the shop
    draws itself — replaced the moment the page starts (5 Dec 2026). */
-.ssr{padding:28px 0 40px;max-width:820px}
+/* The server's text is a placeholder the script replaces at once; at full
+   height, the footer starts out below the fold instead of jumping off it. */
+.ssr{padding:28px 0 40px;max-width:820px;min-height:100vh}
 .ssr h1{font-size:1.7rem;margin:6px 0 10px}
 .ssr h2{font-size:1.2rem;margin:20px 0 8px}
 .ssr img{max-width:100%;height:auto;border-radius:12px;margin:8px 0}
@@ -2621,11 +2640,12 @@ function offerNudge(of){
     Add <b>${of.need} more piece</b> and get ${rupees(OFFER.per)} off + free shipping \u2192</a>`;
 }
 const payName = id => (PAY.find(x => x.id === id) || PAY[0]).t;
-/* Whatever she chose last time, unless that way of paying has since been
-   switched off — then the first one that is still open. */
+/* Online is always ticked to begin with (11 Dec 2026 — the shop wants online
+   payments first); she can still choose the shop or COD. Before, the form
+   remembered her last choice, so anyone who once chose COD got COD again. */
 const payPick = off => {
   const open = x => !off(x);
-  const want = PAY.find(x => x.id === (BUYER.pay || "online") && open(x));
+  const want = PAY.find(x => x.id === "online" && open(x));
   return (want || PAY.find(open) || PAY[0]).id;
 };
 

@@ -3781,6 +3781,19 @@ const esc = s => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g,
 const ldTag = obj => `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, "\\u003c")}</script>\n`;
 const crumbs = list => ({"@context": "https://schema.org", "@type": "BreadcrumbList",
   "itemListElement": list.map(([name, item], i) => ({"@type": "ListItem", "position": i + 1, "name": name, "item": item}))});
+/* What kind of page this is, for Google and AI search (11 Dec 2026): the page
+   itself, tied to the WebSite and the JewelryStore that index.html describes. */
+const webPage = (type, url, name, desc, more) => ({
+  "@context": "https://schema.org", "@type": type, "@id": url + "#webpage", "url": url,
+  "name": name, ...(desc ? {"description": desc} : {}),
+  "isPartOf": {"@id": SITE_URL + "/#website"}, "about": {"@id": SITE_URL + "/#shop"},
+  "inLanguage": "en-IN", ...(more || {})
+});
+/* The pieces on a shelf, in the order they are shown, as a list Google can read. */
+const itemList = rows => ({
+  "@type": "ItemList", "numberOfItems": rows.length,
+  "itemListElement": rows.map(([url, name], i) => ({"@type": "ListItem", "position": i + 1, "url": url, "name": name}))
+});
 /* The shelf a piece code belongs to: RAJWADI-30 → rajwadi. */
 const shelfOfCode = code => String(code).toLowerCase().replace(/-\d+$/, "");
 
@@ -3893,6 +3906,7 @@ async function realPage(url, path, env) {
     const ld = {
       "@context": "https://schema.org",
       "@type": "Product",
+      "@id": canonical + "#product",
       "name": name,
       "sku": want.code,
       "category": shelf(p.cat),
@@ -3917,6 +3931,7 @@ async function realPage(url, path, env) {
     extra = `<meta property="product:price:amount" content="${price}">\n`
           + `<meta property="product:price:currency" content="INR">\n`
           + ldTag(ld)
+          + ldTag(webPage("ItemPage", canonical, title, desc, {"mainEntity": {"@id": canonical + "#product"}}))
           + ldTag(crumbs([["The Qala", SITE_URL + "/"], [shelf(p.cat), `${SITE_URL}/shop/${p.cat}/`], [name, canonical]]));
     /* Up to twelve neighbours on the same shelf, so every piece links to
        others — that is how Google finds and weighs the whole collection. */
@@ -3954,7 +3969,9 @@ async function realPage(url, path, env) {
 <p><a href="/poth/">Which mangalsutra length suits my height? →</a></p>
 ${parts}
 </div>`;
-    extra = ldTag(crumbs([["The Qala", SITE_URL + "/"], ["Shop", SITE_URL + "/shop/"], [hub.en, canonical]]));
+    extra = ldTag(crumbs([["The Qala", SITE_URL + "/"], ["Shop", SITE_URL + "/shop/"], [hub.en, canonical]]))
+          + ldTag(webPage("CollectionPage", canonical, title, desc, {"mainEntity": itemList(
+              mine.map(([code, o]) => [`${SITE_URL}/piece/${code.toLowerCase()}/`, nameOf(o, code)]))}));
     const first = mine.find(([, p]) => p.image);
     image = first ? pathUrl(first[1].image) : null;
   }
@@ -3985,6 +4002,8 @@ ${blurb ? `<p>${esc(blurb)}</p>` : ""}
       ...(inHub ? [[hubs[inHub].en, `${SITE_URL}/shop/${inHub}/`]] : []), [shelf(want.slug), canonical]]));
     desc    = `${mine.length} handmade ${label} ${inHub ? "design" : "piece"}${mine.length === 1 ? "" : "s"} from ${inr(from)}, `
             + `made in Dighi, Pune and sent insured across India. Order on WhatsApp.`;
+    extra += ldTag(webPage("CollectionPage", canonical, title, desc, {"mainEntity": itemList(
+      mine.map(([code, o]) => [`${SITE_URL}/piece/${code.toLowerCase()}/`, nameOf(o, code)]))}));
     const first = mine.find(([, p]) => p.image);
     image = first ? pathUrl(first[1].image) : null;
   }
@@ -4004,7 +4023,10 @@ ${blurb ? `<p>${esc(blurb)}</p>` : ""}
 <p>Shipping is free across India on orders over ₹1,499 and takes 4–5 days, with cash on delivery on selected pieces. Order online, message us on WhatsApp, or visit the shop in Dighi.</p>
 <ul>${Object.keys(hubs).map(k => `<li><a href="/shop/${k}/">${esc(hubs[k].en)} (${esc(hubs[k].mr)})</a></li>`).join("")}${slugs.map(sl => `<li><a href="/shop/${sl}/">${esc(shelf(sl))}${shelfMr(sl) ? ` (${esc(shelfMr(sl))})` : ""}</a> — ${count(sl)} design${count(sl) === 1 ? "" : "s"} from ${inr(low(sl))}</li>`).join("")}
 <li><a href="/poth/">Mangalsutra length guide</a></li><li><a href="/pune/">Visit our shop in Pune</a></li></ul></div>`;
-    extra = ldTag(crumbs([["The Qala", SITE_URL + "/"], ["Shop", canonical]]));
+    extra = ldTag(crumbs([["The Qala", SITE_URL + "/"], ["Shop", canonical]]))
+          + ldTag(webPage("CollectionPage", canonical, title, desc, {"mainEntity": itemList([
+              ...Object.keys(hubs).map(k => [`${SITE_URL}/shop/${k}/`, hubs[k].en]),
+              ...slugs.map(sl => [`${SITE_URL}/shop/${sl}/`, shelf(sl)])])}));
   }
   else {
     hash = "#/" + want.page;
@@ -4013,6 +4035,8 @@ ${blurb ? `<p>${esc(blurb)}</p>` : ""}
     desc = PAGE_DESC[want.page] || desc;
     ssr = `<div class="wrap ssr"><h1>${esc(PAGE_NAMES[want.page])}</h1>${desc ? `<p>${esc(desc)}</p>` : ""}
 <p><a href="/shop/">Shop all jewellery →</a></p></div>`;
+    const kind = {story: "AboutPage", contact: "ContactPage"}[want.page] || "WebPage";
+    extra = ldTag(webPage(kind, canonical, PAGE_NAMES[want.page], desc));
   }
 
   const setMeta = (re, value) => { html = html.replace(re, (all, a, b) => a + attr(value) + b); };
