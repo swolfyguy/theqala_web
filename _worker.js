@@ -1439,9 +1439,20 @@ function courierSays(address, kept) {
      she wrote her lane differently, not that they will not go. It is reported
      with nomatch set so the card can say which kind of no it is, and so this
      rule can be softened later without hunting for where it lives. */
-  if (!m) return {verdict: "no", nomatch: true,
-                  why: "none of the lanes they list appear in this address",
-                  centre: (kept.centres[0] || {}).name || ""};
+  if (!m) {
+    /* 11 Dec 2026: most "No"s were this kind — 411044 lists just "NIGDI" for
+       the whole pincode, so an Akurdi or Pradhikaran address never matched,
+       though their Nigdi centre sits in Akurdi. When the pincode has a centre
+       and none of its lanes is marked no-delivery, say "likely" instead of a
+       flat no. It stays a "no" for anything that books automatically. */
+    const all = (kept.centres || []).flatMap(c => c.areas || []);
+    const likely = all.length > 0 && all.every(a => DELIVERS(a.d));
+    return {verdict: "no", nomatch: true, likely,
+            why: likely ? "they cover this pincode and mark no lane no-delivery; her lane is not on their short list"
+                        : "none of the lanes they list appear in this address",
+            centre: (kept.centres[0] || {}).name || "",
+            lanes: all.slice(0, 8).map(a => a.name).join(", ")};
+  }
   return DELIVERS(m.d)
     ? {verdict: "yes", why: "", area: m.area, centre: m.centre, on: m.on}
     : {verdict: "no", why: "that lane is marked no-delivery", area: m.area, centre: m.centre, on: m.on};

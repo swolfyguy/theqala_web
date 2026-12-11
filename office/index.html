@@ -266,6 +266,7 @@ input[type=search]{flex:1 1 200px;min-width:0;padding:9px 12px;border:1px solid 
   font-weight:700;white-space:nowrap;align-self:center;justify-self:start}
 .anj.yes{color:var(--gold)}
 .anj.no{color:var(--accent)}
+.anj.maybe{color:var(--confirmed);font-weight:600}
 .anj.na,.anj.dunno{color:var(--ink-2);opacity:.6;font-weight:600}
 @media (max-width:759px){
   /* On a phone the row has no columns, so this lands on its own line with
@@ -1527,6 +1528,7 @@ function anjaniCell(o){
   const tip = a.byhand ? "Set by hand in the order book"
                        : (a.verdict === "yes" ? `${a.area || ""} · ${a.centre || ""}` : (a.why || ""));
   if (a.verdict === "yes") return `<span class="anj yes" title="${esc(tip)}">Yes${hand}</span>`;
+  if (a.likely && !a.byhand) return `<span class="anj maybe" title="${esc(tip)}">Likely</span>`;
   return `<span class="anj no" title="${esc(tip)}">No${hand}</span>`;
 }
 
@@ -1545,6 +1547,11 @@ function anjaniNote(o){
   if (a.verdict === "yes")
     return `<div class="anjani yes">Shree Anjani delivers here —
       <b>${esc(lane(a.area))}</b>, through ${esc(a.centre || "")}.</div>`;
+  if (a.verdict === "no" && a.nomatch && a.likely)
+    return `<div class="anjani no">Probably Shree Anjani — they cover ${esc(o.pincode)} through
+      <b>${esc(a.centre || "")}</b> and mark none of its lanes no-delivery, but her lane is not on
+      their short list (${esc(lane(a.lanes || ""))}). Most likely fine; ring the branch if unsure,
+      then set it by hand.</div>`;
   if (a.verdict === "no" && a.nomatch)
     return `<div class="anjani no">No Shree Anjani — <b>none of the lanes they list</b>
       appear in this address${a.centre ? `, though they do cover ${esc(o.pincode)} through
