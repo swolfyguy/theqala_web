@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-10T19:42:04Z",
+ "generated": "2026-12-11T10:08:39Z",
  "version": 2,
  "hero": {
   "image": "photos/hero.jpg",
@@ -1761,7 +1761,7 @@
      "sizes": {
       "min": 24,
       "max": 36,
-      "qty": 2,
+      "qty": 0,
       "cod": true
      },
      "colors": {},
@@ -1787,7 +1787,7 @@
      "sizes": {
       "min": 24,
       "max": 36,
-      "qty": 2,
+      "qty": 0,
       "cod": true
      },
      "colors": {},
@@ -1813,7 +1813,7 @@
      "sizes": {
       "min": 24,
       "max": 36,
-      "qty": 2,
+      "qty": 0,
       "cod": true
      },
      "colors": {},
@@ -6714,7 +6714,7 @@
      "sizes": {
       "min": 24,
       "max": 36,
-      "qty": 1,
+      "qty": 0,
       "cod": true
      },
      "colors": {},
@@ -7467,7 +7467,7 @@
      "sizes": {
       "min": 24,
       "max": 36,
-      "qty": 1,
+      "qty": 0,
       "cod": true
      },
      "colors": {},
@@ -7525,7 +7525,7 @@
      "sizes": {
       "min": 24,
       "max": 36,
-      "qty": 1,
+      "qty": 0,
       "cod": true
      },
      "colors": {},

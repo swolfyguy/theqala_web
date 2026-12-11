@@ -22,6 +22,10 @@ on:
     branches: [main]
     paths:
       - "photos/**"
+      # a change to the builder itself (new sitemap entries, new wording in
+      # llms.txt) must reach the live files too — 11 Dec 2026
+      - "build_catalogue.py"
+      - ".github/workflows/catalogue.yml"
   workflow_dispatch:
 
 permissions:
@@ -69,6 +73,19 @@ jobs:
               same = old == new
           except Exception:
               same = False
+          # The sitemap and llms.txt count as changed when their words change —
+          # a new page, new wording — not when only the <lastmod> dates moved.
+          import re
+          def words(path, text):
+              text = text.replace("\r\n", "\n")
+              return re.sub(r"<lastmod>[^<]*</lastmod>", "", text) if path == "sitemap.xml" else text
+          for path in ("sitemap.xml", "llms.txt"):
+              try:
+                  if words(path, at_head(path)) != words(path, open(path, encoding="utf-8").read()):
+                      same = False
+                      print(path, "has new content")
+              except Exception:
+                  same = False
           lines = subprocess.run(["git", "status", "--porcelain"], capture_output=True, text=True).stdout.splitlines()
           quiet = {"photos/catalogue.json", "sitemap.xml", "llms.txt", "robots.txt"}
           others = [l[3:] for l in lines if l.strip() and l[3:].strip('"') not in quiet]
