@@ -1448,7 +1448,7 @@ function wire(){
       box.hidden = !now;
       el.classList.toggle("open", now);
       el.querySelector(".row").setAttribute("aria-expanded", String(now));
-      if (now && o && o.memo && memoAuto()) sayMemo(o.memo);
+      if (now && o && o.memo && memoAuto() && !/^order link/i.test(o.memo_by || "")) sayMemo(o.memo);
       else if (!now && "speechSynthesis" in window) window.speechSynthesis.cancel();
       if (now) { bindHear(el, ref); bindPics(el, ref); bindReseller(el, ref); bindActs(el, ref); bindFill(el, ref); bindPurge(el, ref); bindPay(el, ref); bindMemo(el, ref); bindAddress(el, ref); bindPieces(el, ref);
       bindPick(el, ref, ".p-poth", "poth", v => v ? v + " inches" : "poth not set");

@@ -3418,9 +3418,11 @@ async function chatOrder(request, env) {
     + "Please send us your address on WhatsApp instead."}, 500);
   if (!ref) return json({ok: false, why: "Something went wrong here. Please message us."}, 503);
 
-  /* Say on the order which link it came through, where the book shows the
-     shop's own notes. A note that will not save is no reason to fail her. */
-  if (o.link) {
+  /* Said on the order which link it came through, in the instruction box.
+     Switched off 12 Dec 2026: the instruction box is now read aloud when an
+     order opens, and only what the shop writes by hand belongs there.
+     Change false to true to bring it back. */
+  if (false && o.link) {
     const L = ORDER_LINKS[o.link];
     const memo = `Came through order link ${o.link}${L.who ? " (" + L.who + ")" : ""}`
       + ` — she was sent to WhatsApp ${L.wa.slice(0, 5)} ${L.wa.slice(5)}`;
