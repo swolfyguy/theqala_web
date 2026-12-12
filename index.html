@@ -1001,7 +1001,7 @@ body.on-piece .here{bottom:76px}
 .poth{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start;padding:8px 0 80px}
 @media (max-width:780px){.poth{grid-template-columns:1fr}}
 .poth .fig{position:sticky;top:96px;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:12px 8px 4px}
-@media (max-width:780px){.poth .fig{position:static;max-width:420px;width:100%;margin:0 auto}}
+@media (max-width:780px){.poth .fig{position:static;max-width:520px;width:100%;margin:0 auto}}
 .poth .fig svg{width:100%;height:auto;display:block}
 .poth .ctl{display:flex;flex-direction:column;gap:20px;min-width:0}
 .poth .lab{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);font-weight:700;margin-bottom:9px}
@@ -3626,8 +3626,12 @@ try {
    every height (13 px to the inch), so a taller woman's body is longer. Every
    length is drawn faintly; the chosen one in gold with its wati. */
 function phFigure(h, L){
-  const p = 13, W = 340, cx = 150, y0 = 70, k = h / 64, wk = Math.sqrt(k);
-  const H = Math.round(y0 + 21.5 * k * p);
+  /* 11 Dec 2026: a whole woman, head to toe, on the left — drawn to one scale
+     for every height, so a taller woman really is taller — with a box showing
+     the part enlarged on the right. */
+  const p = 13, W = 480, cx = 296, y0 = 70, k = h / 64, wk = Math.sqrt(k);
+  const FB = Math.round(y0 + 21.5 * (72 / 64) * p);          // where her feet stand
+  const H = FB + 14;
   const P = (x, y) => [+(cx + x * p * wk).toFixed(1), +(y0 + y * p).toFixed(1)];
   const outline = [[-2.0,-6],[-2.1,-2.4],[-2.3,-0.9],[-3.7,-0.1],[-6.4,0.85*k],[-6.9,2.7*k],[-5.7,5.4*k],
                    [-6.0,8.4*k],[-5.4,11.5*k],[-4.7,14.6*k],[-5.3,18*k],[-6.0,22.5*k]];
@@ -3659,9 +3663,9 @@ function phFigure(h, L){
   const marks = PH_LAND.filter(m => m.tag).map(m => {
     const y = (y0 + m.at * k * p).toFixed(1);
     return `<line x1="${cx - 5.6 * p * wk}" x2="${cx + 5.6 * p * wk}" y1="${y}" y2="${y}" style="stroke:var(--ink-2)" stroke-width=".7" stroke-dasharray="3 4" opacity=".55"/>
-      <text x="4" y="${(+y + 3.5).toFixed(1)}" style="fill:var(--ink-2)" font-size="10" font-weight="600">${m.tag}</text>`;
+      <text x="${(cx - 5.6 * p * wk - 6).toFixed(1)}" y="${(+y + 3.5).toFixed(1)}" text-anchor="end" style="fill:var(--ink-2)" font-size="10" font-weight="600">${m.tag}</text>`;
   }).join("");
-  const rx = 300;
+  const rx = 446;
   let ruler = `<line x1="${rx}" x2="${rx}" y1="${y0}" y2="${y0 + 20 * p}" style="stroke:var(--ink-2)" stroke-width="1"/>`;
   for (let i = 0; i <= 20; i++) {
     const y = y0 + i * p;
@@ -3669,9 +3673,48 @@ function phFigure(h, L){
     if (i % 2 === 0) ruler += `<text x="${rx + 11}" y="${y + 3.5}" style="fill:var(--ink-2)" font-size="9.5" font-variant-numeric="tabular-nums">${i}″</text>`;
   }
   const by = pick.B[1];
+
+  /* The whole figure, in inches of a 5′4″ woman (top of the head 0, feet 64),
+     stretched to her height. A saree to the floor rather than legs. */
+  const q = 4.6, fx = 62, top = FB - h * q;
+  const M = (x, y) => [+(fx + x * q * wk).toFixed(1), +(top + y * k * q).toFixed(1)];
+  const side = [[-1.35,8.7],[-1.45,10.3],[-3.3,11.2],[-6.2,11.9],[-6.6,13.8],[-6.0,16.5],[-5.9,19.5],
+                [-5.0,23],[-4.4,26],[-5.3,29.5],[-6.4,33],[-6.3,40],[-6.5,48],[-6.9,56],[-7.5,63.8]];
+  const arm  = [[-6.0,11.9],[-7.4,13.6],[-7.9,19],[-8.1,25],[-7.9,30.5],[-7.4,34.6],[-6.6,35],[-6.6,30],[-6.7,24],[-6.4,17.5],[-5.8,14]];
+  const Ls = side.map(([x, y]) => M(x, y)), Rs = side.map(([x, y]) => M(-x, y)).reverse();
+  const her = `M${Ls[0]}${segs(Ls)}L${Rs[0]}${segs(Rs)}Z`;
+  const armL = arm.map(([x, y]) => M(x, y)), armR = arm.map(([x, y]) => M(-x, y));
+  const limb = pts => `M${pts[0]}${segs(pts)}Z`;
+  const [hx, hy] = M(0, 4.6), [nx, ny] = M(0, 11);
+  const D2 = phSpot(L, h).at * k;                              // inches below the neck
+  const tip = M(0, 11 + D2 / k), sA = M(-1.7, 10.4), sB = M(1.7, 10.4);
+  const mini = (() => {
+    const f = v => v.toFixed(1), dy = tip[1] - sA[1];
+    return `M${sA[0]},${sA[1]}C${f(sA[0] - 0.4 * q)},${f(sA[1] + 0.6 * dy)} ${f(fx - 0.35 * dy)},${tip[1]} ${fx},${tip[1]}`
+         + `C${f(fx + 0.35 * dy)},${tip[1]} ${f(sB[0] + 0.4 * q)},${f(sB[1] + 0.6 * dy)} ${sB[0]},${sB[1]}`;
+  })();
+  const bx = 8.6 * q * wk, bTop = top + 10 * k * q, bBot = top + 31 * k * q;
+  const zoomTo = cx - 7.2 * p * wk;
+  const whole = `
+    <g aria-hidden="true">
+      <path d="${limb(armL)}" style="fill:var(--panel-2);stroke:var(--line-2)" stroke-width="1"/>
+      <path d="${limb(armR)}" style="fill:var(--panel-2);stroke:var(--line-2)" stroke-width="1"/>
+      <path d="${her}" style="fill:var(--panel-2);stroke:var(--line-2)" stroke-width="1.1"/>
+      <ellipse cx="${hx}" cy="${(hy - 0.5 * q * k).toFixed(1)}" rx="${(3.1 * q * wk).toFixed(1)}" ry="${(4.3 * q * k).toFixed(1)}" style="fill:var(--ink-2)" opacity=".38"/>
+      <ellipse cx="${hx}" cy="${(hy + 0.35 * q * k).toFixed(1)}" rx="${(2.55 * q * wk).toFixed(1)}" ry="${(3.6 * q * k).toFixed(1)}" style="fill:var(--panel-2);stroke:var(--line-2)" stroke-width="1"/>
+      <circle cx="${hx}" cy="${(hy - 0.4 * q * k).toFixed(1)}" r="1.1" style="fill:var(--accent)"/>
+      <path d="${mini}" fill="none" stroke="url(#phGold)" stroke-width="1.8"/>
+      <circle cx="${fx}" cy="${(tip[1] + 3).toFixed(1)}" r="2.6" fill="url(#phGold)"/>
+      <rect x="${(fx - bx).toFixed(1)}" y="${bTop.toFixed(1)}" width="${(2 * bx).toFixed(1)}" height="${(bBot - bTop).toFixed(1)}" rx="4"
+            fill="none" style="stroke:var(--ink-2)" stroke-width=".8" stroke-dasharray="3 3" opacity=".7"/>
+      <line x1="${(fx + bx).toFixed(1)}" y1="${bTop.toFixed(1)}" x2="${zoomTo.toFixed(1)}" y2="${y0 - 6 * p}" style="stroke:var(--ink-2)" stroke-width=".6" stroke-dasharray="2 3" opacity=".45"/>
+      <line x1="${(fx + bx).toFixed(1)}" y1="${bBot.toFixed(1)}" x2="${zoomTo.toFixed(1)}" y2="${y0 + 21 * k * p}" style="stroke:var(--ink-2)" stroke-width=".6" stroke-dasharray="2 3" opacity=".45"/>
+      <text x="${fx}" y="${FB + 11}" text-anchor="middle" style="fill:var(--ink-2)" font-size="10" font-weight="700">${ftin(h)}</text>
+    </g>`;
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="A ${L} inch poth on a ${ftin(h)} woman: ${phSpot(L, h).en}">
     <defs><linearGradient id="phGold" x1="0" x2="1" y1="0" y2="1">
       <stop offset="0" style="stop-color:var(--metal-a)"/><stop offset=".5" style="stop-color:var(--metal-b)"/><stop offset="1" style="stop-color:var(--metal-c)"/></linearGradient></defs>
+    ${whole}
     <path d="${body}" style="fill:var(--panel-2);stroke:var(--line-2)" stroke-width="1.2"/>
     ${marks}${faint}
     <path d="${pick.d}" fill="none" style="stroke:var(--bead-b)" stroke-width="4.2" stroke-linecap="round" stroke-dasharray="1.5 4"/>
@@ -3682,7 +3725,7 @@ function phFigure(h, L){
     <text x="${cx + 14}" y="${by + 16}" style="fill:var(--accent)" font-size="13" font-weight="700">${L}″</text>
     <text x="${rx - 4}" y="${y0 - 10}" text-anchor="middle" style="fill:var(--ink-2)" font-size="8.5" letter-spacing=".08em">FROM NECK</text>
     ${ruler}
-    <text x="${cx}" y="16" text-anchor="middle" style="fill:var(--ink-2)" font-size="11" font-weight="700" letter-spacing=".1em">HEIGHT ${ftin(h)}</text>
+    <text x="${W / 2}" y="16" text-anchor="middle" style="fill:var(--ink-2)" font-size="11" font-weight="700" letter-spacing=".1em">HEIGHT ${ftin(h)}</text>
   </svg>`;
 }
 

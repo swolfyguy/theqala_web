@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-11T17:19:02Z",
+ "generated": "2026-12-12T06:07:10Z",
  "version": 2,
  "hero": {
   "image": "photos/hero.jpg",
@@ -5055,7 +5055,7 @@
      "sizes": {
       "min": 34,
       "max": 40,
-      "qty": 1,
+      "qty": 0,
       "cod": true
      },
      "colors": {},
@@ -5112,7 +5112,7 @@
      "sizes": {
       "min": 34,
       "max": 40,
-      "qty": 1,
+      "qty": 0,
       "cod": true
      },
      "colors": {},
@@ -5141,7 +5141,7 @@
      "sizes": {
       "min": 34,
       "max": 40,
-      "qty": 1,
+      "qty": 0,
       "cod": true
      },
      "colors": {},

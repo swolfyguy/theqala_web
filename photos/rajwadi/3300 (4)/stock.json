@@ -1,1 +1,6 @@
-{"qty": 1, "min": 34, "max": 40, "cod": true}
+{
+  "qty": 0,
+  "cod": true,
+  "min": 34,
+  "max": 40
+}
