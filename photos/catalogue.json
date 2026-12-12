@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-12T16:17:34Z",
+ "generated": "2026-12-12T16:35:27Z",
  "version": 2,
  "hero": {
   "image": "photos/hero.jpg",
@@ -168,7 +168,7 @@
   {
    "slug": "double-wati-rajwadi-handmade",
    "cover": null,
-   "next": 99,
+   "next": 105,
    "products": [
     {
      "n": 69,
@@ -1585,6 +1585,176 @@
      "colors": {},
      "offer": null,
      "about": {}
+    },
+    {
+     "n": 99,
+     "code": "DOUBLE-WATI-RAJWADI-HANDMADE-99",
+     "folder": "photos/double-wati-rajwadi-handmade/1600 (27)",
+     "title": "Double Wati Mangalsutra — White Kundan Pentagon",
+     "price": 1600,
+     "band": {
+      "min": 1000,
+      "max": 2000
+     },
+     "images": [
+      "photos/double-wati-rajwadi-handmade/1600 (27)/1.jpg"
+     ],
+     "video": null,
+     "videoPoster": null,
+     "sizes": {
+      "min": 24,
+      "max": 36,
+      "qty": 1,
+      "cod": true
+     },
+     "colors": {},
+     "offer": null,
+     "about": {
+      "en": "A long chain of gold-tone beads and pearls with a pair of five-sided watis at the centre, filled with white kundan, topped with a green and a ruby stone, and finished with little gold ghungroo drops. The double wati is the classic Maharashtrian mangalsutra — the two watis are traditionally said to stand for the two families a marriage joins. Pick your length from 24 to 36 inches when you order.",
+      "mr": "मोती आणि सोनेरी मण्यांची लांब माळ, मध्यभागी पांढऱ्या कुंदनने भरलेल्या पंचकोनी दोन वाट्या, वर हिरवा आणि माणिक खडा, आणि खाली सोनेरी घुंगरांचे लटकन. दुहेरी वाटीचं मंगळसूत्र हे पारंपरिक महाराष्ट्रीयन मंगळसूत्र — दोन वाट्या म्हणजे लग्नाने जोडलेली दोन घरं, असं मानलं जातं. ऑर्डर करताना लांबी निवडा — 24 ते 36 इंच."
+     }
+    },
+    {
+     "n": 100,
+     "code": "DOUBLE-WATI-RAJWADI-HANDMADE-100",
+     "folder": "photos/double-wati-rajwadi-handmade/1600 (28)",
+     "title": "Double Wati Mangalsutra — Pink Oval with Kundan",
+     "price": 1600,
+     "band": {
+      "min": 1000,
+      "max": 2000
+     },
+     "images": [
+      "photos/double-wati-rajwadi-handmade/1600 (28)/1.jpg",
+      "photos/double-wati-rajwadi-handmade/1600 (28)/2.jpg"
+     ],
+     "video": null,
+     "videoPoster": null,
+     "sizes": {
+      "min": 24,
+      "max": 36,
+      "qty": 1,
+      "cod": true
+     },
+     "colors": {},
+     "offer": null,
+     "about": {
+      "en": "A long chain of gold-tone beads and pearls with a pair of oval watis at the centre — a pink stone in the middle, ringed with ruby and white kundan stones, and gold drops below. The double wati is the classic Maharashtrian mangalsutra — the two watis are traditionally said to stand for the two families a marriage joins. Pick your length from 24 to 36 inches when you order.",
+      "mr": "मोती आणि सोनेरी मण्यांची लांब माळ, मध्यभागी अंडाकृती दोन वाट्या — मधोमध गुलाबी खडा, भोवती माणिक आणि पांढरे कुंदन खडे, आणि खाली सोनेरी लटकन. दुहेरी वाटीचं मंगळसूत्र हे पारंपरिक महाराष्ट्रीयन मंगळसूत्र — दोन वाट्या म्हणजे लग्नाने जोडलेली दोन घरं, असं मानलं जातं. ऑर्डर करताना लांबी निवडा — 24 ते 36 इंच."
+     }
+    },
+    {
+     "n": 101,
+     "code": "DOUBLE-WATI-RAJWADI-HANDMADE-101",
+     "folder": "photos/double-wati-rajwadi-handmade/1600 (29)",
+     "title": "Double Wati Mangalsutra — Pink & Mint Oval",
+     "price": 1600,
+     "band": {
+      "min": 1000,
+      "max": 2000
+     },
+     "images": [
+      "photos/double-wati-rajwadi-handmade/1600 (29)/1.jpg"
+     ],
+     "video": null,
+     "videoPoster": null,
+     "sizes": {
+      "min": 24,
+      "max": 36,
+      "qty": 1,
+      "cod": true
+     },
+     "colors": {},
+     "offer": null,
+     "about": {
+      "en": "A long chain of gold-tone beads and pearls with a pair of oval watis at the centre — a pink stone in the middle, ringed with mint-green, pink and white kundan stones, and gold drops below. The double wati is the classic Maharashtrian mangalsutra — the two watis are traditionally said to stand for the two families a marriage joins. Pick your length from 24 to 36 inches when you order.",
+      "mr": "मोती आणि सोनेरी मण्यांची लांब माळ, मध्यभागी अंडाकृती दोन वाट्या — मधोमध गुलाबी खडा, भोवती फिकट हिरवे, गुलाबी आणि पांढरे कुंदन खडे, आणि खाली सोनेरी लटकन. दुहेरी वाटीचं मंगळसूत्र हे पारंपरिक महाराष्ट्रीयन मंगळसूत्र — दोन वाट्या म्हणजे लग्नाने जोडलेली दोन घरं, असं मानलं जातं. ऑर्डर करताना लांबी निवडा — 24 ते 36 इंच."
+     }
+    },
+    {
+     "n": 102,
+     "code": "DOUBLE-WATI-RAJWADI-HANDMADE-102",
+     "folder": "photos/double-wati-rajwadi-handmade/1600 (30)",
+     "title": "Double Wati Mangalsutra — Mint Teardrop",
+     "price": 1600,
+     "band": {
+      "min": 1000,
+      "max": 2000
+     },
+     "images": [
+      "photos/double-wati-rajwadi-handmade/1600 (30)/1.jpg"
+     ],
+     "video": null,
+     "videoPoster": null,
+     "sizes": {
+      "min": 24,
+      "max": 36,
+      "qty": 1,
+      "cod": true
+     },
+     "colors": {},
+     "offer": null,
+     "about": {
+      "en": "A long chain of gold-tone beads and pearls with a pair of teardrop watis at the centre, each with a mint-green stone framed in gold and sea-green stones, and gold ghungroo drops below. The double wati is the classic Maharashtrian mangalsutra — the two watis are traditionally said to stand for the two families a marriage joins. Pick your length from 24 to 36 inches when you order.",
+      "mr": "मोती आणि सोनेरी मण्यांची लांब माळ, मध्यभागी थेंबाच्या आकाराच्या दोन वाट्या — फिकट हिरवा खडा, भोवती सोनेरी नक्षी आणि हिरवट खडे, आणि खाली सोनेरी घुंगरांचे लटकन. दुहेरी वाटीचं मंगळसूत्र हे पारंपरिक महाराष्ट्रीयन मंगळसूत्र — दोन वाट्या म्हणजे लग्नाने जोडलेली दोन घरं, असं मानलं जातं. ऑर्डर करताना लांबी निवडा — 24 ते 36 इंच."
+     }
+    },
+    {
+     "n": 103,
+     "code": "DOUBLE-WATI-RAJWADI-HANDMADE-103",
+     "folder": "photos/double-wati-rajwadi-handmade/1600 (31)",
+     "title": "Double Wati Mangalsutra — Mint Teardrop with Ruby",
+     "price": 1600,
+     "band": {
+      "min": 1000,
+      "max": 2000
+     },
+     "images": [
+      "photos/double-wati-rajwadi-handmade/1600 (31)/1.jpg"
+     ],
+     "video": null,
+     "videoPoster": null,
+     "sizes": {
+      "min": 24,
+      "max": 36,
+      "qty": 1,
+      "cod": true
+     },
+     "colors": {},
+     "offer": null,
+     "about": {
+      "en": "A long chain of gold-tone beads and pearls with a pair of teardrop watis at the centre, each with a mint-green stone ringed with white kundan and set with ruby stones, and gold drops below. The double wati is the classic Maharashtrian mangalsutra — the two watis are traditionally said to stand for the two families a marriage joins. Pick your length from 24 to 36 inches when you order.",
+      "mr": "मोती आणि सोनेरी मण्यांची लांब माळ, मध्यभागी थेंबाच्या आकाराच्या दोन वाट्या — फिकट हिरवा खडा, भोवती पांढरे कुंदन आणि माणिक खडे, आणि खाली सोनेरी लटकन. दुहेरी वाटीचं मंगळसूत्र हे पारंपरिक महाराष्ट्रीयन मंगळसूत्र — दोन वाट्या म्हणजे लग्नाने जोडलेली दोन घरं, असं मानलं जातं. ऑर्डर करताना लांबी निवडा — 24 ते 36 इंच."
+     }
+    },
+    {
+     "n": 104,
+     "code": "DOUBLE-WATI-RAJWADI-HANDMADE-104",
+     "folder": "photos/double-wati-rajwadi-handmade/1600 (32)",
+     "title": "Double Wati Mangalsutra — Peach Teardrop",
+     "price": 1600,
+     "band": {
+      "min": 1000,
+      "max": 2000
+     },
+     "images": [
+      "photos/double-wati-rajwadi-handmade/1600 (32)/1.jpg",
+      "photos/double-wati-rajwadi-handmade/1600 (32)/2.jpg"
+     ],
+     "video": null,
+     "videoPoster": null,
+     "sizes": {
+      "min": 24,
+      "max": 36,
+      "qty": 1,
+      "cod": true
+     },
+     "colors": {},
+     "offer": null,
+     "about": {
+      "en": "A long chain of gold-tone beads and pearls with a pair of teardrop watis at the centre, each with a soft peach stone, ringed with pink and white kundan stones, and gold drops below. The double wati is the classic Maharashtrian mangalsutra — the two watis are traditionally said to stand for the two families a marriage joins. Pick your length from 24 to 36 inches when you order.",
+      "mr": "मोती आणि सोनेरी मण्यांची लांब माळ, मध्यभागी थेंबाच्या आकाराच्या दोन वाट्या — मऊ पीच रंगाचा खडा, भोवती गुलाबी आणि पांढरे कुंदन खडे, आणि खाली सोनेरी लटकन. दुहेरी वाटीचं मंगळसूत्र हे पारंपरिक महाराष्ट्रीयन मंगळसूत्र — दोन वाट्या म्हणजे लग्नाने जोडलेली दोन घरं, असं मानलं जातं. ऑर्डर करताना लांबी निवडा — 24 ते 36 इंच."
+     }
     },
     {
      "n": 18,
