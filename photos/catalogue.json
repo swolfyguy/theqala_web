@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-15T16:30:06Z",
+ "generated": "2026-12-15T16:30:34Z",
  "version": 2,
  "hero": {
   "image": "photos/hero.jpg",
@@ -4775,34 +4775,6 @@
      "about": {
       "en": "A long rani haar of gold-tone beads ending in a big round filigree pendant, with a pair of matching earrings. It sits low on the chest — for weddings, receptions and the big festival days.",
       "mr": "सोनेरी मण्यांचा लांब राणीहार, खाली मोठं गोल जाळीदार पेंडंट, सोबत जुळणारे कानातले. छातीपर्यंत खाली येणारा — लग्न, रिसेप्शन आणि मोठ्या सणांसाठी."
-     }
-    },
-    {
-     "n": 8,
-     "code": "RANI-HAAR-08",
-     "folder": "photos/rani-haar/2000 (4)",
-     "title": "Rani Haar — Diamond Pendant",
-     "price": 2000,
-     "band": {
-      "min": 2000,
-      "max": 3000
-     },
-     "images": [
-      "photos/rani-haar/2000 (4)/1.jpg"
-     ],
-     "video": null,
-     "videoPoster": null,
-     "sizes": {
-      "qty": 3,
-      "cod": true
-     },
-     "colors": {},
-     "offer": {
-      "pct": 40
-     },
-     "about": {
-      "en": "A long rani haar of gold-tone beads ending in a big diamond-shaped pendant, with a pair of matching earrings. It sits low on the chest — for weddings, receptions and the big festival days.",
-      "mr": "सोनेरी मण्यांचा लांब राणीहार, खाली मोठं चौकोनी (डायमंड आकाराचं) पेंडंट, सोबत जुळणारे कानातले. छातीपर्यंत खाली येणारा — लग्न, रिसेप्शन आणि मोठ्या सणांसाठी."
      }
     },
     {
