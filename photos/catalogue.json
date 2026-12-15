@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-15T16:29:19Z",
+ "generated": "2026-12-15T16:30:06Z",
  "version": 2,
  "hero": {
   "image": "photos/hero.jpg",
@@ -1283,31 +1283,6 @@
      }
     },
     {
-     "n": 66,
-     "code": "DOUBLE-WATI-RAJWADI-HANDMADE-66",
-     "folder": "photos/double-wati-rajwadi-handmade/1600 (6)",
-     "title": "",
-     "price": 1600,
-     "band": {
-      "min": 1000,
-      "max": 2000
-     },
-     "images": [
-      "photos/double-wati-rajwadi-handmade/1600 (6)/1.jpg"
-     ],
-     "video": null,
-     "videoPoster": null,
-     "sizes": {
-      "min": 24,
-      "max": 36,
-      "qty": 1,
-      "cod": true
-     },
-     "colors": {},
-     "offer": null,
-     "about": {}
-    },
-    {
      "n": 81,
      "code": "DOUBLE-WATI-RAJWADI-HANDMADE-81",
      "folder": "photos/double-wati-rajwadi-handmade/1600 (12)",
@@ -1319,31 +1294,6 @@
      },
      "images": [
       "photos/double-wati-rajwadi-handmade/1600 (12)/1.jpg"
-     ],
-     "video": null,
-     "videoPoster": null,
-     "sizes": {
-      "min": 24,
-      "max": 36,
-      "qty": 2,
-      "cod": true
-     },
-     "colors": {},
-     "offer": null,
-     "about": {}
-    },
-    {
-     "n": 82,
-     "code": "DOUBLE-WATI-RAJWADI-HANDMADE-82",
-     "folder": "photos/double-wati-rajwadi-handmade/1600 (13)",
-     "title": "",
-     "price": 1600,
-     "band": {
-      "min": 1000,
-      "max": 2000
-     },
-     "images": [
-      "photos/double-wati-rajwadi-handmade/1600 (13)/1.jpg"
      ],
      "video": null,
      "videoPoster": null,
