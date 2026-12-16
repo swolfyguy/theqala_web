@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-15T16:30:34Z",
+ "generated": "2026-12-16T07:26:45Z",
  "version": 2,
  "hero": {
   "image": "photos/hero.jpg",
@@ -1777,7 +1777,7 @@
      "sizes": {
       "min": 24,
       "max": 36,
-      "qty": 2,
+      "qty": 0,
       "cod": true
      },
      "colors": {},

@@ -3065,9 +3065,36 @@ function shop(params){
   </div>`;
 }
 
+/* A piece that has sold and gone (15 Dec 2026). Designs rarely come back, so
+   an old link — from Instagram, WhatsApp or Google — lands here instead of
+   "Page not found": a plain word that it has found its home, the newest pieces
+   from the same shelf (or the whole shop), and a way to ask for something like it. */
+function gonePiece(code){
+  const shelf = String(code || "").toLowerCase().replace(/-\d+$/, "");
+  const moved = {"damru-mangalsutra": "mangalsutra", "short-mangalsutra": "mangalsutra"}[shelf];
+  const pool = ITEMS.filter(x => x.cat === shelf).length ? ITEMS.filter(x => x.cat === shelf)
+             : moved && HUBS[moved] ? ITEMS.filter(x => HUBS[moved].cats.includes(x.cat)) : ITEMS;
+  const picks = byShelf(pool.slice().sort((a, b) => (b.n || 0) - (a.n || 0))).slice(0, 8);
+  const name = pool === ITEMS ? "jewellery" : (ITEMS.some(x => x.cat === shelf) ? catName(shelf).en : HUBS[moved].en);
+  const more = ITEMS.some(x => x.cat === shelf) ? "#/shop?c=" + encodeURIComponent(shelf)
+             : moved && HUBS[moved] ? hubHref(moved) : "#/shop";
+  const ask = waLink(`Namaskar The Qala 🙏 I saw ${String(code).toUpperCase()}, which has sold. Do you have something similar?`);
+  return `
+  <div class="wrap pagehead"><span class="mr" style="font-size:1.3rem;color:var(--accent)">विकला गेला</span>
+    <h1>This design has found its home</h1>
+    <p class="muted">${esc(String(code).toUpperCase())} has sold. Most of our pieces are made one or two at a time, and new designs
+      arrive every week — here are the newest ${esc(name.toLowerCase())} pieces.</p>
+    <p style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px">
+      <a class="btn" href="${more}">See all ${esc(name)}</a>
+      <a class="btn ghost" href="${ask}" target="_blank" rel="noopener">Ask for something similar</a></p>
+  </div>
+  <div class="wrap" style="padding:10px 0 80px"><div class="grid">${picks.map(card).join("")}</div></div>
+  ${reviewsSection()}`;
+}
+
 function piece(code){
   const it = byCode(code);
-  if (!it) return notFound();
+  if (!it) return ITEMS.length ? gonePiece(code) : notFound();
   const also = byShelf(ITEMS.filter(x => x.cat === it.cat && x.code !== it.code)).slice(0, 4);
   return `
   <div class="wrap" style="padding-top:22px"><a class="linkbtn" href="#/shop?c=${it.cat}">← Back to ${esc(it.catEn)}</a></div>
