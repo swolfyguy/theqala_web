@@ -248,6 +248,7 @@ export default {
       if (path === "/api/me" || path.startsWith("/api/me/"))      return meApi(request, env, path);
       if (path === "/api/track"     && request.method === "POST") return trackApi(request, env);
       if (path === "/api/coupon"    && request.method === "GET")  return couponCheck(request, env, url);
+      if (path === "/api/feed.csv"  && (request.method === "GET" || request.method === "HEAD")) return productFeed(env);
       /* The coupon book's API. Not /office/coupons: trailing slashes are
          stripped above, so that would be the page of that name. */
       if (path === "/office/coupon-book")                         return couponBook(request, env);
@@ -3851,6 +3852,54 @@ function shelfNames(html) {
   let m;
   while ((m = re.exec(block))) out[m[1]] = m[2];
   return out;
+}
+
+/* ---------------------------------------------------------------------------
+   The product feed (17 Dec 2026) — https://theqalashree.com/api/feed.csv
+
+   One row per piece that can be bought right now, read live from the
+   catalogue and the order book, for Meta's catalogue (Commerce Manager →
+   Data sources → Data feed → scheduled, every hour) and, if wanted, Google
+   Merchant Center. A sold or deleted piece simply stops being a row, so an ad
+   can never show a design that is gone. The columns are the ones both of them
+   read. custom_label_0 is the shelf, custom_label_1 the group (mangalsutra or
+   not) and custom_label_2 the price band — what the ad product sets filter on.
+--------------------------------------------------------------------------- */
+async function productFeed(env) {
+  const [made, taken] = await Promise.all([howManyMade(env), takenNow(env)]);
+  let html = "";
+  try { const r = await env.ASSETS.fetch(new Request(SITE_URL + "/")); if (r.ok) html = await r.text(); } catch (e) {}
+  const names = shelfNames(html), hubs = HUBS_OF(html);
+  const shelf = slug => names[slug] || titleish(slug);
+  const q = v => '"' + String(v == null ? "" : v).replace(/\s+/g, " ").trim().replace(/"/g, '""') + '"';
+  const cols = ["id", "title", "description", "availability", "condition", "price", "sale_price", "link", "image_link",
+                "additional_image_link", "brand", "google_product_category", "product_type",
+                "custom_label_0", "custom_label_1", "custom_label_2"];
+  const rows = [cols.join(",")];
+  for (const [code, p] of Object.entries(PIECE_OF)) {
+    const left = Math.max(0, (made[code] || 0) - (taken[code] || 0));
+    if (!left || !p.image) continue;
+    const live = offerLive(p.offer), now = live ? offPrice(p.price, p.offer.pct) : p.price;
+    const name = p.title || shelf(p.cat) + " " + String(p.n).padStart(2, "0");
+    const hub = hubFor(hubs, p.cat);
+    const band = now >= 2500 ? "premium" : now >= 1200 ? "mid" : "entry";
+    const desc = (p.about || `${name} — handmade ${shelf(p.cat).toLowerCase()} from The Qala, Dighi, Pune.`)
+               + " Imitation jewellery, not real gold or silver. Sent insured across India.";
+    rows.push([
+      q(code), q(name.slice(0, 150)), q(desc.slice(0, 4900)), q("in stock"), q("new"),
+      q(p.price + ".00 INR"), q(live ? now + ".00 INR" : ""),
+      q(`${SITE_URL}/piece/${code.toLowerCase()}/`), q(pathUrl(p.image)),
+      q((p.images || []).slice(1, 6).map(pathUrl).join(",")),
+      q("The Qala"),
+      q(p.cat === "nath" ? "Apparel & Accessories > Jewelry" : "Apparel & Accessories > Jewelry > Necklaces"),
+      q((hub ? hubs[hub].en + " > " : "") + shelf(p.cat)),
+      q(p.cat), q(hub || p.cat), q(band)
+    ].join(","));
+  }
+  return new Response(rows.join("\n") + "\n", {headers: {
+    "content-type": "text/csv; charset=utf-8",
+    "cache-control": "public, max-age=900"
+  }});
 }
 
 async function realPage(url, path, env) {
