@@ -2083,7 +2083,10 @@ function bandLabel(b){ return b.min === 0 ? "Under " + rupees(b.max) : rupees(b.
 
 async function loadCatalogue(){
   try {
-    const res = await fetch("photos/catalogue.json", {cache:"no-cache"});
+    /* A real page (/piece/…, /shop/…) says which catalogue it was made from;
+       asking for that one by name gets past any cache still holding an older
+       copy — Google's renderer in particular (17 Dec 2026). */
+    const res = await fetch("photos/catalogue.json" + (window.__CATV ? "?v=" + encodeURIComponent(window.__CATV) : ""), {cache:"no-cache"});
     if (!res.ok) throw new Error("HTTP " + res.status);
     CATALOGUE = await res.json();
     LOAD_STATE = "ok";

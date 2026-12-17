@@ -660,6 +660,11 @@ async function takenNow(env) {
    catalogue the site already publishes, so there is nothing extra to keep in
    step. Held briefly in memory because it only changes on a deploy. */
 let MADE = null, MADE_AT = 0;
+/* The catalogue's own "generated" stamp, handed to every real page so its
+   script asks for exactly that catalogue (17 Dec 2026): Google's renderer keeps
+   old copies of catalogue.json for days, so a piece added since showed as
+   "That piece has gone" and was marked a soft 404. */
+let CAT_GEN = "";
 
 async function howManyMade(env) {
   if (MADE && Date.now() - MADE_AT < 300e3) return MADE;
@@ -673,6 +678,7 @@ async function howManyMade(env) {
     const res = await env.ASSETS.fetch(new Request("https://qala.local/photos/catalogue.json"));
     if (res.ok) {
       const cat = await res.json();
+      CAT_GEN = String(cat.generated || "");
       for (const c of cat.categories || [])
         for (const p of c.products || []) {
           const n = p.sizes && p.sizes.qty;
@@ -4104,7 +4110,7 @@ ${blurb ? `<p>${esc(blurb)}</p>` : ""}
   const setMeta = (re, value) => { html = html.replace(re, (all, a, b) => a + attr(value) + b); };
   /* The first thing the page does: become /#/piece/CODE again, so the shop's
      own router, its relative links and Tag Manager all see the usual address. */
-  const jump = `<script>(function(){var h=${JSON.stringify(hash)};`
+  const jump = `<script>window.__CATV=${JSON.stringify(CAT_GEN)};(function(){var h=${JSON.stringify(hash)};`
     + `try{history.replaceState(null,"","/"+location.search+h)}catch(e){location.replace("/"+location.search+h)}})();</script>`;
   html = html.replace(/<meta name="viewport"[^>]*>/, tag => tag + "\n" + jump);
   html = html.replace(/<title>[^<]*<\/title>/, `<title>${attr(title)}</title>`);
