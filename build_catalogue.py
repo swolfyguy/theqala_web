@@ -948,9 +948,9 @@ def write_llms_txt(categories, total_products):
         "## Ordering",
         "",
         "- Orders are placed on WhatsApp, not through an online checkout.",
-        "- Payment: online by UPI, bank transfer or a payment link, cash at "
-        "the shop in Dighi, or cash on delivery on pieces marked for it "
-        "(an extra courier charge applies).",
+        "- Payment: online by UPI, bank transfer or a payment link, or cash "
+        "at the shop in Dighi. No cash on delivery. Any piece can be ordered "
+        "on WhatsApp, and seen live on a WhatsApp video call before paying.",
         "- Shipping: free insured shipping over the shop's free-shipping "
         "threshold, a flat fee below it. Ready pieces dispatch within two "
         "working days; made-to-order pieces take five to seven days. "
@@ -966,7 +966,7 @@ def write_llms_txt(categories, total_products):
         "",
         "## Policies",
         "",
-        f"- Shipping & cash on delivery: {SITE}/shipping/",
+        f"- Shipping & payment: {SITE}/shipping/",
         f"- Returns & damage: {SITE}/returns/",
         f"- Refunds & cancellation: {SITE}/refunds/",
         f"- Terms & conditions: {SITE}/terms/",

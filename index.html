@@ -76,7 +76,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   "telephone": "+91-90112-40352",
   "priceRange": "₹₹",
   "currenciesAccepted": "INR",
-  "paymentAccepted": "Cash, UPI, Cash on delivery",
+  "paymentAccepted": "Cash, UPI",
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "Crystal Cube, Flat 5, Lane No. 2, Ambedkar Wasti, Vijay Nagar",
@@ -1812,7 +1812,7 @@ const INSTA = [
    ticked unless you tick it. COD_ON is the master switch above that — set it
    to false and cash on delivery disappears from the whole site whatever the
    pieces say. */
-const COD_ON = true;
+const COD_ON = false;   /* off since 20 Dec 2026: order on WhatsApp or see it on a video call instead */
 const COD_EXTRA = 200;
 /* Delivery outside Maharashtra: ₹100 more (29 Nov 2026), on top of shipping and
    even when shipping is free. The same rule is in _worker.js, which works the
@@ -1833,7 +1833,7 @@ const PAY = [
   {id:"shop",   t:"Cash at the shop", d:"Pay and collect at Dighi \u2014 no shipping to pay"},
   {id:"cod",    t:"Cash on delivery", d:"\u20b9" + 200 + " extra, paid to the courier at your door",
                 offd:"Not on this piece \u2014 please pay online or at the shop"}
-];
+].filter(x => COD_ON || x.id !== "cod");
 
 /* The live address, used to build the links inside every WhatsApp order.
    Now that it is set, an order sent while you are previewing on localhost
@@ -2209,6 +2209,10 @@ const askPieceText = it => `Namaskar The Qala 🙏\n${soldOut(it) ? "I would lik
   + `${titleOf(it)} (${it.code}) — ${priceOf(it)}\n${pieceLink(it)}`;
 const askOrderText = lines => `Namaskar The Qala 🙏\nI have a question before I order:\n`
   + lines.map(l => `• ${titleOf(l.it)}${l.color ? " — " + l.color : ""} (${l.it.code}) — ${priceOf(l.it)}${l.qty > 1 ? " × " + l.qty : ""}\n  ${pieceLink(l.it)}`).join("\n");
+const orderPieceText = it => `Namaskar The Qala 🙏\nI would like to order this piece:\n`
+  + `${titleOf(it)} (${it.code}) — ${priceOf(it)}\n${pieceLink(it)}`;
+const videoPieceText = it => `Namaskar The Qala 🙏\nCan I see this piece on a video call before I order?\n`
+  + `${titleOf(it)} (${it.code}) — ${priceOf(it)}\n${pieceLink(it)}`;
 const ASK_GENERAL = "Namaskar The Qala 🙏 I have a question about a piece.";
 const mediaCount = it => it.images.length + (it.video ? 1 : 0);
 
@@ -2646,7 +2650,7 @@ function offerNudge(of){
   return `<a class="offernudge" href="#/shop">
     Add <b>${of.need} more piece</b> and get ${rupees(OFFER.per)} off + free shipping \u2192</a>`;
 }
-const payName = id => (PAY.find(x => x.id === id) || PAY[0]).t;
+const payName = id => id === "cod" ? "Cash on delivery" : (PAY.find(x => x.id === id) || PAY[0]).t;
 /* Online is always ticked to begin with (11 Dec 2026 — the shop wants online
    payments first); she can still choose the shop or COD. Before, the form
    remembered her last choice, so anyone who once chose COD got COD again. */
@@ -3142,8 +3146,9 @@ function piece(code){
         ${soldOut(it) ? "" : `<a class="btn" id="orderBtn" href="#/order?p=${encodeURIComponent(it.code)}&q=1${it.colors && Object.keys(it.colors).length ? "&c=" + encodeURIComponent((it.colors[it.images[0].split("/").pop()]) || "") : ""}">Order now</a>`}
       </div>
       ${soldOut(it) ? "" : `<div style="margin-top:12px"><button class="btn ghost wide" id="addBtn">Add to bag</button></div>`}
-      <div style="margin-top:12px"><a class="btn wa wide" href="${waLink(askPieceText(it))}" target="_blank" rel="noopener">${WA_ICON_BTN} ${
-        soldOut(it) ? "Ask on WhatsApp for one like this" : "Ask about this piece on WhatsApp"}</a></div>
+      ${soldOut(it) ? `<div style="margin-top:12px"><a class="btn wa wide" href="${waLink(askPieceText(it))}" target="_blank" rel="noopener">${WA_ICON_BTN} Ask on WhatsApp for one like this</a></div>`
+      : `<div style="margin-top:12px"><a class="btn wa wide" data-wa-order href="${waLink(orderPieceText(it))}" target="_blank" rel="noopener">${WA_ICON_BTN} Order on WhatsApp</a></div>
+      <div style="margin-top:10px"><a class="btn ghost wide" href="${waLink(videoPieceText(it))}" target="_blank" rel="noopener">📹 See it live on a video call</a></div>`}
       <p class="muted" style="margin:14px 0 0;max-width:52ch;font-size:.92rem">Send us this reference and we will confirm the weight, sizing and the dispatch date in the chat — usually within the hour on a working day.</p>
       ${it.about && (it.about.en || it.about.mr) ? `<div class="about">
         ${it.about.en ? `<p>${esc(it.about.en)}</p>` : ""}
@@ -3155,9 +3160,9 @@ function piece(code){
         <h4>How you can pay</h4>
         <ul>
           ${PAY.map(x => `<li><b>${esc(x.t)}</b><span>${esc(x.d)}</span></li>`).join("")}
+          <li><b>Order on WhatsApp</b><span>Send us this piece and we take your order and address in the chat</span></li>
+          <li><b>Video call</b><span>See the piece live on WhatsApp before you pay</span></li>
         </ul>
-        <p>Want to see it moving before you decide? Ask for a video call on WhatsApp and we will
-           hold the piece up for you.</p>
       </div>
 
       <dl class="spec">
@@ -3906,7 +3911,7 @@ const PAGES = {
       <li>Take it off for a shower, a swim, and the kitchen.</li>
     </ul>
     <p style="margin-top:20px">We re-polish any piece bought from us once, free, in the first year. Post it to us or drop it at the Dighi address.</p>`),
-  shipping: () => page("पाठवणी","Shipping & COD",`
+  shipping: () => page("पाठवणी","Shipping & payment",`
     <p><b>Free insured shipping</b> on every order over ${rupees(SHIP_FREE_OVER)}. Below that it is a flat ₹79. Delivery outside Maharashtra costs ${rupees(OUT_STATE_FEE)} more.</p>
     ${OFFER.on ? `<p><b>Buy more, save more.</b> Any 2 pieces in one order: ${rupees(OFFER.per)} off. 3 pieces:
        ${rupees(2 * OFFER.per)} off — and ${rupees(OFFER.per)} more for every piece after that, from any collection.
@@ -3921,7 +3926,7 @@ const PAGES = {
       <li><b>Cash at the shop</b> — pay and collect at Dighi. Nothing extra, and no shipping either.</li>
       ${ITEMS.some(codOk)
         ? `<li><b>Cash on delivery</b> — on selected pieces, ${rupees(COD_EXTRA)} extra on the order. The courier charges us for carrying cash, and that is what it costs. Each piece says on its own page whether it can go this way.</li>`
-        : `<li><b>Cash on delivery</b> — not available at the moment. We will say here when it is back.</li>`}
+        : `<li><b>Order on WhatsApp</b> — send us the piece and we take your order in the chat. Want to see it first? Ask for a <b>video call</b> and we show you the piece live before you pay.</li>`}
     </ul>
     <p style="margin-top:20px">There is no card form on this site. Send us the reference, we confirm the exact price, and the rest happens in the chat.</p>
     <p><b>The shop:</b> Dighi, Pune. Open ${HOURS}. ${CLOSED}.</p>`),
@@ -3954,8 +3959,8 @@ const PAGES = {
     ${H}Prices</h3>
     <p>Prices are in Indian rupees${LEGAL.gst ? ` and include GST (GSTIN ${LEGAL.gst})` : ""}.
        Shipping is free over ${rupees(SHIP_FREE_OVER)} and ${rupees(SHIP_FLAT)} below that; outside Maharashtra add ${rupees(OUT_STATE_FEE)}.
-       Cash on delivery, where it is offered on a piece, costs ${rupees(COD_EXTRA)} extra,
-       which is what the courier charges us for carrying cash.</p>
+       ${COD_ON ? `Cash on delivery, where it is offered on a piece, costs ${rupees(COD_EXTRA)} extra,
+       which is what the courier charges us for carrying cash.` : ""}</p>
     <p>We may change a price at any time, but never on an order already placed. If a piece
        is listed at a price that is obviously wrong — a typing slip on our side — we will
        tell you before taking any money, and you may cancel.</p>
@@ -4165,7 +4170,7 @@ const PAGE_TITLES = {
   story:    "Our story",
   poth:     "Mangalsutra length guide — which poth length suits your height",
   care:     "Care & polish",
-  shipping: "Shipping & cash on delivery",
+  shipping: "Shipping & payment",
   returns:  "Returns & damage",
   terms:    "Terms & conditions",
   privacy:  "Privacy policy",
@@ -5278,7 +5283,7 @@ function paidView(){
         ? "You came away before the payment finished."
         : "The payment did not go through."} Nothing has been charged. Your order is
         written down under that code — message us and we will finish it in the chat,
-        or pay cash on delivery instead.</p>
+        or order on WhatsApp instead.</p>
       <a class="btn wa" style="margin-top:20px" href="${wa}" target="_blank" rel="noopener">
         Message us on WhatsApp</a>
       <div style="margin-top:26px"><a class="linkbtn" href="#/shop">Back to the shop</a></div>

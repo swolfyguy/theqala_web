@@ -21,14 +21,14 @@ Each piece also has its own page at https://theqalashree.com/piece/<product-code
 ## Ordering
 
 - Orders are placed on WhatsApp, not through an online checkout.
-- Payment: online by UPI, bank transfer or a payment link, cash at the shop in Dighi, or cash on delivery on pieces marked for it (an extra courier charge applies).
+- Payment: online by UPI, bank transfer or a payment link, or cash at the shop in Dighi. No cash on delivery. Any piece can be ordered on WhatsApp, and seen live on a WhatsApp video call before paying.
 - Shipping: free insured shipping over the shop's free-shipping threshold, a flat fee below it. Ready pieces dispatch within two working days; made-to-order pieces take five to seven days. Delivery is two days across most of Maharashtra, three to five days elsewhere in India.
 - Returns: a damaged, wrong or defective piece is replaced or refunded, provided an unbroken unboxing video is sent on WhatsApp with the order reference within 48 hours of delivery. Pieces are not accepted back simply because a buyer changed their mind, since each is checked, polished and packed by hand before it ships.
 - Cancellations: an order can be cancelled for any reason any time before it is handed to the courier.
 
 ## Policies
 
-- Shipping & cash on delivery: https://theqalashree.com/shipping/
+- Shipping & payment: https://theqalashree.com/shipping/
 - Returns & damage: https://theqalashree.com/returns/
 - Refunds & cancellation: https://theqalashree.com/refunds/
 - Terms & conditions: https://theqalashree.com/terms/

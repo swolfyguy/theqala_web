@@ -476,9 +476,11 @@ async function takeOrderNow(request, env) {
     /* The page only offers cash on delivery on pieces that allow it. This is
        the check that decides, because a page can be worked around and the
        courier's charge is real either way. */
-    if (o.pay === "cod" && !(await codAllowed(env, o.items)))
+    /* 20 Dec 2026: no cash on delivery from the site any more (the page no
+       longer offers it). Staff can still record one by hand in the office. */
+    if (o.pay === "cod")
       return json({ok: false, stored: false,
-                   why: "That piece cannot be sent cash on delivery."}, 400);
+                   why: "Cash on delivery is not offered. Please pay online, or order on WhatsApp."}, 400);
 
     /* The page only offers the colours a piece actually has photographs of.
        Checked here for the same reason as cash on delivery above: a page can
@@ -3751,7 +3753,7 @@ const PAGE_NAMES = {
   contact:  "Contact us",
   story:    "Our story",
   care:     "Care & polish",
-  shipping: "Shipping & cash on delivery",
+  shipping: "Shipping & payment",
   returns:  "Returns & damage",
   terms:    "Terms & conditions",
   privacy:  "Privacy policy",
@@ -4088,7 +4090,7 @@ ${blurb ? `<p>${esc(blurb)}</p>` : ""}
     ssr = `<div class="wrap ssr"><nav class="ssr-crumbs"><a href="/">The Qala</a> › Shop</nav>
 <h1>Shop all jewellery</h1>
 <p>${all.length} handmade designs, every one made in our workshop in Dighi, Pune and photographed in the shop. Mangalsutras are the heart of it — Rajwadi long mangalsutras, Victorian designs and the traditional single and double wati — alongside Maharashtrian naths, rani haar, necklaces and saaj. Every design shows its price.</p>
-<p>Shipping is free across India on orders over ₹1,499 and takes 4–5 days, with cash on delivery on selected pieces. Order online, message us on WhatsApp, or visit the shop in Dighi.</p>
+<p>Shipping is free across India on orders over ₹1,499 and takes 4–5 days. Order online, order on WhatsApp (we can show you any piece on a video call first), or visit the shop in Dighi.</p>
 <ul>${Object.keys(hubs).map(k => `<li><a href="/shop/${k}/">${esc(hubs[k].en)} (${esc(hubs[k].mr)})</a></li>`).join("")}${slugs.map(sl => `<li><a href="/shop/${sl}/">${esc(shelf(sl))}${shelfMr(sl) ? ` (${esc(shelfMr(sl))})` : ""}</a> — ${count(sl)} design${count(sl) === 1 ? "" : "s"} from ${inr(low(sl))}</li>`).join("")}
 <li><a href="/poth/">Mangalsutra length guide</a></li><li><a href="/pune/">Visit our shop in Pune</a></li></ul></div>`;
     extra = ldTag(crumbs([["The Qala", SITE_URL + "/"], ["Shop", canonical]]))

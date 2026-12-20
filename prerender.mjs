@@ -113,13 +113,13 @@ const catName = slug => CAT_NAMES[slug] || {en: titleish(slug), blurb: ""};
 const POLICY_META = {
   terms:    "Terms and conditions for ordering from The Qala, Dighi, Pune.",
   privacy:  "How The Qala collects and uses your information when you order.",
-  shipping: "Shipping costs, dispatch times and how to pay — online, cash at the shop, or cash on delivery — at The Qala.",
+  shipping: "Shipping costs, dispatch times and how to pay — online or cash at the shop, or order on WhatsApp with a video call first — at The Qala.",
   returns:  "The Qala's policy on damaged, wrong or unwanted pieces, and how to raise it.",
   refunds:  "How and when The Qala refunds a cancelled or undelivered order.",
 };
 const PAGE_TITLES = {
   terms: "Terms & conditions", privacy: "Privacy policy",
-  shipping: "Shipping & cash on delivery", returns: "Returns & damage",
+  shipping: "Shipping & payment", returns: "Returns & damage",
   refunds: "Refunds & cancellation",
 };
 
@@ -134,7 +134,7 @@ const FAQS = {
     ["Is shipping free?", "Free insured shipping on every order over the shop's free-shipping threshold. Below that it is a flat fee."],
     ["How long does dispatch take?", "Ready pieces leave Pune within two working days. Anything fitted or polished to order takes five to seven days."],
     ["How long does delivery take?", "Two days across most of Maharashtra, three to five days elsewhere in India. Every parcel is insured and tracked, with the tracking link sent on WhatsApp."],
-    ["How can I pay?", "Online by UPI, bank transfer or a payment link, in cash at the shop in Dighi, or cash on delivery on pieces marked for it (an extra courier charge applies)."],
+    ["How can I pay?", "Online by UPI, bank transfer or a payment link, or in cash at the shop in Dighi. We do not offer cash on delivery. You can order any piece on WhatsApp, and ask for a video call to see it live before you pay."],
   ],
   returns: [
     ["What if my order arrives damaged?", "The Qala replaces or refunds it, provided you send an unbroken opening video — recorded from before the tape is cut until the piece is fully out of the box, in one take — on WhatsApp with your order reference within 48 hours of delivery."],
