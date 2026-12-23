@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T04:35:18Z",
+ "generated": "2026-12-23T04:38:45Z",
  "version": 2,
  "hero": {
   "image": "photos/hero.jpg",
@@ -491,62 +491,6 @@
      "about": {
       "en": "A two-line mangalsutra: black beads at the back, rows of gold-tone beads at the front, and a pair of round kundan-style watis set with pink and white stones at the centre. The double wati is the classic Maharashtrian mangalsutra — the two watis are traditionally said to stand for the two families a marriage joins. Light enough for every day, and right for a puja or a wedding too. Pick your length from 24 to 30 inches when you order.",
       "mr": "दोन सरींचं मंगळसूत्र — मागे काळे मणी, पुढे सोनेरी मण्यांच्या सरी आणि मध्यभागी गुलाबी आणि पांढऱ्या खड्यांनी सजवलेल्या दोन गोल कुंदन वाट्या. दुहेरी वाटीचं मंगळसूत्र हे पारंपरिक महाराष्ट्रीयन मंगळसूत्र — दोन वाट्या म्हणजे लग्नाने जोडलेली दोन घरं, असं मानलं जातं. रोज घालायला हलकं, आणि पूजा-लग्नसमारंभालाही शोभून दिसणारं. ऑर्डर करताना लांबी निवडा — 24 ते 30 इंच."
-     }
-    },
-    {
-     "n": 38,
-     "code": "DOUBLE-WATI-RAJWADI-HANDMADE-38",
-     "folder": "photos/double-wati-rajwadi-handmade/1400 (17)",
-     "title": "Double Wati Mangalsutra — Pink Kundan",
-     "price": 1400,
-     "band": {
-      "min": 1000,
-      "max": 2000
-     },
-     "images": [
-      "photos/double-wati-rajwadi-handmade/1400 (17)/1.jpg"
-     ],
-     "video": null,
-     "videoPoster": null,
-     "sizes": {
-      "min": 24,
-      "max": 30,
-      "qty": 3,
-      "cod": true
-     },
-     "colors": {},
-     "offer": null,
-     "about": {
-      "en": "A two-line mangalsutra: black beads at the back, rows of gold-tone beads at the front, and a pair of round kundan-style watis set with pink stones at the centre. The double wati is the classic Maharashtrian mangalsutra — the two watis are traditionally said to stand for the two families a marriage joins. Light enough for every day, and right for a puja or a wedding too. Pick your length from 24 to 30 inches when you order.",
-      "mr": "दोन सरींचं मंगळसूत्र — मागे काळे मणी, पुढे सोनेरी मण्यांच्या सरी आणि मध्यभागी गुलाबी खड्यांनी सजवलेल्या दोन गोल कुंदन वाट्या. दुहेरी वाटीचं मंगळसूत्र हे पारंपरिक महाराष्ट्रीयन मंगळसूत्र — दोन वाट्या म्हणजे लग्नाने जोडलेली दोन घरं, असं मानलं जातं. रोज घालायला हलकं, आणि पूजा-लग्नसमारंभालाही शोभून दिसणारं. ऑर्डर करताना लांबी निवडा — 24 ते 30 इंच."
-     }
-    },
-    {
-     "n": 39,
-     "code": "DOUBLE-WATI-RAJWADI-HANDMADE-39",
-     "folder": "photos/double-wati-rajwadi-handmade/1400 (18)",
-     "title": "Double Wati Mangalsutra — White Star",
-     "price": 1400,
-     "band": {
-      "min": 1000,
-      "max": 2000
-     },
-     "images": [
-      "photos/double-wati-rajwadi-handmade/1400 (18)/1.jpg"
-     ],
-     "video": null,
-     "videoPoster": null,
-     "sizes": {
-      "min": 24,
-      "max": 30,
-      "qty": 1,
-      "cod": true
-     },
-     "colors": {},
-     "offer": null,
-     "about": {
-      "en": "A two-line mangalsutra: black beads at the back, rows of gold-tone beads at the front, and a pair of star-shaped watis set with white stones at the centre. The double wati is the classic Maharashtrian mangalsutra — the two watis are traditionally said to stand for the two families a marriage joins. Light enough for every day, and right for a puja or a wedding too. Pick your length from 24 to 30 inches when you order.",
-      "mr": "दोन सरींचं मंगळसूत्र — मागे काळे मणी, पुढे सोनेरी मण्यांच्या सरी आणि मध्यभागी पांढऱ्या खड्यांच्या दोन चांदणीच्या आकाराच्या वाट्या. दुहेरी वाटीचं मंगळसूत्र हे पारंपरिक महाराष्ट्रीयन मंगळसूत्र — दोन वाट्या म्हणजे लग्नाने जोडलेली दोन घरं, असं मानलं जातं. रोज घालायला हलकं, आणि पूजा-लग्नसमारंभालाही शोभून दिसणारं. ऑर्डर करताना लांबी निवडा — 24 ते 30 इंच."
      }
     },
     {
@@ -4046,32 +3990,6 @@
      }
     },
     {
-     "n": 42,
-     "code": "NECKLACE-42",
-     "folder": "photos/necklace/750 (2)",
-     "title": "Two-Line Gold Bead Necklace with Jhumkas",
-     "price": 750,
-     "band": {
-      "min": 0,
-      "max": 1000
-     },
-     "images": [
-      "photos/necklace/750 (2)/1.jpg"
-     ],
-     "video": null,
-     "videoPoster": null,
-     "sizes": {
-      "qty": 2,
-      "cod": true
-     },
-     "colors": {},
-     "offer": null,
-     "about": {
-      "en": "Two rows of gold-tone beads on an adjustable dori, with a pair of small matching jhumkas — a simple, everyday gold look.",
-      "mr": "सोनेरी मण्यांच्या दोन सरी, मागे डोरी, आणि सोबत जुळणारे छोटे झुमके — रोजचा साधा, सोनेरी लुक."
-     }
-    },
-    {
      "n": 30,
      "code": "NECKLACE-30",
      "folder": "photos/necklace/900",
@@ -4095,58 +4013,6 @@
      "about": {
       "en": "A short gold-tone necklace with a fringe of red and green beads hanging all along the front, with matching earrings. Bright and festive — made for Navratri, Ganpati and haldi-kunku.",
       "mr": "सोनेरी नेकलेस, पुढे लाल आणि हिरव्या मण्यांची झालर, सोबत जुळणारे कानातले. उठावदार आणि सणाचा — नवरात्री, गणपती, हळदीकुंकवासाठी."
-     }
-    },
-    {
-     "n": 40,
-     "code": "NECKLACE-40",
-     "folder": "photos/necklace/900 (2)",
-     "title": "Three-Line Long Gold Bead Mala with Jhumkas",
-     "price": 900,
-     "band": {
-      "min": 0,
-      "max": 1000
-     },
-     "images": [
-      "photos/necklace/900 (2)/1.jpg"
-     ],
-     "video": null,
-     "videoPoster": null,
-     "sizes": {
-      "qty": 2,
-      "cod": true
-     },
-     "colors": {},
-     "offer": null,
-     "about": {
-      "en": "A long three-line mala of textured gold-tone beads, with a pair of matching jhumkas — gold without stones, for a saree or a nauvari.",
-      "mr": "नक्षीदार सोनेरी मण्यांची तीन सरींची लांब माळ, सोबत जुळणारे झुमके — खडे नसलेला, पूर्ण सोनेरी लुक, साडी किंवा नऊवारीवर."
-     }
-    },
-    {
-     "n": 1,
-     "code": "NECKLACE-01",
-     "folder": "photos/necklace/1550",
-     "title": "Bridal Gold Bead Choker with Jhumkas",
-     "price": 1550,
-     "band": {
-      "min": 1000,
-      "max": 2000
-     },
-     "images": [
-      "photos/necklace/1550/1.jpg"
-     ],
-     "video": null,
-     "videoPoster": null,
-     "sizes": {
-      "qty": 1,
-      "cod": true
-     },
-     "colors": {},
-     "offer": null,
-     "about": {
-      "en": "A broad choker made of many rows of round gold-tone beads packed close in the thushi style, with a pair of big matching jhumkas. A bridal piece that sits high on the neck.",
-      "mr": "ठुशीसारख्या जवळजवळ गुंफलेल्या गोल सोनेरी मण्यांच्या अनेक सरींचा रुंद चोकर, सोबत मोठे जुळणारे झुमके. गळ्याला लागून बसणारा नवरीचा दागिना."
      }
     },
     {
@@ -4662,34 +4528,6 @@
      }
     },
     {
-     "n": 169,
-     "code": "RAJWADI-169",
-     "folder": "photos/rajwadi/2999 Rajwadi Long Mangalsutra — Pink & Turquoise Teardrop Pendants",
-     "title": "Rajwadi Long Mangalsutra — Pink & Turquoise Teardrop Pendants",
-     "price": 2999,
-     "band": {
-      "min": 2000,
-      "max": 3000
-     },
-     "images": [
-      "photos/rajwadi/2999 Rajwadi Long Mangalsutra — Pink & Turquoise Teardrop Pendants/1.jpg"
-     ],
-     "video": null,
-     "videoPoster": null,
-     "sizes": {
-      "min": 34,
-      "max": 40,
-      "qty": 1,
-      "cod": true
-     },
-     "colors": {},
-     "offer": null,
-     "about": {
-      "en": "A long multi-strand Rajwadi mangalsutra: strands of black beads joined by gold panels set with white kundan, ending in a pair of teardrop pendants with a pink and turquoise centre framed in gold and kundan, with pearl and green-bead drops. Rajwadi is the royal, Peshwa-court look — the mangalsutra for the wedding day, Mangalagaur and big family functions, worn long over a nauvari or a Paithani. Pick your length from 34 to 40 inches when you order.",
-      "mr": "लांब, अनेक सरींचं राजवाडी मंगळसूत्र — काळ्या मण्यांच्या सरी पांढऱ्या कुंदनच्या सोनेरी पट्ट्यांनी जोडलेल्या, शेवटी थेंबाच्या आकाराची दोन पेंडंट्स — मध्ये गुलाबी आणि नीलमणी खडे, भोवती सोनेरी नक्षी आणि कुंदन, खाली मोती आणि हिरव्या मण्यांचे लटकन. राजवाडी म्हणजे पेशवाई, राजेशाही थाट — लग्न, मंगळागौर आणि मोठ्या कार्यक्रमांसाठी, नऊवारी किंवा पैठणीवर लांब घालायचं मंगळसूत्र. ऑर्डर करताना लांबी निवडा — 34 ते 40 इंच."
-     }
-    },
-    {
      "n": 170,
      "code": "RAJWADI-170",
      "folder": "photos/rajwadi/2999 Rajwadi Long Mangalsutra — Ruby & Green Crescent Kundan Pendants",
@@ -4746,34 +4584,6 @@
      }
     },
     {
-     "n": 155,
-     "code": "RAJWADI-155",
-     "folder": "photos/rajwadi/3000 (20)",
-     "title": "Rajwadi Long Mangalsutra — Mint Green & Pink",
-     "price": 3000,
-     "band": {
-      "min": 3000,
-      "max": 4000
-     },
-     "images": [
-      "photos/rajwadi/3000 (20)/1.jpg"
-     ],
-     "video": null,
-     "videoPoster": null,
-     "sizes": {
-      "min": 34,
-      "max": 40,
-      "qty": 1,
-      "cod": true
-     },
-     "colors": {},
-     "offer": null,
-     "about": {
-      "en": "A long Rajwadi mangalsutra: black-bead strands held by kundan-set antique-gold panels, ending in a pair of oval pendants set with mint-green and pink stones, finished with pearl and gold drops. Rajwadi is the royal, Peshwa-court look — the mangalsutra for the wedding day, Mangalagaur and big family functions, worn long over a nauvari or a Paithani. Pick your length from 34 to 40 inches when you order.",
-      "mr": "लांब राजवाडी मंगळसूत्र — कुंदन लावलेल्या अँटिक सोनेरी पट्ट्यांनी जोडलेल्या काळ्या मण्यांच्या सरी, शेवटी पोपटी-हिरवे आणि गुलाबी खडे बसवलेली दोन अंडाकृती पेंडंट्स, खाली मोती आणि सोनेरी लटकन. राजवाडी म्हणजे पेशवाई, राजेशाही थाट — लग्नाचा दिवस, मंगळागौर आणि मोठ्या कार्यक्रमांसाठीचं मंगळसूत्र, नऊवारी किंवा पैठणीवर लांब घालायचं. ऑर्डर करताना लांबी निवडा — 34 ते 40 इंच."
-     }
-    },
-    {
      "n": 174,
      "code": "RAJWADI-174",
      "folder": "photos/rajwadi/3000 (2)",
@@ -4797,93 +4607,6 @@
      "colors": {},
      "offer": null,
      "about": {}
-    },
-    {
-     "n": 161,
-     "code": "RAJWADI-161",
-     "folder": "photos/rajwadi/3400",
-     "title": "Rajwadi Long Mangalsutra — Elephant Pendants with Ruby & Turquoise",
-     "price": 3400,
-     "band": {
-      "min": 3000,
-      "max": 4000
-     },
-     "images": [
-      "photos/rajwadi/3400/1.jpg",
-      "photos/rajwadi/3400/2.jpg"
-     ],
-     "video": null,
-     "videoPoster": null,
-     "sizes": {
-      "min": 34,
-      "max": 40,
-      "qty": 1,
-      "cod": true
-     },
-     "colors": {},
-     "offer": null,
-     "about": {
-      "en": "A long multi-strand Rajwadi mangalsutra: strands of black beads joined by gold panels set with white kundan, ending in a pair of pendants with a pair of elephants worked in gold, set with a square ruby, turquoise stones and white kundan, with tiny pearl drops. Rajwadi is the royal, Peshwa-court look — the mangalsutra for the wedding day, Mangalagaur and big family functions, worn long over a nauvari or a Paithani. Pick your length from 34 to 40 inches when you order.",
-      "mr": "लांब, अनेक सरींचं राजवाडी मंगळसूत्र — काळ्या मण्यांच्या सरी पांढऱ्या कुंदनच्या सोनेरी पट्ट्यांनी जोडलेल्या, शेवटी हत्तींची नक्षी असलेली दोन पेंडंट्स — चौकोनी माणिक, नीलमणी रंगाचे खडे, पांढरे कुंदन आणि मोत्यांचे बारीक लटकन. राजवाडी म्हणजे पेशवाई, राजेशाही थाट — लग्न, मंगळागौर आणि मोठ्या कार्यक्रमांसाठी, नऊवारी किंवा पैठणीवर लांब घालायचं मंगळसूत्र. ऑर्डर करताना लांबी निवडा — 34 ते 40 इंच."
-     }
-    },
-    {
-     "n": 164,
-     "code": "RAJWADI-164",
-     "folder": "photos/rajwadi/3400 (4)",
-     "title": "Rajwadi Long Mangalsutra — Ruby Oval Pendants",
-     "price": 3400,
-     "band": {
-      "min": 3000,
-      "max": 4000
-     },
-     "images": [
-      "photos/rajwadi/3400 (4)/1.jpg",
-      "photos/rajwadi/3400 (4)/2.jpg",
-      "photos/rajwadi/3400 (4)/3.jpg"
-     ],
-     "video": null,
-     "videoPoster": null,
-     "sizes": {
-      "min": 34,
-      "max": 40,
-      "qty": 1,
-      "cod": true
-     },
-     "colors": {},
-     "offer": null,
-     "about": {
-      "en": "A long multi-strand Rajwadi mangalsutra: strands of black beads joined by gold panels set with white kundan, ending in a pair of oval pendants with a ruby and green centre ringed by white kundan, with pearl and gold drops below. Rajwadi is the royal, Peshwa-court look — the mangalsutra for the wedding day, Mangalagaur and big family functions, worn long over a nauvari or a Paithani. Pick your length from 34 to 40 inches when you order.",
-      "mr": "लांब, अनेक सरींचं राजवाडी मंगळसूत्र — काळ्या मण्यांच्या सरी पांढऱ्या कुंदनच्या सोनेरी पट्ट्यांनी जोडलेल्या, शेवटी अंडाकृती दोन पेंडंट्स — मध्ये माणिक आणि हिरवा खडा, भोवती पांढरे कुंदन, खाली मोती आणि सोनेरी लटकन. राजवाडी म्हणजे पेशवाई, राजेशाही थाट — लग्न, मंगळागौर आणि मोठ्या कार्यक्रमांसाठी, नऊवारी किंवा पैठणीवर लांब घालायचं मंगळसूत्र. ऑर्डर करताना लांबी निवडा — 34 ते 40 इंच."
-     }
-    },
-    {
-     "n": 171,
-     "code": "RAJWADI-171",
-     "folder": "photos/rajwadi/3400 (11)",
-     "title": "Rajwadi Long Mangalsutra — Turquoise Kundan Pendants",
-     "price": 3400,
-     "band": {
-      "min": 3000,
-      "max": 4000
-     },
-     "images": [
-      "photos/rajwadi/3400 (11)/1.jpg"
-     ],
-     "video": null,
-     "videoPoster": null,
-     "sizes": {
-      "min": 34,
-      "max": 40,
-      "qty": 1,
-      "cod": true
-     },
-     "colors": {},
-     "offer": null,
-     "about": {
-      "en": "A long multi-strand Rajwadi mangalsutra: strands of black beads joined by gold panels set with white kundan, ending in a pair of pointed pendants set with turquoise stones and white kundan, with gold drops below. Rajwadi is the royal, Peshwa-court look — the mangalsutra for the wedding day, Mangalagaur and big family functions, worn long over a nauvari or a Paithani. Pick your length from 34 to 40 inches when you order.",
-      "mr": "लांब, अनेक सरींचं राजवाडी मंगळसूत्र — काळ्या मण्यांच्या सरी पांढऱ्या कुंदनच्या सोनेरी पट्ट्यांनी जोडलेल्या, शेवटी टोकदार दोन पेंडंट्स — नीलमणी रंगाचे खडे आणि पांढरे कुंदन, खाली सोनेरी लटकन. राजवाडी म्हणजे पेशवाई, राजेशाही थाट — लग्न, मंगळागौर आणि मोठ्या कार्यक्रमांसाठी, नऊवारी किंवा पैठणीवर लांब घालायचं मंगळसूत्र. ऑर्डर करताना लांबी निवडा — 34 ते 40 इंच."
-     }
     },
     {
      "n": 62,
@@ -5397,7 +5120,7 @@
      "video": null,
      "videoPoster": null,
      "sizes": {
-      "qty": 0,
+      "qty": 3,
       "cod": true
      },
      "colors": {},
