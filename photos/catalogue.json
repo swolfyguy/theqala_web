@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T09:21:04Z",
+ "generated": "2026-12-23T09:38:25Z",
  "version": 2,
  "hero": {
   "image": "photos/hero.jpg",
@@ -4469,7 +4469,7 @@
   {
    "slug": "rajwadi",
    "cover": null,
-   "next": 190,
+   "next": 192,
    "products": [
     {
      "n": 167,
@@ -4632,6 +4632,60 @@
      "offer": null,
      "about": {
       "en": "A long Rajwadi mangalsutra: several strands of black beads held together by carved antique-gold panels, with a pair of Rajwadi teardrop pendants set with white kundan and small pink and green stones. Rajwadi is the royal, Peshwa-court look — the mangalsutra for the wedding day, Mangalagaur and big family functions, worn long over a nauvari or a Paithani. Pick your length from 34 to 40 inches when you order.",
+      "mr": "लांब राजवाडी मंगळसूत्र — काळ्या मण्यांच्या अनेक सरी, कोरीव अँटिक सोनेरी पट्ट्यांनी जोडलेल्या, आणि शेवटी दोन मोठी राजवाडी पेंडंट्स. राजवाडी म्हणजे पेशवाई, राजेशाही थाट — लग्नाचा दिवस, मंगळागौर आणि मोठ्या कार्यक्रमांसाठीचं मंगळसूत्र, नऊवारी किंवा पैठणीवर लांब घालायचं. ऑर्डर करताना लांबी निवडा — 34 ते 40 इंच."
+     }
+    },
+    {
+     "n": 190,
+     "code": "RAJWADI-190",
+     "folder": "photos/rajwadi/3000 Rajwadi Long Mangalsutra — Ruby Peacock Kundan Pendants",
+     "title": "Rajwadi Long Mangalsutra — Ruby Peacock Kundan Pendants",
+     "price": 3000,
+     "band": {
+      "min": 3000,
+      "max": 4000
+     },
+     "images": [
+      "photos/rajwadi/3000 Rajwadi Long Mangalsutra — Ruby Peacock Kundan Pendants/1.jpg"
+     ],
+     "video": null,
+     "videoPoster": null,
+     "sizes": {
+      "min": 34,
+      "max": 40,
+      "qty": 1
+     },
+     "colors": {},
+     "offer": null,
+     "about": {
+      "en": "A long Rajwadi mangalsutra: several strands of black beads held together by carved antique-gold panels, with white kundan and ruby-red stones down the strands and a pair of peacock-topped Rajwadi pendants set with ruby and white kundan, finished with gold drops. Rajwadi is the royal, Peshwa-court look — the mangalsutra for the wedding day, Mangalagaur and big family functions, worn long over a nauvari or a Paithani. Pick your length from 34 to 40 inches when you order.",
+      "mr": "लांब राजवाडी मंगळसूत्र — काळ्या मण्यांच्या अनेक सरी, कोरीव अँटिक सोनेरी पट्ट्यांनी जोडलेल्या, आणि शेवटी दोन मोठी राजवाडी पेंडंट्स. राजवाडी म्हणजे पेशवाई, राजेशाही थाट — लग्नाचा दिवस, मंगळागौर आणि मोठ्या कार्यक्रमांसाठीचं मंगळसूत्र, नऊवारी किंवा पैठणीवर लांब घालायचं. ऑर्डर करताना लांबी निवडा — 34 ते 40 इंच."
+     }
+    },
+    {
+     "n": 191,
+     "code": "RAJWADI-191",
+     "folder": "photos/rajwadi/3000 Rajwadi Long Mangalsutra — Turquoise & Ruby Peacock Pendants",
+     "title": "Rajwadi Long Mangalsutra — Turquoise & Ruby Peacock Pendants",
+     "price": 3000,
+     "band": {
+      "min": 3000,
+      "max": 4000
+     },
+     "images": [
+      "photos/rajwadi/3000 Rajwadi Long Mangalsutra — Turquoise & Ruby Peacock Pendants/1.jpg"
+     ],
+     "video": null,
+     "videoPoster": null,
+     "sizes": {
+      "min": 34,
+      "max": 40,
+      "qty": 1
+     },
+     "colors": {},
+     "offer": null,
+     "about": {
+      "en": "A long Rajwadi mangalsutra: several strands of black beads held together by carved antique-gold panels, with white kundan with turquoise and ruby stones down the strands and a pair of peacock-topped Rajwadi pendants set with turquoise, ruby and white kundan, finished with gold drops. Rajwadi is the royal, Peshwa-court look — the mangalsutra for the wedding day, Mangalagaur and big family functions, worn long over a nauvari or a Paithani. Pick your length from 34 to 40 inches when you order.",
       "mr": "लांब राजवाडी मंगळसूत्र — काळ्या मण्यांच्या अनेक सरी, कोरीव अँटिक सोनेरी पट्ट्यांनी जोडलेल्या, आणि शेवटी दोन मोठी राजवाडी पेंडंट्स. राजवाडी म्हणजे पेशवाई, राजेशाही थाट — लग्नाचा दिवस, मंगळागौर आणि मोठ्या कार्यक्रमांसाठीचं मंगळसूत्र, नऊवारी किंवा पैठणीवर लांब घालायचं. ऑर्डर करताना लांबी निवडा — 34 ते 40 इंच."
      }
     },
