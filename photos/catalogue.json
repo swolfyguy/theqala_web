@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T04:38:45Z",
+ "generated": "2026-12-23T05:39:58Z",
  "version": 2,
  "hero": {
   "image": "photos/hero.jpg",
@@ -4517,7 +4517,7 @@
      "sizes": {
       "min": 34,
       "max": 40,
-      "qty": 1,
+      "qty": 3,
       "cod": true
      },
      "colors": {},
@@ -4626,7 +4626,7 @@
      "sizes": {
       "min": 36,
       "max": 40,
-      "qty": 1,
+      "qty": 3,
       "cod": true
      },
      "colors": {},
@@ -4656,7 +4656,7 @@
      "sizes": {
       "min": 36,
       "max": 40,
-      "qty": 1,
+      "qty": 3,
       "cod": true
      },
      "colors": {},
