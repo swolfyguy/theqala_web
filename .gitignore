@@ -51,3 +51,7 @@ _to_delete/
 # package.json and package-lock.json are fine to commit; they're small
 # and let a future `npm install` reproduce the same thing.
 node_modules/
+
+# trial pages tried on this computer before they are built into the site.
+# Open them at http://localhost:8000/_local/... Never pushed.
+_local/
