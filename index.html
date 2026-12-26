@@ -995,7 +995,17 @@ select.sort{background:var(--panel);border:1px solid var(--line-2);border-radius
   100%{box-shadow:0 0 0 0 rgba(47,158,91,0)}}
 @media (prefers-reduced-motion:reduce){
   .here{animation:none} .here .live{animation:none}}
-body.on-piece .here{bottom:76px}
+body.on-piece .here{bottom:calc(84px + env(safe-area-inset-bottom))}
+/* 26 Dec 2026: on a phone the WhatsApp bubble sits at 82px (above the order
+   bar's space), so the "people looking" badge goes above the bubble instead
+   of under it. And on a piece or the order form the how-to circle covered the
+   name and the fields; the page already has its own WhatsApp and order
+   buttons there, so the circle steps aside. */
+@media (max-width:900px){
+  .here{bottom:calc(146px + env(safe-area-inset-bottom))}
+  body.on-piece .here{bottom:calc(84px + env(safe-area-inset-bottom))}
+  body.on-piece .howto, body.on-order .howto, body.on-piece .nudge, body.on-order .nudge{display:none}
+}
 @media (max-width:520px){ .here{font-size:.72rem;padding:6px 11px 6px 9px} }
 
 /* ---------- bag ---------- */
@@ -1285,7 +1295,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <main id="view"><div class="wrap ssr">
 <h1>The Qala — Rajwadi, Victorian &amp; bridal jewellery, handmade in Dighi, Pune</h1>
-<p>Rajwadi mangalsutra, Victorian sets, nath, thushi and rani haar — made by hand in our workshop in Dighi, Pune, photographed as they arrive, and sent insured across India. Free shipping over ₹1,499, delivered in 4–5 days. Order online or on WhatsApp, or visit the shop.</p>
+<p>Rajwadi mangalsutra, Victorian sets, nath, thushi and rani haar — made by hand in our workshop in Dighi, Pune, photographed as they arrive, and sent insured across India. Free shipping over ₹1,499 (₹100 extra outside Maharashtra), delivered in 4–5 days. Order online or on WhatsApp, or visit the shop.</p>
 <p lang="mr">द कला — दिघी, पुणे येथे हाताने घडवलेले राजवाडी, व्हिक्टोरियन आणि वधूचे दागिने: मंगळसूत्र, नथ, ठुशी आणि राणीहार.</p>
 <h2>Shop by collection</h2>
 <ul><li><a href="/shop/mangalsutra/">Mangalsutra designs <span lang="mr">(मंगळसूत्र)</span></a></li><li><a href="/shop/rajwadi/">Rajwadi <span lang="mr">(राजवाडी)</span></a></li><li><a href="/shop/single-wati-rajwadi/">Single Wati Rajwadi <span lang="mr">(एकेरी वाटी राजवाडी)</span></a></li><li><a href="/shop/double-wati-rajwadi-handmade/">Double Wati Rajwadi <span lang="mr">(दुहेरी वाटी राजवाडी)</span></a></li><li><a href="/shop/rani-haar/">Rani Haar <span lang="mr">(राणी हार)</span></a></li><li><a href="/shop/victorian/">Victorian <span lang="mr">(व्हिक्टोरियन)</span></a></li><li><a href="/shop/necklace/">Necklace <span lang="mr">(नेकलेस)</span></a></li><li><a href="/shop/nath/">Nath <span lang="mr">(नथ)</span></a></li><li><a href="/poth/">Mangalsutra length guide</a></li><li><a href="/pune/">Visit our shop in Pune</a></li></ul>
@@ -2779,7 +2789,7 @@ function offerCard(){
         <span class="oc-mr">जास्त घ्या · जास्त बचत</span>
         <span class="oc-h">Buy 2, save ${rupees(OFFER.per)}<br>Buy 3, save ${rupees(2 * OFFER.per)}</span>
         <span class="oc-p">Any pieces, from any collection — and ${rupees(OFFER.per)} more off for
-          every piece after that, with <b>free insured shipping</b> across India.${OFFER.skip.length
+          every piece after that, with <b>free insured shipping</b> (${rupees(OUT_STATE_FEE)} extra outside Maharashtra).${OFFER.skip.length
           ? ` <span class="oc-x">Not on ${esc(offerLeftOut())} — already discounted.</span>` : ""}</span>
       </span>
       <span class="oc-cta">Shop now <span aria-hidden="true">\u2192</span></span>
@@ -2862,7 +2872,7 @@ function home(){
     <div class="sechead"><div><span class="mr" style="color:var(--accent)">कसे</span><h2>From your message to your door</h2></div></div>
     <div class="catgrid">
       ${[["01","You send the code","Every piece has a reference like RAJWADI-2000-1. Tap Order now, and it reaches us with the photo you were looking at."],
-         ["02","We confirm and fit","Exact price, sizing and dispatch date settled in the chat. Pay online, in cash at the shop, or on delivery for ₹200 extra."],
+         ["02","We confirm and fit",`Exact price, sizing and dispatch date settled in the chat. ${COD_ON ? "Pay online, in cash at the shop, or on delivery for ₹200 extra." : "Pay online or in cash at the shop, and we can show you the piece on a video call before you pay."}`],
          ["03","Insured dispatch","Shipped from Pune with insurance and a tracking link. Most of Maharashtra sees it in two days."]]
         .map(s => `<div class="cat" style="text-align:left;cursor:default">
           <div style="font-size:1.5rem;font-family:Marcellus,serif;letter-spacing:.04em;color:var(--gold-2)">${s[0]}</div>
@@ -3129,7 +3139,7 @@ function piece(code){
       ${it.off ? `<p class="offsave">You save ${rupees(it.mrp - it.price)}${offEnds(it) ? ` \u00b7 offer ends ${offEnds(it)}` : ""}</p>` : ""}
       ${ratingLine()}
       ${it.colors && Object.keys(it.colors).length ? `<p class="muted" id="colorLine" style="margin:6px 0 0;font-size:.92rem">Colour: <b id="colorName">${esc((it.colors[it.images[0].split("/").pop()]) || "choose one below")}</b></p>` : ""}
-      <p class="muted" style="font-size:.85rem;margin:0">${LEGAL.gst ? "Inclusive of GST · " : ""}Free insured shipping over ${rupees(SHIP_FREE_OVER)}</p>
+      <p class="muted" style="font-size:.85rem;margin:0">${LEGAL.gst ? "Inclusive of GST · " : ""}Free insured shipping over ${rupees(SHIP_FREE_OVER)} · ${rupees(OUT_STATE_FEE)} extra outside Maharashtra</p>
       ${offerReachable(it) ? `<a class="offerchip" href="#/shop">
         <span class="pct">${rupees(OFFER.per)}</span><span>Buy any 2 pieces \u2014 ${rupees(OFFER.per)} off, 3 \u2014 ${rupees(2 * OFFER.per)} off + free shipping</span></a>` : ""}
       ${soldOut(it) ? `<div class="gonebox">
@@ -3467,7 +3477,7 @@ function orderView(params){
       </fieldset>
 
       <div class="trustrow trustform">
-        <div><b>Free insured shipping</b> over ${rupees(SHIP_FREE_OVER)}</div>
+        <div><b>Free insured shipping</b> over ${rupees(SHIP_FREE_OVER)} · ${rupees(OUT_STATE_FEE)} extra outside Maharashtra</div>
         <div><b>${codOkAll(lines) ? `Online, cash at the shop or COD</b> COD ${rupees(COD_EXTRA)} extra`
                                   : `Pay online or at the shop</b> UPI, bank transfer or a link`}</div>
         <div><b>See it on a video call</b> before it is sent</div>
@@ -4094,8 +4104,8 @@ const PAGES = {
 
     ${H}What is refunded</h3>
     <p>The price of the piece, always. Shipping too, if the fault was ours or the parcel
-       arrived damaged. On a cash-on-delivery order there is nothing for us to refund unless
-       you have already paid the courier.</p>
+       arrived damaged.${COD_ON ? ` On a cash-on-delivery order there is nothing for us to refund unless
+       you have already paid the courier.` : ""}</p>
 
     ${H}If it has not arrived</h3>
     <p>Message us with the order code and we will chase the courier. If the parcel is
@@ -4387,8 +4397,10 @@ function nameThePage(r, parts, params){
       title = `${titleOf(it)} · ${priceOf(it)} · ${SHOP_NAME}, Pune`;
       desc  = `${titleOf(it)} — handmade ${it.catEn.toLowerCase()} at ${priceOf(it)}, `
             + `made in Dighi, Pune and sent insured across India.`;
-    } else {
+    } else if (ITEMS.length) {
       title = "That piece has gone · " + SHOP_NAME;
+    } else {
+      title = document.title;   /* still loading: say nothing yet */
     }
   }
   else if (r === "shop") {
@@ -4503,6 +4515,7 @@ function render(){
 
   document.body.classList.toggle("on-piece", r === "piece");
   document.body.classList.toggle("on-contact", r === "contact");
+  document.body.classList.toggle("on-order", r === "order" || r === "bag" || r === "cart");
   document.querySelectorAll("nav.main a").forEach(a => {
     a.classList.toggle("on", a.getAttribute("href") === "#" + (location.hash.replace(/^#/, "") || "/"));
   });
@@ -5134,7 +5147,7 @@ $("#topbar").innerHTML = [
   ...(OFFER.on ? [`<a class="tb-offer" href="#/shop">Buy 2 \u00b7 ${rupees(OFFER.per)} off \u00b7 Buy 3 \u00b7 ${rupees(2 * OFFER.per)} off</a>`] : []),
   `<span class="tb-wa">Order on WhatsApp</span>`,
   ...PHONES.map((n, i) => `<a class="${i ? "tb-more" : ""}" href="https://wa.me/${n.wa}" target="_blank" rel="noopener">${esc(n.label)}</a>`),
-  `<span class="tag"><span class="sep">&middot;</span> Free insured shipping across India</span>`,
+  `<span class="tag"><span class="sep">&middot;</span> Free insured shipping over ${rupees(SHIP_FREE_OVER)} · ${rupees(OUT_STATE_FEE)} extra outside Maharashtra</span>`,
   `<span class="tag"><span class="sep">&middot;</span> Handmade in Dighi, Pune</span>`
 ].join("");
 

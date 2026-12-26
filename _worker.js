@@ -3773,8 +3773,8 @@ const PAGE_DESC = {
   contact: "Visit The Qala in Dighi, Pune, or order on WhatsApp. Shop address, phone numbers, "
       + "opening hours and directions.",
   care: "How to keep Rajwadi and Victorian imitation jewellery bright: storing, cleaning and polishing tips.",
-  shipping: "Free insured shipping across India on orders over ₹1,499. Delivery in 4–5 days; cash on "
-      + "delivery on selected pieces.",
+  shipping: "Free insured shipping on orders over ₹1,499, ₹100 extra outside Maharashtra. Delivery in 4–5 days. "
+      + "Pay online or in cash at the shop; order on WhatsApp and see any piece on a video call first.",
   returns: "Damaged in transit? We replace or refund with an unbroken opening video. See it on a video "
       + "call before you buy.",
   terms: "Terms and conditions for ordering from The Qala, Dighi, Pune.",
@@ -3832,7 +3832,7 @@ const ssrPiece = (p, code, name, price, shelfName, slug, others) => `<div class=
 ${p.image ? `<img src="/${p.image.split("/").map(encodeURIComponent).join("/")}" alt="${esc(name)} — handmade ${esc(shelfName)} jewellery from The Qala, Dighi, Pune" width="600" loading="eager">` : ""}
 ${p.about ? `<p>${esc(p.about)}</p>` : ""}
 ${p.mr ? `<p lang="mr">${esc(p.mr)}</p>` : ""}
-<p>Handmade in Dighi, Pune. Free insured shipping across India over ₹1,499, delivered in 4–5 days. Order on WhatsApp or online.</p>
+<p>Handmade in Dighi, Pune. Free insured shipping over ₹1,499 (₹100 extra outside Maharashtra), delivered in 4–5 days. Order on WhatsApp or online.</p>
 ${others.length ? `<h2>More ${esc(shelfName)}</h2><ul>${others.map(([c, o, nm, pr]) => `<li><a href="/piece/${c.toLowerCase()}/">${esc(nm)} — ${inr(pr)}</a></li>`).join("")}</ul>` : ""}
 </div>`;
 
@@ -4090,7 +4090,7 @@ ${blurb ? `<p>${esc(blurb)}</p>` : ""}
     ssr = `<div class="wrap ssr"><nav class="ssr-crumbs"><a href="/">The Qala</a> › Shop</nav>
 <h1>Shop all jewellery</h1>
 <p>${all.length} handmade designs, every one made in our workshop in Dighi, Pune and photographed in the shop. Mangalsutras are the heart of it — Rajwadi long mangalsutras, Victorian designs and the traditional single and double wati — alongside Maharashtrian naths, rani haar, necklaces and saaj. Every design shows its price.</p>
-<p>Shipping is free across India on orders over ₹1,499 and takes 4–5 days. Order online, order on WhatsApp (we can show you any piece on a video call first), or visit the shop in Dighi.</p>
+<p>Shipping is free on orders over ₹1,499 (₹100 extra outside Maharashtra) and takes 4–5 days. Order online, order on WhatsApp (we can show you any piece on a video call first), or visit the shop in Dighi.</p>
 <ul>${Object.keys(hubs).map(k => `<li><a href="/shop/${k}/">${esc(hubs[k].en)} (${esc(hubs[k].mr)})</a></li>`).join("")}${slugs.map(sl => `<li><a href="/shop/${sl}/">${esc(shelf(sl))}${shelfMr(sl) ? ` (${esc(shelfMr(sl))})` : ""}</a> — ${count(sl)} design${count(sl) === 1 ? "" : "s"} from ${inr(low(sl))}</li>`).join("")}
 <li><a href="/poth/">Mangalsutra length guide</a></li><li><a href="/pune/">Visit our shop in Pune</a></li></ul></div>`;
     extra = ldTag(crumbs([["The Qala", SITE_URL + "/"], ["Shop", canonical]]))
