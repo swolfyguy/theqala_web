@@ -480,7 +480,7 @@ async function takeOrderNow(request, env) {
        longer offers it). Staff can still record one by hand in the office. */
     if (o.pay === "cod")
       return json({ok: false, stored: false,
-                   why: "Cash on delivery is not offered. Please pay online, or order on WhatsApp."}, 400);
+                   why: "Cash on delivery is not offered. Please pay online."}, 400);
 
     /* The page only offers the colours a piece actually has photographs of.
        Checked here for the same reason as cash on delivery above: a page can
@@ -3765,16 +3765,16 @@ const PAGE_NAMES = {
    and in Google's results (5 Dec 2026: every page has its own now). */
 const PAGE_DESC = {
   pune: "Thushi, mangalsutra, nath, Rajwadi and Victorian jewellery, handmade in Dighi, Pune. "
-      + "Visit the shop or order on WhatsApp — delivered to your door.",
+      + "Visit the shop or order online — delivered to your door.",
   poth: "Which mangalsutra (poth) length suits you? Pick your height from 4'8\" to 6' and see where "
       + "every length from 18 to 44 inches falls — a free guide from The Qala, Pune.",
   story: "The Qala is a small jewellery workshop in Dighi, Pune, making Rajwadi, Victorian and bridal "
       + "Maharashtrian jewellery by hand — mangalsutra, nath, thushi and rani haar.",
-  contact: "Visit The Qala in Dighi, Pune, or order on WhatsApp. Shop address, phone numbers, "
+  contact: "Visit The Qala in Dighi, Pune, or order online. Shop address, phone numbers, "
       + "opening hours and directions.",
   care: "How to keep Rajwadi and Victorian imitation jewellery bright: storing, cleaning and polishing tips.",
   shipping: "Free insured shipping on orders over ₹1,499, ₹100 extra outside Maharashtra. Delivery in 4–5 days. "
-      + "Pay online or in cash at the shop; order on WhatsApp and see any piece on a video call first.",
+      + "Pay online or in cash at the shop; see any piece on a WhatsApp video call first.",
   returns: "Damaged in transit? We replace or refund with an unbroken opening video. See it on a video "
       + "call before you buy.",
   terms: "Terms and conditions for ordering from The Qala, Dighi, Pune.",
@@ -3832,7 +3832,7 @@ const ssrPiece = (p, code, name, price, shelfName, slug, others) => `<div class=
 ${p.image ? `<img src="/${p.image.split("/").map(encodeURIComponent).join("/")}" alt="${esc(name)} — handmade ${esc(shelfName)} jewellery from The Qala, Dighi, Pune" width="600" loading="eager">` : ""}
 ${p.about ? `<p>${esc(p.about)}</p>` : ""}
 ${p.mr ? `<p lang="mr">${esc(p.mr)}</p>` : ""}
-<p>Handmade in Dighi, Pune. Free insured shipping over ₹1,499 (₹100 extra outside Maharashtra), delivered in 4–5 days. Order on WhatsApp or online.</p>
+<p>Handmade in Dighi, Pune. Free insured shipping over ₹1,499 (₹100 extra outside Maharashtra), delivered in 4–5 days. Order online or visit the shop.</p>
 ${others.length ? `<h2>More ${esc(shelfName)}</h2><ul>${others.map(([c, o, nm, pr]) => `<li><a href="/piece/${c.toLowerCase()}/">${esc(nm)} — ${inr(pr)}</a></li>`).join("")}</ul>` : ""}
 </div>`;
 
@@ -3964,7 +3964,7 @@ async function realPage(url, path, env) {
     ogTitle = `${name} · ${inr(price)}`;
     desc    = `${name} — handmade ${shelf(p.cat).toLowerCase()} at ${inr(price)}`
             + (live ? ` (${p.offer.pct}% off ${inr(p.price)})` : "")
-            + `, made in Dighi, Pune and sent insured across India. Order on WhatsApp.`;
+            + `, made in Dighi, Pune and sent insured across India. Order online.`;
     /* The piece's own lines (about.json) make a better preview and a better
        Google snippet — first sentence plus the price. */
     if (p.about) {
@@ -4071,7 +4071,7 @@ ${blurb ? `<p>${esc(blurb)}</p>` : ""}
     extra = ldTag(crumbs([["The Qala", SITE_URL + "/"], ["Shop", SITE_URL + "/shop/"],
       ...(inHub ? [[hubs[inHub].en, `${SITE_URL}/shop/${inHub}/`]] : []), [shelf(want.slug), canonical]]));
     desc    = `${mine.length} handmade ${label} ${inHub ? "design" : "piece"}${mine.length === 1 ? "" : "s"} from ${inr(from)}, `
-            + `made in Dighi, Pune and sent insured across India. Order on WhatsApp.`;
+            + `made in Dighi, Pune and sent insured across India. Order online.`;
     extra += ldTag(webPage("CollectionPage", canonical, title, desc, {"mainEntity": itemList(
       mine.map(([code, o]) => [`${SITE_URL}/piece/${code.toLowerCase()}/`, nameOf(o, code)]))}));
     const first = mine.find(([, p]) => p.image);
@@ -4090,7 +4090,7 @@ ${blurb ? `<p>${esc(blurb)}</p>` : ""}
     ssr = `<div class="wrap ssr"><nav class="ssr-crumbs"><a href="/">The Qala</a> › Shop</nav>
 <h1>Shop all jewellery</h1>
 <p>${all.length} handmade designs, every one made in our workshop in Dighi, Pune and photographed in the shop. Mangalsutras are the heart of it — Rajwadi long mangalsutras, Victorian designs and the traditional single and double wati — alongside Maharashtrian naths, rani haar, necklaces and saaj. Every design shows its price.</p>
-<p>Shipping is free on orders over ₹1,499 (₹100 extra outside Maharashtra) and takes 4–5 days. Order online, order on WhatsApp (we can show you any piece on a video call first), or visit the shop in Dighi.</p>
+<p>Shipping is free on orders over ₹1,499 (₹100 extra outside Maharashtra) and takes 4–5 days. Order online (we can show you any piece on a WhatsApp video call first), or visit the shop in Dighi.</p>
 <ul>${Object.keys(hubs).map(k => `<li><a href="/shop/${k}/">${esc(hubs[k].en)} (${esc(hubs[k].mr)})</a></li>`).join("")}${slugs.map(sl => `<li><a href="/shop/${sl}/">${esc(shelf(sl))}${shelfMr(sl) ? ` (${esc(shelfMr(sl))})` : ""}</a> — ${count(sl)} design${count(sl) === 1 ? "" : "s"} from ${inr(low(sl))}</li>`).join("")}
 <li><a href="/poth/">Mangalsutra length guide</a></li><li><a href="/pune/">Visit our shop in Pune</a></li></ul></div>`;
     extra = ldTag(crumbs([["The Qala", SITE_URL + "/"], ["Shop", canonical]]))

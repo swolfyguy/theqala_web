@@ -922,7 +922,7 @@ def write_llms_txt(categories, total_products):
         "",
         "> Handmade Rajwadi and Victorian jewellery — mangalsutra, nath, saaj, "
         "rani haar and bridal pieces — made by hand in Dighi, Pune, "
-        "India, and shipped insured across India. Orders are placed on WhatsApp.",
+        "India, and shipped insured across India. Orders are placed online on the website.",
         "",
         f"The shop currently lists {total_products} pieces across {len(categories)} categories.",
         "",
@@ -947,10 +947,10 @@ def write_llms_txt(categories, total_products):
         "",
         "## Ordering",
         "",
-        "- Orders are placed on WhatsApp, not through an online checkout.",
+        "- Orders are placed online on the website.",
         "- Payment: online by UPI, bank transfer or a payment link, or cash "
-        "at the shop in Dighi. No cash on delivery. Any piece can be ordered "
-        "on WhatsApp, and seen live on a WhatsApp video call before paying.",
+        "at the shop in Dighi. No cash on delivery. Any piece can be "
+        "seen live on a WhatsApp video call before ordering.",
         "- Shipping: free insured shipping over the shop's free-shipping "
         "threshold, a flat fee below it. Ready pieces dispatch within two "
         "working days; made-to-order pieces take five to seven days. "

@@ -113,7 +113,7 @@ const catName = slug => CAT_NAMES[slug] || {en: titleish(slug), blurb: ""};
 const POLICY_META = {
   terms:    "Terms and conditions for ordering from The Qala, Dighi, Pune.",
   privacy:  "How The Qala collects and uses your information when you order.",
-  shipping: "Shipping costs, dispatch times and how to pay — online or cash at the shop, or order on WhatsApp with a video call first — at The Qala.",
+  shipping: "Shipping costs, dispatch times and how to pay — online or cash at the shop, with a video call first if you like — at The Qala.",
   returns:  "The Qala's policy on damaged, wrong or unwanted pieces, and how to raise it.",
   refunds:  "How and when The Qala refunds a cancelled or undelivered order.",
 };
@@ -161,7 +161,7 @@ const HEAD_REPLACERS = (title, desc, canonical, ogTitle, ogDesc) => [
    `<meta property="og:url" content="${esc(canonical)}">`],
   ['<meta property="og:title" content="The Qala — Rajwadi &amp; Victorian jewellery, Dighi, Pune">',
    `<meta property="og:title" content="${esc(ogTitle)}">`],
-  ['<meta property="og:description" content="Thushi, saaj, mangalsutra, bangles and bridal pieces, made by hand and sent insured across India. Order on WhatsApp.">',
+  ['<meta property="og:description" content="Thushi, saaj, mangalsutra, bangles and bridal pieces, made by hand and sent insured across India. Order online.">',
    `<meta property="og:description" content="${esc(ogDesc)}">`],
 ];
 

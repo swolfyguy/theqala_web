@@ -32,7 +32,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="The Qala">
 <meta property="og:title" content="The Qala — Rajwadi &amp; Victorian jewellery, Dighi, Pune">
-<meta property="og:description" content="Thushi, saaj, mangalsutra, bangles and bridal pieces, made by hand and sent insured across India. Order on WhatsApp.">
+<meta property="og:description" content="Thushi, saaj, mangalsutra, bangles and bridal pieces, made by hand and sent insured across India. Order online.">
 <meta property="og:image" content="https://theqalashree.com/photos/logo-square.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -72,7 +72,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     "https://theqalashree.com/photos/logo.jpg"
   ],
   "logo": "https://theqalashree.com/photos/logo-square.jpg",
-  "description": "Handmade Rajwadi, Peshwai and Victorian jewellery: mangalsutra, nath, saaj, rani haar and bridal pieces. Made in Dighi, Pune and sent insured across India. Order on WhatsApp.",
+  "description": "Handmade Rajwadi, Peshwai and Victorian jewellery: mangalsutra, nath, saaj, rani haar and bridal pieces. Made in Dighi, Pune and sent insured across India. Order online.",
   "telephone": "+91-90112-40352",
   "priceRange": "₹₹",
   "currenciesAccepted": "INR",
@@ -1822,7 +1822,7 @@ const INSTA = [
    ticked unless you tick it. COD_ON is the master switch above that — set it
    to false and cash on delivery disappears from the whole site whatever the
    pieces say. */
-const COD_ON = false;   /* off since 20 Dec 2026: order on WhatsApp or see it on a video call instead */
+const COD_ON = false;   /* off since 20 Dec 2026. Ordering on WhatsApp was also removed 31 Dec 2026: order online; a video call is still offered */
 const COD_EXTRA = 200;
 /* Delivery outside Maharashtra: ₹100 more (29 Nov 2026), on top of shipping and
    even when shipping is free. The same rule is in _worker.js, which works the
@@ -3157,9 +3157,8 @@ function piece(code){
       </div>
       ${soldOut(it) ? "" : `<div style="margin-top:12px"><button class="btn ghost wide" id="addBtn">Add to bag</button></div>`}
       ${soldOut(it) ? `<div style="margin-top:12px"><a class="btn wa wide" href="${waLink(askPieceText(it))}" target="_blank" rel="noopener">${WA_ICON_BTN} Ask on WhatsApp for one like this</a></div>`
-      : `<div style="margin-top:12px"><a class="btn wa wide" data-wa-order href="${waLink(orderPieceText(it))}" target="_blank" rel="noopener">${WA_ICON_BTN} Order on WhatsApp</a></div>
-      <div style="margin-top:10px"><a class="btn ghost wide" href="${waLink(videoPieceText(it))}" target="_blank" rel="noopener">📹 See it live on a video call</a></div>`}
-      <p class="muted" style="margin:14px 0 0;max-width:52ch;font-size:.92rem">Send us this reference and we will confirm the weight, sizing and the dispatch date in the chat — usually within the hour on a working day.</p>
+      : `<div style="margin-top:10px"><a class="btn ghost wide" href="${waLink(videoPieceText(it))}" target="_blank" rel="noopener">📹 See it live on a video call</a></div>`}
+      <p class="muted" style="margin:14px 0 0;max-width:52ch;font-size:.92rem">Place your order here and we will confirm the weight, sizing and the dispatch date on WhatsApp — usually within the hour on a working day.</p>
       ${it.about && (it.about.en || it.about.mr) ? `<div class="about">
         ${it.about.en ? `<p>${esc(it.about.en)}</p>` : ""}
         ${it.about.mr ? `<p class="mr" lang="mr">${esc(it.about.mr)}</p>` : ""}
@@ -3170,7 +3169,6 @@ function piece(code){
         <h4>How you can pay</h4>
         <ul>
           ${PAY.map(x => `<li><b>${esc(x.t)}</b><span>${esc(x.d)}</span></li>`).join("")}
-          <li><b>Order on WhatsApp</b><span>Send us this piece and we take your order and address in the chat</span></li>
           <li><b>Video call</b><span>See the piece live on WhatsApp before you pay</span></li>
         </ul>
       </div>
@@ -3496,7 +3494,7 @@ function orderView(params){
 
       <button class="btn wide" type="submit" style="margin-top:4px">Place the order</button>
       <p class="hint" style="margin:0;text-align:center">Your order is written down with us, and WhatsApp opens with it already filled in. Tap send and it reaches us.</p>
-      ${waOrderBox(lines, total - of.off)}
+      ${""/* "Order on WhatsApp instead" removed 31 Dec 2026 — orders go through the form */}
     </form>
 
     <aside class="summary">
@@ -3936,7 +3934,7 @@ const PAGES = {
       <li><b>Cash at the shop</b> — pay and collect at Dighi. Nothing extra, and no shipping either.</li>
       ${ITEMS.some(codOk)
         ? `<li><b>Cash on delivery</b> — on selected pieces, ${rupees(COD_EXTRA)} extra on the order. The courier charges us for carrying cash, and that is what it costs. Each piece says on its own page whether it can go this way.</li>`
-        : `<li><b>Order on WhatsApp</b> — send us the piece and we take your order in the chat. Want to see it first? Ask for a <b>video call</b> and we show you the piece live before you pay.</li>`}
+        : `<li><b>See it first</b> — ask for a <b>video call</b> on WhatsApp and we show you the piece live before you order.</li>`}
     </ul>
     <p style="margin-top:20px">There is no card form on this site. Send us the reference, we confirm the exact price, and the rest happens in the chat.</p>
     <p><b>The shop:</b> Dighi, Pune. Open ${HOURS}. ${CLOSED}.</p>`),
@@ -5145,7 +5143,7 @@ $("#menuToggle").onclick = () => {
 };
 $("#topbar").innerHTML = [
   ...(OFFER.on ? [`<a class="tb-offer" href="#/shop">Buy 2 \u00b7 ${rupees(OFFER.per)} off \u00b7 Buy 3 \u00b7 ${rupees(2 * OFFER.per)} off</a>`] : []),
-  `<span class="tb-wa">Order on WhatsApp</span>`,
+  `<span class="tb-wa">WhatsApp us</span>`,
   ...PHONES.map((n, i) => `<a class="${i ? "tb-more" : ""}" href="https://wa.me/${n.wa}" target="_blank" rel="noopener">${esc(n.label)}</a>`),
   `<span class="tag"><span class="sep">&middot;</span> Free insured shipping over ${rupees(SHIP_FREE_OVER)} · ${rupees(OUT_STATE_FEE)} extra outside Maharashtra</span>`,
   `<span class="tag"><span class="sep">&middot;</span> Handmade in Dighi, Pune</span>`
@@ -5295,8 +5293,7 @@ function paidView(){
       <p class="muted">${p.state === "dropped"
         ? "You came away before the payment finished."
         : "The payment did not go through."} Nothing has been charged. Your order is
-        written down under that code — message us and we will finish it in the chat,
-        or order on WhatsApp instead.</p>
+        written down under that code — message us and we will finish it in the chat.</p>
       <a class="btn wa" style="margin-top:20px" href="${wa}" target="_blank" rel="noopener">
         Message us on WhatsApp</a>
       <div style="margin-top:26px"><a class="linkbtn" href="#/shop">Back to the shop</a></div>
