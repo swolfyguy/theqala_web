@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-30T06:56:58Z",
+ "generated": "2027-01-01T07:31:02Z",
  "version": 2,
  "hero": {
   "image": "photos/hero.jpg",
@@ -165,6 +165,175 @@
   }
  ],
  "categories": [
+  {
+   "slug": "bromaal",
+   "cover": null,
+   "next": 7,
+   "products": [
+    {
+     "n": 1,
+     "code": "BROMAAL-01",
+     "folder": "photos/bromaal/2650 Bromaal — Kundan & Pink Flower Panels with Earrings",
+     "title": "Bromaal — Kundan & Pink Flower Panels with Earrings",
+     "price": 2650,
+     "band": {
+      "min": 2000,
+      "max": 3000
+     },
+     "images": [
+      "photos/bromaal/2650 Bromaal — Kundan & Pink Flower Panels with Earrings/1.jpg"
+     ],
+     "video": null,
+     "videoPoster": null,
+     "sizes": {
+      "min": 24,
+      "max": 36,
+      "qty": 2
+     },
+     "colors": {},
+     "offer": null,
+     "about": {
+      "en": "A Bromaal (bormal) mangalsutra: strands of black beads at the back, carved antique-gold panels set with white kundan and pink stone flowers, and several layers of small gold beads falling at the front — the traditional Maharashtrian bormal look for weddings, Mangalagaur and festivals. Comes with a matching pair of earrings. Pick your length from 24 to 36 inches when you order.",
+      "mr": "बोरमाळ मंगळसूत्र — मागे काळ्या मण्यांच्या सरी, कोरीव अँटिक सोनेरी पट्ट्या आणि पुढे सोनेरी मण्यांचे अनेक थर. लग्न, मंगळागौर आणि सणांसाठी पारंपरिक मराठमोळा साज. ऑर्डर करताना लांबी निवडा — 24 ते 36 इंच. सोबत जुळणारे कानातले मिळतात."
+     }
+    },
+    {
+     "n": 2,
+     "code": "BROMAAL-02",
+     "folder": "photos/bromaal/2650 Bromaal — Kundan Petal Panels, Ruby & Green with Earrings",
+     "title": "Bromaal — Kundan Petal Panels, Ruby & Green with Earrings",
+     "price": 2650,
+     "band": {
+      "min": 2000,
+      "max": 3000
+     },
+     "images": [
+      "photos/bromaal/2650 Bromaal — Kundan Petal Panels, Ruby & Green with Earrings/1.jpg"
+     ],
+     "video": null,
+     "videoPoster": null,
+     "sizes": {
+      "min": 24,
+      "max": 36,
+      "qty": 2
+     },
+     "colors": {},
+     "offer": null,
+     "about": {
+      "en": "A Bromaal (bormal) mangalsutra: strands of black beads at the back, carved antique-gold panels set with white kundan petals with ruby and green stones, and several layers of small gold beads falling at the front — the traditional Maharashtrian bormal look for weddings, Mangalagaur and festivals. Comes with a matching pair of earrings. Pick your length from 24 to 36 inches when you order.",
+      "mr": "बोरमाळ मंगळसूत्र — मागे काळ्या मण्यांच्या सरी, कोरीव अँटिक सोनेरी पट्ट्या आणि पुढे सोनेरी मण्यांचे अनेक थर. लग्न, मंगळागौर आणि सणांसाठी पारंपरिक मराठमोळा साज. ऑर्डर करताना लांबी निवडा — 24 ते 36 इंच. सोबत जुळणारे कानातले मिळतात."
+     }
+    },
+    {
+     "n": 3,
+     "code": "BROMAAL-03",
+     "folder": "photos/bromaal/2650 Bromaal — Kundan Petal Panels, Ruby with Earrings",
+     "title": "Bromaal — Kundan Petal Panels, Ruby with Earrings",
+     "price": 2650,
+     "band": {
+      "min": 2000,
+      "max": 3000
+     },
+     "images": [
+      "photos/bromaal/2650 Bromaal — Kundan Petal Panels, Ruby with Earrings/1.jpg"
+     ],
+     "video": null,
+     "videoPoster": null,
+     "sizes": {
+      "min": 24,
+      "max": 36,
+      "qty": 2
+     },
+     "colors": {},
+     "offer": null,
+     "about": {
+      "en": "A Bromaal (bormal) mangalsutra: strands of black beads at the back, carved antique-gold panels set with white kundan petals and ruby stones, and several layers of small gold beads falling at the front — the traditional Maharashtrian bormal look for weddings, Mangalagaur and festivals. Comes with a matching pair of earrings. Pick your length from 24 to 36 inches when you order.",
+      "mr": "बोरमाळ मंगळसूत्र — मागे काळ्या मण्यांच्या सरी, कोरीव अँटिक सोनेरी पट्ट्या आणि पुढे सोनेरी मण्यांचे अनेक थर. लग्न, मंगळागौर आणि सणांसाठी पारंपरिक मराठमोळा साज. ऑर्डर करताना लांबी निवडा — 24 ते 36 इंच. सोबत जुळणारे कानातले मिळतात."
+     }
+    },
+    {
+     "n": 4,
+     "code": "BROMAAL-04",
+     "folder": "photos/bromaal/2650 Bromaal — Ruby & Green Flower Panels with Earrings",
+     "title": "Bromaal — Ruby & Green Flower Panels with Earrings",
+     "price": 2650,
+     "band": {
+      "min": 2000,
+      "max": 3000
+     },
+     "images": [
+      "photos/bromaal/2650 Bromaal — Ruby & Green Flower Panels with Earrings/1.jpg"
+     ],
+     "video": null,
+     "videoPoster": null,
+     "sizes": {
+      "min": 24,
+      "max": 36,
+      "qty": 2
+     },
+     "colors": {},
+     "offer": null,
+     "about": {
+      "en": "A Bromaal (bormal) mangalsutra: strands of black beads at the back, carved antique-gold panels set with ruby flowers with green centres, and several layers of small gold beads falling at the front — the traditional Maharashtrian bormal look for weddings, Mangalagaur and festivals. Comes with a matching pair of earrings. Pick your length from 24 to 36 inches when you order.",
+      "mr": "बोरमाळ मंगळसूत्र — मागे काळ्या मण्यांच्या सरी, कोरीव अँटिक सोनेरी पट्ट्या आणि पुढे सोनेरी मण्यांचे अनेक थर. लग्न, मंगळागौर आणि सणांसाठी पारंपरिक मराठमोळा साज. ऑर्डर करताना लांबी निवडा — 24 ते 36 इंच. सोबत जुळणारे कानातले मिळतात."
+     }
+    },
+    {
+     "n": 5,
+     "code": "BROMAAL-05",
+     "folder": "photos/bromaal/2650 Bromaal — Ruby Flower Medallion Panels",
+     "title": "Bromaal — Ruby Flower Medallion Panels",
+     "price": 2650,
+     "band": {
+      "min": 2000,
+      "max": 3000
+     },
+     "images": [
+      "photos/bromaal/2650 Bromaal — Ruby Flower Medallion Panels/1.jpg"
+     ],
+     "video": null,
+     "videoPoster": null,
+     "sizes": {
+      "min": 24,
+      "max": 36,
+      "qty": 2
+     },
+     "colors": {},
+     "offer": null,
+     "about": {
+      "en": "A Bromaal (bormal) mangalsutra: strands of black beads at the back, carved antique-gold panels set with round ruby-and-kundan flower medallions, and several layers of small gold beads falling at the front — the traditional Maharashtrian bormal look for weddings, Mangalagaur and festivals. Pick your length from 24 to 36 inches when you order.",
+      "mr": "बोरमाळ मंगळसूत्र — मागे काळ्या मण्यांच्या सरी, कोरीव अँटिक सोनेरी पट्ट्या आणि पुढे सोनेरी मण्यांचे अनेक थर. लग्न, मंगळागौर आणि सणांसाठी पारंपरिक मराठमोळा साज. ऑर्डर करताना लांबी निवडा — 24 ते 36 इंच."
+     }
+    },
+    {
+     "n": 6,
+     "code": "BROMAAL-06",
+     "folder": "photos/bromaal/2650 Bromaal — White Kundan Square Panels with Earrings",
+     "title": "Bromaal — White Kundan Square Panels with Earrings",
+     "price": 2650,
+     "band": {
+      "min": 2000,
+      "max": 3000
+     },
+     "images": [
+      "photos/bromaal/2650 Bromaal — White Kundan Square Panels with Earrings/1.jpg"
+     ],
+     "video": null,
+     "videoPoster": null,
+     "sizes": {
+      "min": 24,
+      "max": 36,
+      "qty": 2
+     },
+     "colors": {},
+     "offer": null,
+     "about": {
+      "en": "A Bromaal (bormal) mangalsutra: strands of black beads at the back, carved antique-gold panels set with square and round white kundan, and several layers of small gold beads falling at the front — the traditional Maharashtrian bormal look for weddings, Mangalagaur and festivals. Comes with a matching pair of earrings. Pick your length from 24 to 36 inches when you order.",
+      "mr": "बोरमाळ मंगळसूत्र — मागे काळ्या मण्यांच्या सरी, कोरीव अँटिक सोनेरी पट्ट्या आणि पुढे सोनेरी मण्यांचे अनेक थर. लग्न, मंगळागौर आणि सणांसाठी पारंपरिक मराठमोळा साज. ऑर्डर करताना लांबी निवडा — 24 ते 36 इंच. सोबत जुळणारे कानातले मिळतात."
+     }
+    }
+   ]
+  },
   {
    "slug": "double-wati-rajwadi-handmade",
    "cover": null,
