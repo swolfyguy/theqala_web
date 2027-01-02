@@ -1732,6 +1732,21 @@ function townInAddress(toC, address) {
     .some(t => a.includes(" " + t + " ") || (t.length >= 5 && a.includes(t)));
 }
 const dayOf = s => Date.parse(String(s || "").slice(0, 10)) || 0;
+/* Could this order be the one this parcel went out for? (2 Jan 2027.) The
+   same customer orders again: her 1 Dec order went out and arrived, and on
+   10 Dec she orders again with the same number. Her old parcel, if it was
+   never tied, must not jump onto the new order just because the number
+   matches — and, being delivered, drag the new order to "done" with it. So
+   an order placed more than 2 days after the parcel was booked (or written
+   down) is never its order, nor one placed more than 45 days before.
+   The 2 days allow for an order typed into the book after it was packed. */
+const fitsParcel = (p, o) => {
+  const when = dayOf(p.booked_at) || dayOf(p.added_at) || Date.now();
+  const placed = dayOf(o.placed_at);
+  if (!placed) return true;
+  const days = (when - placed) / 864e5;
+  return days >= -2 && days <= 45;
+};
 function likelyOrders(p, pool) {
   const when = dayOf(p.booked_at) || dayOf(p.added_at);
   const out = [];
@@ -1793,7 +1808,7 @@ async function parcels(request, env) {
         try {
           const by = await openOrdersFor(env, [...new Set(loose.map(p => p.phone))]);
           for (const p of loose) {
-            const m = by[p.phone] || [];
+            const m = (by[p.phone] || []).filter(o => fitsParcel(p, o));
             if (m.length === 1) {
               const res = await env.DB.prepare(
                 "UPDATE parcels SET ref = ? WHERE awb = ? AND (ref IS NULL OR ref = '')")
@@ -1860,7 +1875,8 @@ async function parcels(request, env) {
       let ref = "";
       if (r.phone) {
         try {
-          const m = (await openOrdersFor(env, [r.phone]))[r.phone] || [];
+          const m = ((await openOrdersFor(env, [r.phone]))[r.phone] || [])
+            .filter(o => fitsParcel({added_at: new Date().toISOString()}, o));
           if (m.length === 1) { ref = m[0].ref; tied++; }
         } catch (e) { /* the parcel is still written down without the tie */ }
       }
