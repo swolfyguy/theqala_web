@@ -3891,14 +3891,14 @@ async function productFeed(env) {
     const name = p.title || shelf(p.cat) + " " + String(p.n).padStart(2, "0");
     const hub = hubFor(hubs, p.cat);
     const band = now >= 2500 ? "premium" : now >= 1200 ? "mid" : "entry";
-    const desc = (p.about || `${name} — handmade ${shelf(p.cat).toLowerCase()} from The Qala, Dighi, Pune.`)
+    const desc = (p.about || `${name} — handmade ${shelf(p.cat).toLowerCase()} from The Qala Shree, Dighi, Pune.`)
                + " Imitation jewellery, not real gold or silver. Sent insured across India.";
     rows.push([
       q(code), q(name.slice(0, 150)), q(desc.slice(0, 4900)), q("in stock"), q("new"),
       q(p.price + ".00 INR"), q(live ? now + ".00 INR" : ""),
       q(`${SITE_URL}/piece/${code.toLowerCase()}/`), q(pathUrl(p.image)),
       q((p.images || []).slice(1, 6).map(pathUrl).join(",")),
-      q("The Qala"),
+      q("The Qala Shree"),
       q(p.cat === "nath" ? "Apparel & Accessories > Jewelry" : "Apparel & Accessories > Jewelry > Necklaces"),
       q((hub ? hubs[hub].en + " > " : "") + shelf(p.cat)),
       q(p.cat), q(hub || p.cat), q(band)
