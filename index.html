@@ -1569,6 +1569,13 @@ let SEEN = "";                 // the page last counted, so none is counted twic
    and closed it again without looking further). Never sent anywhere itself;
    it only decides whether to call seen("browsed") once. */
 let FIRST_ROUTE = null, browsedMarked = false;
+/* Where she landed (2 Jan 2027): home, shop (Shop All or a category), piece,
+   or other (Our Story, Contact, a policy, the order page…). Counted once a
+   day as land_<kind>, and again as moved_<kind> the first time she goes on
+   to a second page — so the visits page can say "landed on the home page:
+   300, 40% left" instead of one bounce number for everybody. */
+let LANDED = "";
+const landKind = r => r === "" ? "home" : r === "shop" ? "shop" : r === "piece" ? "piece" : "other";
 /* The route this page was on last time render() ran — kept only to notice
    the one transition that matters: away from "order" to anywhere other than
    "placed" (an order actually going through). That transition is
@@ -4444,8 +4451,11 @@ function render(){
      while the catalogue is still loading, so the skeleton is never that
      first page. */
   if (LOAD_STATE !== "loading") {
-    if (FIRST_ROUTE === null) FIRST_ROUTE = location.hash;
-    else if (!browsedMarked && location.hash !== FIRST_ROUTE) { browsedMarked = true; seen("browsed"); }
+    if (FIRST_ROUTE === null) { FIRST_ROUTE = location.hash; LANDED = landKind(r); seen("land_" + LANDED); }
+    else if (!browsedMarked && location.hash !== FIRST_ROUTE) {
+      browsedMarked = true; seen("browsed");
+      if (LANDED) seen("moved_" + LANDED);
+    }
     if (PREV_ROUTE === "order" && r !== "order" && r !== "placed") seen("order_left");
     PREV_ROUTE = r;
   }

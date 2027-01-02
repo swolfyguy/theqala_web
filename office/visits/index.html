@@ -105,6 +105,13 @@ td.day{color:var(--ink-2)}
     <p class="say" id="bounceLine"></p>
     <p class="say" id="categoryLine"></p>
     <p class="say" id="exploredLine"></p>
+    <div id="landBox" hidden style="margin-top:14px">
+      <h3 style="margin:0 0 4px;font-size:1rem">Where they landed, and who went on</h3>
+      <p class="say" style="margin:0 0 8px">The first page of each visit. "Went on" means she opened a
+        second page of the shop; "left" means that first page was all she saw
+        (or she went off to WhatsApp, counted separately below). Counted from 2 Jan 2027.</p>
+      <div id="landList"></div>
+    </div>
   </div>
 
   <div class="card" id="ordCard" hidden>
@@ -219,7 +226,12 @@ function paint(rows, orderRows){
   const visits = new Map(), browsed = new Map(), shopOpen = new Map(), orderPage = new Map(), orderLeft = new Map();
   const howto = {howto_shown: 0, howto_open: 0, howto_half: 0, howto_finished: 0};
   const wa = {wa_tap: new Map(), wa_piece: new Map(), wa_order: new Map()};
+  /* Where she landed and whether she went on (2 Jan 2027) — land_<kind> and
+     moved_<kind> from the shop page, see LANDED in index.html. */
+  const land = {home: [0, 0], shop: [0, 0], piece: [0, 0], other: [0, 0]};
   for (const r of rows) {
+    const lm = /^(land|moved)_(home|shop|piece|other)$/.exec(r.what);
+    if (lm) { land[lm[2]][lm[1] === "land" ? 0 : 1] += r.n; continue; }
     if (r.what === "visit")      visits.set(r.day, (visits.get(r.day) || 0) + r.n);
     else if (r.what === "browsed")    browsed.set(r.day, (browsed.get(r.day) || 0) + r.n);
     else if (r.what === "shop_open")  shopOpen.set(r.day, (shopOpen.get(r.day) || 0) + r.n);
@@ -284,7 +296,15 @@ function paint(rows, orderRows){
          of any one visitor. Only shown once shop_open has data of its own —
          a site running before this counter was added would otherwise show
          "100% never opened a category", which isn't true, just uncounted. */
-      if (shopOpen.size) {
+      /* shop_open also fires when the FIRST page is a category or a piece
+         (an ad, Google or a shared link lands there), so it can be bigger
+         than "browsed" — and then "browsed minus shop_open" says nothing.
+         Say so plainly instead of printing a false 0%. */
+      if (shopOpen.size && sumSince(shopOpen, "0000-00-00") > allBrowsed) {
+        $("#categoryLine").textContent = `Most visits land straight on a category or a piece `
+          + `(ads, Google, a shared link), so "opened the shop" and "looked at a second page" `
+          + `overlap and can't be subtracted — see "Where they landed" below.`;
+      } else if (shopOpen.size) {
         const allShopOpen = sumSince(shopOpen, "0000-00-00");
         const neverShopped = Math.max(0, allBrowsed - allShopOpen);
         const pct2 = allBrowsed ? Math.round(neverShopped / allBrowsed * 100) : 0;
@@ -306,6 +326,23 @@ function paint(rows, orderRows){
         }
       }
     }
+  }
+
+  const landTotal = Object.values(land).reduce((a, [n]) => a + n, 0);
+  if (landTotal) {
+    const LAND_NAME = {home: "Home page", shop: "A category / Shop all", piece: "A piece", other: "Other (Our Story, Contact, order page…)"};
+    $("#landBox").hidden = false;
+    $("#landList").innerHTML = `<table>
+      <thead><tr><th>Landed on</th><th class="r">Visits</th><th class="r">Share</th>
+        <th class="r">Went on</th><th class="r">Left after it</th></tr></thead>
+      <tbody>${Object.entries(land).filter(([, [n]]) => n).map(([k, [n, m]]) => {
+        const went = Math.min(m, n);
+        return `<tr><td>${esc(LAND_NAME[k])}</td><td class="r">${n}</td>
+          <td class="r">${Math.round(n / landTotal * 100)}%</td>
+          <td class="r">${went} (${Math.round(went / n * 100)}%)</td>
+          <td class="r">${n - went} (${Math.round((n - went) / n * 100)}%)</td></tr>`;
+      }).join("")}</tbody>
+    </table>`;
   }
 
   /* The order-page funnel: reached it (a tally, same dedup as a visit),

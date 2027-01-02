@@ -1137,7 +1137,11 @@ async function whoIsHere(request, env) {
    rule as everything else here. */
 const TALLIES = ["howto_shown", "howto_open", "howto_half", "howto_finished",
                   "visit", "order_page", "browsed", "order_left", "shop_open",
-                  "wa_tap", "wa_piece", "wa_order"];
+                  "wa_tap", "wa_piece", "wa_order",
+                  /* 2 Jan 2027: where she landed, and whether she went on from
+                     there — see LANDED in index.html. */
+                  "land_home", "land_shop", "land_piece", "land_other",
+                  "moved_home", "moved_shop", "moved_piece", "moved_other"];
 
 /* The day in India, not in UTC (29 Nov 2026) — so a visit at 1 a.m. counts
    on the same day the order book shows. Days before this were UTC days. */
